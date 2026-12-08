@@ -70,7 +70,7 @@
         body {
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             margin: 0;
-            padding: 64px 20px 80px 20px;
+            padding: 64px 20px 140px 20px; /* 底部留空間給聖誕樹與禮物 */
             background: var(--bg-gradient);
             background-attachment: fixed;
             color: var(--text-color);
@@ -143,7 +143,118 @@
             background-image: radial-gradient(var(--grid-pattern) 1px, transparent 1px);
             background-size: 24px 24px;
             pointer-events: none;
-            z-index: -1;
+            z-index: -2;
+        }
+
+        /* 全螢幕飄雪畫布 */
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 500;
+        }
+
+        /* 3D 聖誕老人飛越容器 (在按鈕上方) */
+        .santa-3d-wrapper {
+            position: fixed;
+            top: 38%;
+            left: -320px;
+            z-index: 600;
+            pointer-events: none;
+            perspective: 900px;
+            display: none;
+        }
+
+        .santa-3d-wrapper.flying {
+            display: block;
+            animation: santaFlyAcross 9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        .santa-3d-model {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transform-style: preserve-3d;
+            animation: santa3DBob 1.4s ease-in-out infinite alternate;
+            filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.45));
+        }
+
+        @keyframes santaFlyAcross {
+            0% {
+                left: -320px;
+                transform: translateY(20px) scale(0.85);
+            }
+            25% {
+                transform: translateY(-25px) scale(1.05);
+            }
+            50% {
+                transform: translateY(10px) scale(1.15);
+            }
+            75% {
+                transform: translateY(-20px) scale(1.05);
+            }
+            100% {
+                left: calc(100vw + 320px);
+                transform: translateY(15px) scale(0.85);
+            }
+        }
+
+        @keyframes santa3DBob {
+            0% {
+                transform: rotateY(-18deg) rotateX(8deg) rotateZ(-4deg);
+            }
+            100% {
+                transform: rotateY(15deg) rotateX(-6deg) rotateZ(5deg);
+            }
+        }
+
+        /* 底部聖誕樹與禮物背景裝飾 */
+        .christmas-bottom-scene {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .christmas-snow-ground {
+            position: absolute;
+            bottom: -15px;
+            left: -5%;
+            width: 110%;
+            height: 45px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(226, 232, 240, 0.9) 100%);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            box-shadow: 0 -4px 20px rgba(255, 255, 255, 0.4);
+        }
+
+        .christmas-cluster {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: flex-end;
+            padding: 0 12px 10px 12px;
+        }
+
+        .twinkle-light {
+            animation: lightTwinkle 1.6s infinite alternate;
+        }
+        .twinkle-light:nth-child(odd) {
+            animation-delay: 0.8s;
+        }
+
+        @keyframes lightTwinkle {
+            0% { opacity: 0.4; filter: drop-shadow(0 0 2px #fde047); }
+            100% { opacity: 1; filter: drop-shadow(0 0 8px #fef08a); }
         }
 
         /* 自訂游標 */
@@ -230,6 +341,7 @@
             backdrop-filter: blur(10px);
             box-shadow: var(--shadow);
             transition: all 0.2s ease;
+            z-index: 100;
         }
 
         .theme-toggle-btn:hover {
@@ -246,30 +358,53 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            position: relative;
+            z-index: 10;
         }
 
-        /* 頁首 Logo 樣式更新：改為精緻圓形金屬徽章風格 */
+        /* 頁首 Logo 樣式：確保圖片清晰顯示並帶有聖誕紅金節慶光暈 */
+        .header-logo-container {
+            position: relative;
+            width: 126px;
+            height: 126px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .header-logo {
             width: 120px;
             height: 120px;
             border-radius: 50%;
             object-fit: cover;
-            margin-bottom: 12px;
-            border: 3px solid var(--primary-color);
-            box-shadow: 0 0 25px var(--primary-glow);
+            border: 3px solid #ef4444;
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.45), 0 0 12px var(--primary-glow);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             animation: logoGlow 3s infinite alternate;
-            background: #fff;
+            background-color: #0f172a;
         }
 
         .header-logo:hover {
             transform: scale(1.08) rotate(5deg);
-            box-shadow: 0 0 35px var(--primary-color);
+            box-shadow: 0 0 35px #ef4444;
+        }
+
+        /* Logo 頂部小聖誕帽裝飾 */
+        .logo-santa-hat {
+            position: absolute;
+            top: -18px;
+            right: -6px;
+            font-size: 2.2rem;
+            transform: rotate(22deg);
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+            pointer-events: none;
+            z-index: 12;
         }
 
         @keyframes logoGlow {
-            0% { box-shadow: 0 0 10px var(--primary-glow); }
-            100% { box-shadow: 0 0 25px var(--primary-color); }
+            0% { box-shadow: 0 0 12px rgba(239, 68, 68, 0.35), 0 0 10px var(--primary-glow); }
+            100% { box-shadow: 0 0 26px rgba(34, 197, 94, 0.55), 0 0 22px var(--primary-color); }
         }
 
         .brand-badge {
@@ -382,6 +517,8 @@
             display: flex;
             flex-direction: column;
             gap: 24px;
+            position: relative;
+            z-index: 10;
         }
 
         /* 網格與 3D 懸停按鈕效果 */
@@ -511,6 +648,8 @@
             width: 100%;
             max-width: 840px;
             font-size: 0.9rem;
+            position: relative;
+            z-index: 10;
         }
 
         footer p { margin: 6px 0; }
@@ -573,9 +712,180 @@
 </head>
 <body>
 
+    <!-- 全螢幕飄雪特效 -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- 3D 聖誕老人雪橇 (每 1 分鐘飛越按鈕上方一次) -->
+    <div class="santa-3d-wrapper" id="santa3dWrapper" aria-hidden="true">
+        <div class="santa-3d-model">
+            <!-- 3D 質感立體 SVG 聖誕老人與馴鹿雪橇 -->
+            <svg width="260" height="110" viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="santaHatGrad" cx="35%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#ff6b6b"/>
+                        <stop offset="60%" stop-color="#dc2626"/>
+                        <stop offset="100%" stop-color="#7f1d1d"/>
+                    </radialGradient>
+                    <radialGradient id="faceGrad" cx="40%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#ffedd5"/>
+                        <stop offset="70%" stop-color="#fed7aa"/>
+                        <stop offset="100%" stop-color="#fb923c"/>
+                    </radialGradient>
+                    <linearGradient id="sleighGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#ef4444"/>
+                        <stop offset="50%" stop-color="#b91c1c"/>
+                        <stop offset="100%" stop-color="#450a0a"/>
+                    </linearGradient>
+                    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fef08a"/>
+                        <stop offset="50%" stop-color="#eab308"/>
+                        <stop offset="100%" stop-color="#854d0e"/>
+                    </linearGradient>
+                    <radialGradient id="reindeerBody" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#d97706"/>
+                        <stop offset="65%" stop-color="#92400e"/>
+                        <stop offset="100%" stop-color="#451a03"/>
+                    </radialGradient>
+                    <radialGradient id="redNose" cx="30%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="30%" stop-color="#ff2400"/>
+                        <stop offset="100%" stop-color="#991b1b"/>
+                    </radialGradient>
+                </defs>
+                
+                <!-- 魔法星光尾跡 -->
+                <circle cx="15" cy="70" r="3" fill="#fef08a" opacity="0.8"/>
+                <circle cx="32" cy="62" r="4" fill="#fde047" opacity="0.9"/>
+                <circle cx="25" cy="82" r="2.5" fill="#ffffff" opacity="0.7"/>
+
+                <!-- 禮物袋 (3D 圓弧陰影) -->
+                <ellipse cx="62" cy="52" rx="18" ry="20" fill="#15803d"/>
+                <ellipse cx="58" cy="48" rx="13" ry="15" fill="#22c55e" opacity="0.6"/>
+                <!-- 禮物盒露出一角 -->
+                <rect x="48" y="32" width="14" height="14" rx="2" transform="rotate(-15 48 32)" fill="#3b82f6"/>
+                <rect x="53" y="31" width="3" height="14" transform="rotate(-15 53 31)" fill="#facc15"/>
+
+                <!-- 聖誕老人身體與披風 -->
+                <ellipse cx="88" cy="54" rx="17" ry="19" fill="url(#santaHatGrad)"/>
+                <!-- 白色毛邊 -->
+                <path d="M74 46 Q88 52 102 46" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <!-- 聖誕老人頭部 -->
+                <circle cx="90" cy="33" r="11" fill="url(#faceGrad)"/>
+                <!-- 3D 蓬鬆白鬍子 -->
+                <path d="M80 35 Q82 48 92 48 Q102 47 101 35 Q92 39 80 35 Z" fill="#f8fafc"/>
+                <!-- 眼睛與紅鼻子 -->
+                <circle cx="94" cy="31" r="1.5" fill="#1e293b"/>
+                <circle cx="98" cy="34" r="2.5" fill="#f87171"/>
+                <!-- 聖誕帽 -->
+                <path d="M79 27 Q88 12 101 26 Z" fill="url(#santaHatGrad)"/>
+                <ellipse cx="90" cy="27" rx="12" ry="3.5" fill="#ffffff"/>
+                <circle cx="77" cy="24" r="4" fill="#ffffff"/>
+
+                <!-- 3D 雪橇主體 -->
+                <path d="M42 56 L112 56 Q120 56 116 74 L48 74 Q38 74 42 56 Z" fill="url(#sleighGrad)"/>
+                <path d="M42 56 L112 56" stroke="url(#goldTrim)" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- 雪橇滑軌 -->
+                <path d="M36 84 L118 84 Q132 84 130 70" stroke="url(#goldTrim)" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <line x1="58" y1="74" x2="58" y2="84" stroke="url(#goldTrim)" stroke-width="3"/>
+                <line x1="98" y1="74" x2="98" y2="84" stroke="url(#goldTrim)" stroke-width="3"/>
+
+                <!-- 韁繩 -->
+                <path d="M100 48 Q145 58 192 46" stroke="#fde047" stroke-width="2" fill="none"/>
+
+                <!-- 領頭紅鼻子馴鹿魯道夫 (3D 質感) -->
+                <!-- 馴鹿腿部 -->
+                <line x1="185" y1="62" x2="174" y2="78" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="210" y1="62" x2="225" y2="75" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+                <!-- 馴鹿身體 -->
+                <ellipse cx="198" cy="54" rx="19" ry="11" transform="rotate(-8 198 54)" fill="url(#reindeerBody)"/>
+                <!-- 馴鹿脖子與頭 -->
+                <path d="M208 48 L216 32 L228 34 L222 50 Z" fill="url(#reindeerBody)"/>
+                <ellipse cx="224" cy="33" rx="11" ry="7.5" fill="url(#reindeerBody)"/>
+                <!-- 鹿角 -->
+                <path d="M218 27 L214 14 M216 20 L210 18 M222 26 L224 13 M223 19 L229 17" stroke="#fef3c7" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- 發光紅鼻子 -->
+                <circle cx="235" cy="34" r="4.5" fill="url(#redNose)"/>
+                <circle cx="225" cy="31" r="1.8" fill="#0f172a"/>
+                <!-- 聖誕鈴鐺項圈 -->
+                <path d="M207 45 L219 49" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="215" cy="50" r="3" fill="#facc15"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- 底部聖誕樹與禮物背景 -->
+    <div class="christmas-bottom-scene" aria-hidden="true">
+        <div class="christmas-snow-ground"></div>
+
+        <!-- 左側聖誕樹與禮物堆 -->
+        <div class="christmas-cluster">
+            <svg width="160" height="145" viewBox="0 0 160 145" xmlns="http://www.w3.org/2000/svg">
+                <!-- 樹幹 -->
+                <rect x="44" y="110" width="16" height="26" fill="#78350f"/>
+                <!-- 聖誕樹三層樹冠 -->
+                <polygon points="52,12 18,55 86,55" fill="#15803d"/>
+                <polygon points="52,36 12,85 92,85" fill="#166534"/>
+                <polygon points="52,62 6,115 98,115" fill="#14532d"/>
+                <!-- 樹頂星星 -->
+                <polygon points="52,2 55,10 64,10 57,15 59,23 52,18 45,23 47,15 40,10 49,10" fill="#facc15" class="twinkle-light"/>
+                <!-- 裝飾彩球 -->
+                <circle cx="42" cy="46" r="4" fill="#ef4444" class="twinkle-light"/>
+                <circle cx="62" cy="50" r="3.5" fill="#38bdf8" class="twinkle-light"/>
+                <circle cx="34" cy="74" r="4.5" fill="#facc15" class="twinkle-light"/>
+                <circle cx="68" cy="76" r="4" fill="#f43f5e" class="twinkle-light"/>
+                <circle cx="52" cy="96" r="4.5" fill="#a855f7" class="twinkle-light"/>
+                <circle cx="28" cy="104" r="4" fill="#38bdf8" class="twinkle-light"/>
+                <circle cx="76" cy="105" r="4" fill="#facc15" class="twinkle-light"/>
+
+                <!-- 禮物盒 1 (紅底金緞帶) -->
+                <rect x="78" y="106" width="32" height="30" rx="3" fill="#dc2626"/>
+                <rect x="91" y="106" width="6" height="30" fill="#facc15"/>
+                <rect x="78" y="118" width="32" height="6" fill="#facc15"/>
+                <!-- 禮物盒 2 (藍底白緞帶) -->
+                <rect x="112" y="114" width="26" height="22" rx="3" fill="#2563eb"/>
+                <rect x="122" y="114" width="5" height="22" fill="#f8fafc"/>
+                <rect x="112" y="122" width="26" height="5" fill="#f8fafc"/>
+                <!-- 小禮物盒 3 (疊在上方) -->
+                <rect x="86" y="88" width="20" height="18" rx="2" fill="#10b981"/>
+                <rect x="94" y="88" width="4" height="18" fill="#fef08a"/>
+            </svg>
+        </div>
+
+        <!-- 右側聖誕樹與禮物堆 -->
+        <div class="christmas-cluster">
+            <svg width="160" height="145" viewBox="0 0 160 145" xmlns="http://www.w3.org/2000/svg">
+                <!-- 禮物盒 A (紫底金緞帶) -->
+                <rect x="18" y="112" width="28" height="24" rx="3" fill="#7c3aed"/>
+                <rect x="29" y="112" width="5" height="24" fill="#fde047"/>
+                <rect x="18" y="121" width="28" height="5" fill="#fde047"/>
+                <!-- 禮物盒 B (金黃底紅緞帶) -->
+                <rect x="48" y="104" width="34" height="32" rx="3" fill="#f59e0b"/>
+                <rect x="62" y="104" width="6" height="32" fill="#dc2626"/>
+                <rect x="48" y="117" width="34" height="6" fill="#dc2626"/>
+
+                <!-- 樹幹 -->
+                <rect x="102" y="110" width="16" height="26" fill="#78350f"/>
+                <!-- 聖誕樹三層樹冠 -->
+                <polygon points="110,16 78,56 142,56" fill="#15803d"/>
+                <polygon points="110,38 72,86 148,86" fill="#166534"/>
+                <polygon points="110,64 66,115 154,115" fill="#14532d"/>
+                <!-- 樹頂星星 -->
+                <polygon points="110,6 113,14 122,14 115,19 117,27 110,22 103,27 105,19 98,14 107,14" fill="#facc15" class="twinkle-light"/>
+                <!-- 裝飾彩球 -->
+                <circle cx="102" cy="48" r="4" fill="#38bdf8" class="twinkle-light"/>
+                <circle cx="120" cy="51" r="3.5" fill="#ef4444" class="twinkle-light"/>
+                <circle cx="94" cy="76" r="4.5" fill="#f43f5e" class="twinkle-light"/>
+                <circle cx="126" cy="78" r="4" fill="#facc15" class="twinkle-light"/>
+                <circle cx="110" cy="98" r="4.5" fill="#38bdf8" class="twinkle-light"/>
+                <circle cx="88" cy="105" r="4" fill="#facc15" class="twinkle-light"/>
+                <circle cx="132" cy="104" r="4" fill="#ef4444" class="twinkle-light"/>
+            </svg>
+        </div>
+    </div>
+
     <!-- 頂部注意橫條 -->
     <div class="cold-alert-banner" id="coldAlertBanner" role="alert">
-        <span>❄️ ⚠️ 注意：小心寒冷，請注意保暖！</span>
+        <span>❄️ ⚠️ 注意：小心寒冷，請注意保暖！🎄</span>
         <button class="cold-alert-close" id="closeColdAlert" aria-label="關閉提醒">✕</button>
     </div>
 
@@ -587,10 +897,13 @@
     <button class="theme-toggle-btn" id="themeToggleBtn">🌙 暗色模式</button>
 
     <header class="reveal">
-        <!-- 頁首 Logo：已替換為你上傳的「沙特萬能控制板」金屬圓徽章圖片 -->
-        <img src="1000017771.jpg" alt="沙特萬能控制板 Logo" class="header-logo">
+        <!-- 頁首 Logo：已對應你 GitHub 上的 IMG_20261001_180441.jpg -->
+        <div class="header-logo-container">
+            <span class="logo-santa-hat">🎅</span>
+            <img src="IMG_20261001_180441.jpg" alt="沙特萬能控制板 Logo" class="header-logo">
+        </div>
 
-        <span class="brand-badge">Zack Dashboard</span>
+        <span class="brand-badge">🎄 Zack Dashboard ❄️</span>
         
         <!-- 動態時間招呼語 -->
         <div class="greeting-time" id="greetingTime">載入即時時間...</div>
@@ -605,9 +918,9 @@
             <input type="text" id="searchInput" class="search-input" placeholder="搜尋快捷功能或遊戲... (按下 / 快速搜尋)" autocomplete="off">
             <span class="search-shortcut-hint">/</span>
         </div>
-   <p class="survey-prompt">⭐ 各種方便工具 ⭐</p>
+        <p class="survey-prompt">⭐ 各種方便工具 ⭐</p>
         <div class="header-actions">
-<a href="https://zack0512.github.io/white/" class="btn-colorful-flash tilt-effect search-item" target="_blank" rel="noopener noreferrer">
+            <a href="https://zack0512.github.io/white/" class="btn-colorful-flash tilt-effect search-item" target="_blank" rel="noopener noreferrer">
                 <span>🚨很好用🔥沙沙白板🖼️💥</span>
             </a>
             
@@ -623,7 +936,6 @@
                 <span>💥AREA視訊🖥️超好用👍</span>
             </a>
 
-            
             <a href="https://zack0512.github.io/AREA/" class="btn-colorful-flash tilt-effect search-item" target="_blank" rel="noopener noreferrer">
                 <span>👍超大💥更新👉AREA🌟</span>
             </a>
@@ -652,7 +964,6 @@
             <a href="https://zack0512.github.io/QR/" class="btn-colorful-flash tilt-effect search-item" target="_blank" rel="noopener noreferrer">
                 <span>前往沙沙QR Code掃描機生成 ⚡</span>
             </a>
- 
             
             <p class="survey-prompt">⭐ 歡迎自由填答修改建議 ⭐</p>
             
@@ -691,13 +1002,12 @@
             <a href="https://edu.google.com/intl/ALL_tw/workspace-for-education/products/classroom/" class="btn tilt-effect reveal search-item" target="_blank" rel="noopener noreferrer">前往 Classroom</a>
             <a href="https://www.youtube.com/" class="btn tilt-effect reveal search-item" target="_blank" rel="noopener noreferrer">前往 YouTube</a>
             <a href="https://www.crazygames.com/" class="btn tilt-effect reveal search-item" target="_blank" rel="noopener noreferrer">前往 CrazyGames</a>
-            
         </div>
     </main>
 
     <footer class="reveal">
-        <p><strong>有意製作網站，請洽沙特本人</strong></p>
-        <p><small>© 2026 沙沙網頁開發社 v.2.1</small></p>
+        <p><strong>🎄 祝大家聖誕快樂！有意製作網站，請洽沙特本人 🎁</strong></p>
+        <p><small>© 2026 沙沙網頁開發社 v.2.2</small></p>
     </footer>
 
     <aside id="cookieBanner" class="cookie-banner" style="display: none;">
@@ -735,7 +1045,7 @@
         function acceptCookie() { setConsent('accepted'); }
         function declineCookie() { setConsent('declined'); }
 
-        // 2. 自訂游標跟隨腳本 (包含流星粒子與點擊波紋)
+        // 2. 自訂游標跟隨腳本
         const cursorDot = document.querySelector('.cursor-dot');
         const cursorOutline = document.querySelector('.cursor-outline');
 
@@ -900,6 +1210,80 @@
 
         updateGreeting();
         setInterval(updateGreeting, 10000);
+
+        // 9. 全螢幕飄雪特效 (Canvas)
+        const snowCanvas = document.getElementById('snowCanvas');
+        const ctx = snowCanvas.getContext('2d');
+        let snowflakes = [];
+
+        function resizeSnowCanvas() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeSnowCanvas);
+        resizeSnowCanvas();
+
+        function createSnowflakes() {
+            const count = Math.min(80, Math.floor(window.innerWidth / 12));
+            snowflakes = [];
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * snowCanvas.width,
+                    y: Math.random() * snowCanvas.height,
+                    radius: Math.random() * 3.2 + 1.2,
+                    speedY: Math.random() * 1.2 + 0.5,
+                    speedX: Math.random() * 0.6 - 0.3,
+                    opacity: Math.random() * 0.6 + 0.3
+                });
+            }
+        }
+        createSnowflakes();
+
+        function renderSnow() {
+            ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
+            snowflakes.forEach(flake => {
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fillStyle = isLight 
+                    ? `rgba(148, 163, 184, ${flake.opacity + 0.15})` 
+                    : `rgba(255, 255, 255, ${flake.opacity})`;
+                ctx.fill();
+
+                flake.y += flake.speedY;
+                flake.x += flake.speedX + Math.sin(flake.y * 0.015) * 0.3;
+
+                if (flake.y > snowCanvas.height) {
+                    flake.y = -5;
+                    flake.x = Math.random() * snowCanvas.width;
+                }
+                if (flake.x > snowCanvas.width) flake.x = 0;
+                if (flake.x < 0) flake.x = snowCanvas.width;
+            });
+
+            requestAnimationFrame(renderSnow);
+        }
+        renderSnow();
+
+        // 10. 3D 聖誕老人雪橇每 1 分鐘飛越一次
+        const santaWrapper = document.getElementById('santa3dWrapper');
+
+        function triggerSantaFlight() {
+            // 隨機調整一點高度，都在按鈕區域上方飛越
+            const randomTop = Math.floor(Math.random() * 18) + 32; // 32% ~ 50% 螢幕高度
+            santaWrapper.style.top = `${randomTop}%`;
+
+            santaWrapper.classList.remove('flying');
+            void santaWrapper.offsetWidth; // 強制重繪以重新觸發動畫
+            santaWrapper.classList.add('flying');
+        }
+
+        // 網頁開啟 2.5 秒後先飛一次讓使用者看到效果，之後嚴格每 60,000 毫秒 (1 分鐘) 飛過一次
+        setTimeout(() => {
+            triggerSantaFlight();
+            setInterval(triggerSantaFlight, 60000);
+        }, 2500);
     </script>
 </body>
 </html>
