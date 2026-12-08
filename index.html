@@ -1200,9 +1200,9 @@
             const hours = now.getHours();
             let periodGreeting = "👋 歡迎來到";
 
-            if (hours >= 5 && hours < 12) periodGreeting = "🌅 早上好！歡迎來到";
+            if (hours >= 5 && hours < 12) periodGreeting = "🌅 早安！歡迎來到";
             else if (hours >= 12 && hours < 18) periodGreeting = "☀️ 午安！歡迎來到";
-            else periodGreeting = "🌙 晚安！歡迎彥綸與彥綸媽媽來到沙特萬能控制板";
+            else periodGreeting = "🌙 晚安！歡迎來到";
 
             const timeString = now.toLocaleTimeString('zh-TW', { hour12: false, hour: '2-digit', minute: '2-digit' });
             greetingEl.textContent = `${periodGreeting} | 當前時間 ${timeString}`;
