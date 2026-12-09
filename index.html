@@ -174,13 +174,13 @@
             top: 38%;
             left: -320px;
             z-index: 650;
-            pointer-events: auto; /* 允許點擊！ */
+            pointer-events: auto;
             cursor: pointer !important;
             perspective: 900px;
             display: none;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
-            padding: 15px; /* 擴大點擊感應範圍 */
+            padding: 15px;
         }
 
         .santa-3d-wrapper.flying {
@@ -255,7 +255,7 @@
             }
         }
 
-        /* Google 帳號登入彈窗 (Modal) */
+        /* 真實 Firebase Google 帳號登入跳出頁面 (Modal) */
         .google-login-overlay {
             position: fixed;
             top: 0;
@@ -297,82 +297,70 @@
         }
 
         .google-logo-svg {
-            width: 44px;
-            height: 44px;
+            width: 46px;
+            height: 46px;
             margin-bottom: 12px;
         }
 
         .google-login-title {
             font-size: 1.45rem;
             font-weight: 700;
-            margin: 0 0 6px 0;
+            margin: 0 0 8px 0;
             color: #111827;
         }
 
         .google-login-subtitle {
             font-size: 0.92rem;
             color: #4b5563;
-            margin: 0 0 22px 0;
-            line-height: 1.4;
+            margin: 0 0 24px 0;
+            line-height: 1.5;
         }
 
-        .google-input-group {
-            text-align: left;
-            margin-bottom: 14px;
-        }
-
-        .google-input-group label {
-            display: block;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #374151;
-            margin-bottom: 5px;
-        }
-
-        .google-input {
+        .google-oauth-btn {
             width: 100%;
-            padding: 12px 14px;
-            border: 1.5px solid #d1d5db;
-            border-radius: 10px;
-            font-size: 0.98rem;
-            color: #111827;
-            background: #f9fafb;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .google-input:focus {
-            border-color: #1a73e8;
+            padding: 13px 18px;
             background: #ffffff;
-            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
-        }
-
-        .google-btn-primary {
-            width: 100%;
-            padding: 12px 16px;
-            background: #1a73e8;
-            color: #ffffff;
-            border: none;
-            border-radius: 10px;
+            color: #1f2937;
+            border: 1.5px solid #dadce0;
+            border-radius: 12px;
             font-size: 1rem;
             font-weight: 700;
             cursor: pointer !important;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            margin-top: 10px;
-            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.35);
-            transition: background 0.2s, transform 0.15s;
+            gap: 12px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
         }
 
-        .google-btn-primary:hover {
-            background: #1557b0;
+        .google-oauth-btn:hover {
+            background: #f8faff;
+            border-color: #d2e3fc;
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.2);
             transform: translateY(-1px);
         }
 
+        .google-oauth-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed !important;
+        }
+
+        .google-error-msg {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #fef2f2;
+            color: #b91c1c;
+            font-size: 0.82rem;
+            line-height: 1.4;
+            text-align: left;
+            border: 1px solid #fecaca;
+        }
+
         .google-skip-btn {
-            margin-top: 14px;
+            margin-top: 16px;
             background: none;
             border: none;
             color: #6b7280;
@@ -409,9 +397,18 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        .user-avatar-img {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid #3b82f6;
+            display: none;
+        }
+
         .user-avatar-dot {
-            width: 26px;
-            height: 26px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             background: linear-gradient(135deg, #2563eb, #ef4444);
             color: #ffffff;
@@ -947,28 +944,30 @@
 </head>
 <body>
 
-    <!-- Google 帳號登入跳出頁面 -->
-    <div class="google-login-overlay" id="googleLoginModal" role="dialog" aria-modal="true" aria-labelledby="googleLoginHeading">
+    <!-- 真實 Firebase Google 帳號登入跳出頁面 -->
+    <div class="google-login-overlay hidden" id="googleLoginModal" role="dialog" aria-modal="true" aria-labelledby="googleLoginHeading">
         <div class="google-login-card">
-            <!-- Google 官方四色 G Logo -->
             <svg class="google-logo-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
                 <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
                 <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
                 <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
                 <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
             </svg>
-            <h2 class="google-login-title" id="googleLoginHeading">使用 Google 帳戶登入</h2>
-            <p class="google-login-subtitle">登入「沙特萬能控制板」以顯示專屬歡迎語</p>
+            <h2 class="google-login-title" id="googleLoginHeading">登入 Google 帳號</h2>
+            <p class="google-login-subtitle">使用你的 Google 帳號登入「沙特萬能控制板」</p>
 
-            <form id="googleLoginForm">
-                <div class="google-input-group">
-                    <label for="googleAccountInput">Google 電子郵件或暱稱</label>
-                    <input type="text" id="googleAccountInput" class="google-input" placeholder="例如：zack0512@gmail.com 或 沙特" required autocomplete="email">
-                </div>
-                <button type="submit" class="google-btn-primary">
-                    <span>繼續使用 Google 帳號登入</span>
-                </button>
-            </form>
+            <button type="button" id="firebaseGoogleSignInBtn" class="google-oauth-btn">
+                <svg width="20" height="20" viewBox="0 0 48 48">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                </svg>
+                <span id="googleBtnLabel">使用 Google 帳號繼續</span>
+            </button>
+
+            <div class="google-error-msg" id="googleErrorMsg"></div>
+
             <button type="button" class="google-skip-btn" id="skipLoginBtn">先略過，以訪客身分進入</button>
         </div>
     </div>
@@ -1158,9 +1157,10 @@
 
         <!-- 登入後顯示在「沙特萬能控制板」下方的專屬招呼語 -->
         <div class="user-welcome-bar" id="userWelcomeBar">
+            <img id="userAvatarImg" class="user-avatar-img" alt="頭像">
             <span class="user-avatar-dot" id="userAvatarDot">G</span>
             <span id="userWelcomeText">誰誰你好！</span>
-            <button type="button" class="switch-account-btn" id="openLoginModalBtn">切換帳號</button>
+            <button type="button" class="switch-account-btn" id="accountActionBtn">登出</button>
         </div>
         
         <!-- 即時搜尋列 -->
@@ -1257,7 +1257,7 @@
 
     <footer class="reveal">
         <p><strong>🎄 祝大家聖誕快樂！有意製作網站，請洽沙特本人 🎁</strong></p>
-        <p><small>© 2026 沙沙網頁開發社 v.2.3</small></p>
+        <p><small>© 2026 沙沙網頁開發社 v.2.4</small></p>
     </footer>
 
     <aside id="cookieBanner" class="cookie-banner" style="display: none;">
@@ -1267,6 +1267,114 @@
             <button class="btn-decline" onclick="declineCookie()">拒絕 (Reject)</button>
         </div>
     </aside>
+
+    <!-- Firebase Modular SDK (真實 Google 帳號登入與 Analytics) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+        import { 
+            getAuth, 
+            GoogleAuthProvider, 
+            signInWithPopup, 
+            onAuthStateChanged, 
+            signOut 
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBZ9s5Ku8aEzaVEmk_7ztbIiHXI6qmz5H0",
+            authDomain: "my-project-zack0512.firebaseapp.com",
+            databaseURL: "https://my-project-zack0512-default-rtdb.firebaseio.com",
+            projectId: "my-project-zack0512",
+            storageBucket: "my-project-zack0512.firebasestorage.app",
+            messagingSenderId: "972310414233",
+            appId: "1:972310414233:web:64ee4510e681d250530908",
+            measurementId: "G-S6MP3RY3FX"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
+
+        const googleLoginModal = document.getElementById('googleLoginModal');
+        const firebaseGoogleSignInBtn = document.getElementById('firebaseGoogleSignInBtn');
+        const googleBtnLabel = document.getElementById('googleBtnLabel');
+        const googleErrorMsg = document.getElementById('googleErrorMsg');
+        const skipLoginBtn = document.getElementById('skipLoginBtn');
+        const userWelcomeBar = document.getElementById('userWelcomeBar');
+        const userWelcomeText = document.getElementById('userWelcomeText');
+        const userAvatarImg = document.getElementById('userAvatarImg');
+        const userAvatarDot = document.getElementById('userAvatarDot');
+        const accountActionBtn = document.getElementById('accountActionBtn');
+
+        let guestSkipped = false;
+
+        // 監聽 Google 登入狀態
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                const displayName = user.displayName || (user.email ? user.email.split('@')[0] : '貴賓');
+                userWelcomeText.textContent = `✨ ${displayName} 你好！歡迎來到控制板`;
+                
+                if (user.photoURL) {
+                    userAvatarImg.src = user.photoURL;
+                    userAvatarImg.style.display = 'block';
+                    userAvatarDot.style.display = 'none';
+                } else {
+                    userAvatarImg.style.display = 'none';
+                    userAvatarDot.style.display = 'flex';
+                    userAvatarDot.textContent = displayName.charAt(0).toUpperCase();
+                }
+
+                accountActionBtn.textContent = '登出';
+                userWelcomeBar.classList.add('visible');
+                googleLoginModal.classList.add('hidden');
+            } else {
+                if (!guestSkipped) {
+                    googleLoginModal.classList.remove('hidden');
+                }
+                userWelcomeBar.classList.remove('visible');
+            }
+        });
+
+        // 點擊「使用 Google 帳號繼續」呼叫 Google 官方登入彈窗
+        firebaseGoogleSignInBtn.addEventListener('click', async () => {
+            googleErrorMsg.style.display = 'none';
+            firebaseGoogleSignInBtn.disabled = true;
+            googleBtnLabel.textContent = '正在開啟 Google 登入視窗...';
+
+            try {
+                await signInWithPopup(auth, provider);
+            } catch (error) {
+                console.error("Google 登入失敗:", error);
+                googleErrorMsg.style.display = 'block';
+                if (error.code === 'auth/unauthorized-domain') {
+                    googleErrorMsg.textContent = '⚠️ 網域尚未授權：請到 Firebase Console -> Authentication -> Settings -> Authorized domains 新增 zack0512.github.io。';
+                } else if (error.code === 'auth/operation-not-allowed') {
+                    googleErrorMsg.textContent = '⚠️ 尚未開啟 Google 登入：請到 Firebase Console -> Authentication -> Sign-in method 啟用 Google。';
+                } else if (error.code === 'auth/popup-closed-by-user') {
+                    googleErrorMsg.textContent = '你已關閉 Google 登入視窗，請再點一次按鈕登入。';
+                } else {
+                    googleErrorMsg.textContent = `登入發生錯誤 (${error.code})，請稍後再試。`;
+                }
+            } finally {
+                firebaseGoogleSignInBtn.disabled = false;
+                googleBtnLabel.textContent = '使用 Google 帳號繼續';
+            }
+        });
+
+        // 略過登入
+        skipLoginBtn.addEventListener('click', () => {
+            guestSkipped = true;
+            googleLoginModal.classList.add('hidden');
+        });
+
+        // 登出按鈕
+        accountActionBtn.addEventListener('click', async () => {
+            guestSkipped = false;
+            await signOut(auth);
+            googleLoginModal.classList.remove('hidden');
+        });
+    </script>
 
     <script>
         // 0. 頂部寒冷注意橫條關閉邏輯
@@ -1344,7 +1452,7 @@
             el.addEventListener('mouseleave', () => cursorOutline.classList.remove('cursor-hover'));
         });
 
-        // 3. 打字機標題動態效果 + 雙擊重新整理網頁
+        // 3. 打字機標題動態效果 + 點擊「沙特萬能控制板」兩下重新整理網頁
         const textToType = "沙特萬能控制板";
         const typewriterEl = document.getElementById('typewriter');
         const mainDashboardTitle = document.getElementById('mainDashboardTitle');
@@ -1359,12 +1467,10 @@
         }
         setTimeout(typeWriter, 300);
 
-        // 點擊「沙特萬能控制板」兩下就重整網頁
         mainDashboardTitle.addEventListener('dblclick', () => {
             window.location.reload();
         });
 
-        // 手機雙擊防延遲支援
         let lastTapTime = 0;
         mainDashboardTitle.addEventListener('touchend', (e) => {
             const currentTime = new Date().getTime();
@@ -1376,59 +1482,7 @@
             lastTapTime = currentTime;
         });
 
-        // 4. Google 帳號登入跳出頁面邏輯與「誰誰你好」顯示
-        const googleLoginModal = document.getElementById('googleLoginModal');
-        const googleLoginForm = document.getElementById('googleLoginForm');
-        const googleAccountInput = document.getElementById('googleAccountInput');
-        const skipLoginBtn = document.getElementById('skipLoginBtn');
-        const userWelcomeBar = document.getElementById('userWelcomeBar');
-        const userWelcomeText = document.getElementById('userWelcomeText');
-        const userAvatarDot = document.getElementById('userAvatarDot');
-        const openLoginModalBtn = document.getElementById('openLoginModalBtn');
-
-        function extractDisplayName(rawInput) {
-            const trimmed = rawInput.trim();
-            if (trimmed.includes('@')) {
-                return trimmed.split('@')[0];
-            }
-            return trimmed;
-        }
-
-        function showUserGreeting(name) {
-            if (!name) return;
-            userWelcomeText.textContent = `✨ ${name} 你好！歡迎來到控制板`;
-            userAvatarDot.textContent = name.charAt(0).toUpperCase();
-            userWelcomeBar.classList.add('visible');
-        }
-
-        // 檢查是否已經登入過
-        const savedGoogleUser = localStorage.getItem('saudi_dashboard_google_user');
-        if (savedGoogleUser) {
-            googleLoginModal.classList.add('hidden');
-            showUserGreeting(savedGoogleUser);
-        }
-
-        googleLoginForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const rawVal = googleAccountInput.value;
-            if (!rawVal.trim()) return;
-            const displayName = extractDisplayName(rawVal);
-            localStorage.setItem('saudi_dashboard_google_user', displayName);
-            googleLoginModal.classList.add('hidden');
-            showUserGreeting(displayName);
-        });
-
-        skipLoginBtn.addEventListener('click', () => {
-            googleLoginModal.classList.add('hidden');
-        });
-
-        openLoginModalBtn.addEventListener('click', () => {
-            googleAccountInput.value = localStorage.getItem('saudi_dashboard_google_user') || '';
-            googleLoginModal.classList.remove('hidden');
-            setTimeout(() => googleAccountInput.focus(), 100);
-        });
-
-        // 5. 3D 卡片懸停與滑鼠互動
+        // 4. 3D 卡片懸停與滑鼠互動
         const tiltCards = document.querySelectorAll('.tilt-effect');
 
         tiltCards.forEach(card => {
@@ -1452,7 +1506,7 @@
             });
         });
 
-        // 6. 滾動/滑動觸發 (IntersectionObserver)
+        // 5. 滾動/滑動觸發 (IntersectionObserver)
         const revealElements = document.querySelectorAll('.reveal');
 
         const revealObserver = new IntersectionObserver((entries) => {
@@ -1468,7 +1522,7 @@
 
         revealElements.forEach(el => revealObserver.observe(el));
 
-        // 7. 即時搜尋與快捷鍵支援
+        // 6. 即時搜尋與快捷鍵支援
         const searchInput = document.getElementById('searchInput');
         const searchItems = document.querySelectorAll('.search-item');
 
@@ -1486,7 +1540,7 @@
         });
 
         window.addEventListener('keydown', (e) => {
-            if (e.key === '/' && document.activeElement !== searchInput && document.activeElement !== googleAccountInput) {
+            if (e.key === '/' && document.activeElement !== searchInput) {
                 e.preventDefault();
                 searchInput.focus();
             } else if (e.key === 'Escape' && document.activeElement === searchInput) {
@@ -1496,7 +1550,7 @@
             }
         });
 
-        // 8. 手動切換主題 (Light/Dark Theme Toggle)
+        // 7. 手動切換主題 (Light/Dark Theme Toggle)
         const themeToggleBtn = document.getElementById('themeToggleBtn');
         const savedTheme = localStorage.getItem('user-theme') || 'dark';
 
@@ -1513,7 +1567,7 @@
             applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
         });
 
-        // 9. 動態招呼語與時間顯示
+        // 8. 動態招呼語與時間顯示
         function updateGreeting() {
             const greetingEl = document.getElementById('greetingTime');
             const now = new Date();
@@ -1531,12 +1585,12 @@
         updateGreeting();
         setInterval(updateGreeting, 10000);
 
-        // 10. 全螢幕飄雪特效 (Canvas)
+        // 9. 全螢幕飄雪特效 (Canvas)
         const snowCanvas = document.getElementById('snowCanvas');
         const snowCtx = snowCanvas.getContext('2d');
         let snowflakes = [];
 
-        // 11. 點擊聖誕老人狂掉禮物物理畫布 (Canvas)
+        // 10. 點擊聖誕老人狂掉禮物物理畫布 (Canvas)
         const giftCanvas = document.getElementById('giftCanvas');
         const giftCtx = giftCanvas.getContext('2d');
         let fallingGifts = [];
@@ -1566,33 +1620,31 @@
         }
         createSnowflakes();
 
-        // 禮物盒樣式庫
         const giftStyles = [
-            { box: '#ef4444', ribbon: '#facc15' }, // 紅底金帶
-            { box: '#2563eb', ribbon: '#ffffff' }, // 藍底白帶
-            { box: '#16a34a', ribbon: '#ef4444' }, // 綠底紅帶
-            { box: '#9333ea', ribbon: '#fde047' }, // 紫底黃帶
-            { box: '#f59e0b', ribbon: '#dc2626' }  // 橘底紅帶
+            { box: '#ef4444', ribbon: '#facc15' },
+            { box: '#2563eb', ribbon: '#ffffff' },
+            { box: '#16a34a', ribbon: '#ef4444' },
+            { box: '#9333ea', ribbon: '#fde047' },
+            { box: '#f59e0b', ribbon: '#dc2626' }
         ];
 
         function spawnGiftFromSanta(x, y) {
             const style = giftStyles[Math.floor(Math.random() * giftStyles.length)];
-            const size = Math.random() * 14 + 22; // 22px ~ 36px 大小
+            const size = Math.random() * 14 + 22;
             fallingGifts.push({
                 x: x + (Math.random() * 40 - 20),
                 y: y + (Math.random() * 20 - 10),
-                vx: (Math.random() - 0.5) * 7, // 水平彈開速度
-                vy: -(Math.random() * 4 + 1.5), // 先微往上拋再往下掉
+                vx: (Math.random() - 0.5) * 7,
+                vy: -(Math.random() * 4 + 1.5),
                 gravity: 0.32,
                 size: size,
                 angle: Math.random() * Math.PI * 2,
                 vAngle: (Math.random() - 0.5) * 0.18,
                 bounce: 0.45,
                 style: style,
-                life: 600 // 落地停留約 8~10 秒後淡出，避免畫面過載
+                life: 600
             });
 
-            // 限制畫面上最多同時存在 250 個禮物，確保狂點依然超順暢
             if (fallingGifts.length > 250) {
                 fallingGifts.shift();
             }
@@ -1609,7 +1661,6 @@
             const s = gift.size;
             const half = s / 2;
 
-            // 禮物盒本體與立體陰影
             ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
             ctx.shadowBlur = 6;
             ctx.shadowOffsetY = 4;
@@ -1618,14 +1669,12 @@
             ctx.roundRect(-half, -half, s, s, 4);
             ctx.fill();
 
-            // 十字緞帶
             ctx.shadowColor = 'transparent';
             ctx.fillStyle = gift.style.ribbon;
             const ribbonW = Math.max(4, s * 0.2);
             ctx.fillRect(-ribbonW / 2, -half, ribbonW, s);
             ctx.fillRect(-half, -ribbonW / 2, s, ribbonW);
 
-            // 頂部蝴蝶結
             ctx.beginPath();
             ctx.arc(-ribbonW * 0.6, -half - 2, ribbonW * 0.55, 0, Math.PI * 2);
             ctx.arc(ribbonW * 0.6, -half - 2, ribbonW * 0.55, 0, Math.PI * 2);
@@ -1635,7 +1684,6 @@
         }
 
         function renderEffects() {
-            // 1. 繪製雪花
             snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
             const isLight = document.documentElement.getAttribute('data-theme') === 'light';
 
@@ -1658,7 +1706,6 @@
                 if (flake.x < 0) flake.x = snowCanvas.width;
             });
 
-            // 2. 繪製與更新掉落的禮物
             giftCtx.clearRect(0, 0, giftCanvas.width, giftCanvas.height);
             const floorY = giftCanvas.height - 22;
 
@@ -1669,7 +1716,6 @@
                 g.y += g.vy;
                 g.angle += g.vAngle;
 
-                // 碰到畫面左右邊界反彈
                 if (g.x < g.size / 2) {
                     g.x = g.size / 2;
                     g.vx *= -0.7;
@@ -1678,7 +1724,6 @@
                     g.vx *= -0.7;
                 }
 
-                // 碰到最底部雪地彈跳並停住
                 if (g.y >= floorY - g.size / 2) {
                     g.y = floorY - g.size / 2;
                     if (Math.abs(g.vy) > 1.5) {
@@ -1704,15 +1749,14 @@
         }
         renderEffects();
 
-        // 12. 3D 聖誕老人雪橇每 1 分鐘飛越一次 + 點擊噴禮物事件
+        // 11. 3D 聖誕老人雪橇每 1 分鐘飛越一次 + 點擊噴禮物事件
         const santaWrapper = document.getElementById('santa3dWrapper');
 
         function handleSantaGiftDrop(e) {
             e.stopPropagation();
             const rect = santaWrapper.getBoundingClientRect();
-            const dropX = rect.left + rect.width * 0.35; // 從雪橇禮物袋位置掉出
+            const dropX = rect.left + rect.width * 0.35;
             const dropY = rect.top + rect.height * 0.65;
-            // 每點一下掉出 1~2 個禮物，狂點就會有超級無敵多！
             spawnGiftFromSanta(dropX, dropY);
             if (Math.random() > 0.45) {
                 spawnGiftFromSanta(dropX + 10, dropY - 5);
