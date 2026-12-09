@@ -70,7 +70,7 @@
         body {
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             margin: 0;
-            padding: 64px 20px 140px 20px; /* 底部留空間給聖誕樹與禮物 */
+            padding: 64px 20px 140px 20px;
             background: var(--bg-gradient);
             background-attachment: fixed;
             color: var(--text-color);
@@ -157,20 +157,63 @@
             z-index: 500;
         }
 
-        /* 3D 聖誕老人飛越容器 (在按鈕上方) */
+        /* 掉落禮物畫布 */
+        #giftCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 550;
+        }
+
+        /* 3D 聖誕老人飛越容器 (在按鈕上方，可點擊狂噴禮物！) */
         .santa-3d-wrapper {
             position: fixed;
             top: 38%;
             left: -320px;
-            z-index: 600;
-            pointer-events: none;
+            z-index: 650;
+            pointer-events: auto; /* 允許點擊！ */
+            cursor: pointer !important;
             perspective: 900px;
             display: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            padding: 15px; /* 擴大點擊感應範圍 */
         }
 
         .santa-3d-wrapper.flying {
             display: block;
-            animation: santaFlyAcross 9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            animation: santaFlyAcross 11s linear forwards;
+        }
+
+        .santa-3d-wrapper:active .santa-3d-model {
+            transform: scale(1.22) rotateZ(-8deg) !important;
+            filter: drop-shadow(0 0 25px #fde047);
+        }
+
+        .santa-click-hint {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(220, 38, 38, 0.92);
+            color: #fef08a;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 12px;
+            border: 1.5px solid #facc15;
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            animation: hintPulse 0.8s infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes hintPulse {
+            0% { transform: translateX(-50%) scale(0.95); }
+            100% { transform: translateX(-50%) scale(1.08); }
         }
 
         .santa-3d-model {
@@ -180,25 +223,26 @@
             transform-style: preserve-3d;
             animation: santa3DBob 1.4s ease-in-out infinite alternate;
             filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.45));
+            transition: transform 0.08s ease;
         }
 
         @keyframes santaFlyAcross {
             0% {
                 left: -320px;
-                transform: translateY(20px) scale(0.85);
+                transform: translateY(20px) scale(0.9);
             }
             25% {
                 transform: translateY(-25px) scale(1.05);
             }
             50% {
-                transform: translateY(10px) scale(1.15);
+                transform: translateY(10px) scale(1.12);
             }
             75% {
                 transform: translateY(-20px) scale(1.05);
             }
             100% {
                 left: calc(100vw + 320px);
-                transform: translateY(15px) scale(0.85);
+                transform: translateY(15px) scale(0.9);
             }
         }
 
@@ -209,6 +253,189 @@
             100% {
                 transform: rotateY(15deg) rotateX(-6deg) rotateZ(5deg);
             }
+        }
+
+        /* Google 帳號登入彈窗 (Modal) */
+        .google-login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 20000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .google-login-overlay.hidden {
+            display: none;
+        }
+
+        .google-login-card {
+            background: #ffffff;
+            color: #1f2937;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 24px;
+            padding: 36px 30px 30px 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            position: relative;
+            animation: modalPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalPopIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .google-logo-svg {
+            width: 44px;
+            height: 44px;
+            margin-bottom: 12px;
+        }
+
+        .google-login-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin: 0 0 6px 0;
+            color: #111827;
+        }
+
+        .google-login-subtitle {
+            font-size: 0.92rem;
+            color: #4b5563;
+            margin: 0 0 22px 0;
+            line-height: 1.4;
+        }
+
+        .google-input-group {
+            text-align: left;
+            margin-bottom: 14px;
+        }
+
+        .google-input-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 5px;
+        }
+
+        .google-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 0.98rem;
+            color: #111827;
+            background: #f9fafb;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .google-input:focus {
+            border-color: #1a73e8;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+        }
+
+        .google-btn-primary {
+            width: 100%;
+            padding: 12px 16px;
+            background: #1a73e8;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.35);
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .google-btn-primary:hover {
+            background: #1557b0;
+            transform: translateY(-1px);
+        }
+
+        .google-skip-btn {
+            margin-top: 14px;
+            background: none;
+            border: none;
+            color: #6b7280;
+            font-size: 0.85rem;
+            text-decoration: underline;
+            cursor: pointer !important;
+        }
+
+        /* 登入後的「誰誰你好」專屬歡迎橫幅 */
+        .user-welcome-bar {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.15), rgba(37, 99, 235, 0.18));
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            padding: 8px 18px;
+            border-radius: 999px;
+            margin: -6px 0 18px 0;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-color);
+            box-shadow: 0 4px 15px var(--primary-glow);
+            backdrop-filter: blur(8px);
+            animation: welcomeFadeIn 0.5s ease;
+        }
+
+        .user-welcome-bar.visible {
+            display: inline-flex;
+        }
+
+        @keyframes welcomeFadeIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-avatar-dot {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #ef4444);
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .switch-account-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            padding: 3px 9px;
+            border-radius: 12px;
+            cursor: pointer !important;
+            transition: all 0.2s;
+        }
+
+        .switch-account-btn:hover {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
         }
 
         /* 底部聖誕樹與禮物背景裝飾 */
@@ -362,7 +589,7 @@
             z-index: 10;
         }
 
-        /* 頁首 Logo 樣式：確保圖片清晰顯示並帶有聖誕紅金節慶光暈 */
+        /* 頁首 Logo 樣式 */
         .header-logo-container {
             position: relative;
             width: 126px;
@@ -428,8 +655,9 @@
             font-weight: 600;
         }
 
-        h1 {
-            margin: 0 0 16px 0;
+        /* 雙擊重新整理標題 */
+        h1#mainDashboardTitle {
+            margin: 0 0 14px 0;
             font-size: 2.5rem;
             font-weight: 800;
             letter-spacing: -0.5px;
@@ -440,6 +668,13 @@
             background: linear-gradient(135deg, var(--text-color) 30%, var(--primary-color) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            cursor: pointer !important;
+            user-select: none;
+            transition: transform 0.15s ease;
+        }
+
+        h1#mainDashboardTitle:active {
+            transform: scale(0.96);
         }
 
         .typewriter-cursor {
@@ -712,13 +947,42 @@
 </head>
 <body>
 
+    <!-- Google 帳號登入跳出頁面 -->
+    <div class="google-login-overlay" id="googleLoginModal" role="dialog" aria-modal="true" aria-labelledby="googleLoginHeading">
+        <div class="google-login-card">
+            <!-- Google 官方四色 G Logo -->
+            <svg class="google-logo-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            <h2 class="google-login-title" id="googleLoginHeading">使用 Google 帳戶登入</h2>
+            <p class="google-login-subtitle">登入「沙特萬能控制板」以顯示專屬歡迎語</p>
+
+            <form id="googleLoginForm">
+                <div class="google-input-group">
+                    <label for="googleAccountInput">Google 電子郵件或暱稱</label>
+                    <input type="text" id="googleAccountInput" class="google-input" placeholder="例如：zack0512@gmail.com 或 沙特" required autocomplete="email">
+                </div>
+                <button type="submit" class="google-btn-primary">
+                    <span>繼續使用 Google 帳號登入</span>
+                </button>
+            </form>
+            <button type="button" class="google-skip-btn" id="skipLoginBtn">先略過，以訪客身分進入</button>
+        </div>
+    </div>
+
     <!-- 全螢幕飄雪特效 -->
     <canvas id="snowCanvas"></canvas>
 
-    <!-- 3D 聖誕老人雪橇 (每 1 分鐘飛越按鈕上方一次) -->
-    <div class="santa-3d-wrapper" id="santa3dWrapper" aria-hidden="true">
+    <!-- 掉落禮物物理特效畫布 -->
+    <canvas id="giftCanvas"></canvas>
+
+    <!-- 3D 聖誕老人雪橇 (每 1 分鐘飛越按鈕上方一次，點擊狂噴禮物！) -->
+    <div class="santa-3d-wrapper" id="santa3dWrapper" title="狂點聖誕老人掉禮物！">
+        <div class="santa-click-hint">🎁 狂點我掉禮物！</div>
         <div class="santa-3d-model">
-            <!-- 3D 質感立體 SVG 聖誕老人與馴鹿雪橇 -->
             <svg width="260" height="110" viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <radialGradient id="santaHatGrad" cx="35%" cy="35%" r="65%">
@@ -758,20 +1022,18 @@
                 <circle cx="32" cy="62" r="4" fill="#fde047" opacity="0.9"/>
                 <circle cx="25" cy="82" r="2.5" fill="#ffffff" opacity="0.7"/>
 
-                <!-- 禮物袋 (3D 圓弧陰影) -->
+                <!-- 禮物袋 -->
                 <ellipse cx="62" cy="52" rx="18" ry="20" fill="#15803d"/>
                 <ellipse cx="58" cy="48" rx="13" ry="15" fill="#22c55e" opacity="0.6"/>
-                <!-- 禮物盒露出一角 -->
                 <rect x="48" y="32" width="14" height="14" rx="2" transform="rotate(-15 48 32)" fill="#3b82f6"/>
                 <rect x="53" y="31" width="3" height="14" transform="rotate(-15 53 31)" fill="#facc15"/>
 
                 <!-- 聖誕老人身體與披風 -->
                 <ellipse cx="88" cy="54" rx="17" ry="19" fill="url(#santaHatGrad)"/>
-                <!-- 白色毛邊 -->
                 <path d="M74 46 Q88 52 102 46" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none"/>
                 <!-- 聖誕老人頭部 -->
                 <circle cx="90" cy="33" r="11" fill="url(#faceGrad)"/>
-                <!-- 3D 蓬鬆白鬍子 -->
+                <!-- 蓬鬆白鬍子 -->
                 <path d="M80 35 Q82 48 92 48 Q102 47 101 35 Q92 39 80 35 Z" fill="#f8fafc"/>
                 <!-- 眼睛與紅鼻子 -->
                 <circle cx="94" cy="31" r="1.5" fill="#1e293b"/>
@@ -792,21 +1054,15 @@
                 <!-- 韁繩 -->
                 <path d="M100 48 Q145 58 192 46" stroke="#fde047" stroke-width="2" fill="none"/>
 
-                <!-- 領頭紅鼻子馴鹿魯道夫 (3D 質感) -->
-                <!-- 馴鹿腿部 -->
+                <!-- 領頭紅鼻子馴鹿魯道夫 -->
                 <line x1="185" y1="62" x2="174" y2="78" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
                 <line x1="210" y1="62" x2="225" y2="75" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
-                <!-- 馴鹿身體 -->
                 <ellipse cx="198" cy="54" rx="19" ry="11" transform="rotate(-8 198 54)" fill="url(#reindeerBody)"/>
-                <!-- 馴鹿脖子與頭 -->
                 <path d="M208 48 L216 32 L228 34 L222 50 Z" fill="url(#reindeerBody)"/>
                 <ellipse cx="224" cy="33" rx="11" ry="7.5" fill="url(#reindeerBody)"/>
-                <!-- 鹿角 -->
                 <path d="M218 27 L214 14 M216 20 L210 18 M222 26 L224 13 M223 19 L229 17" stroke="#fef3c7" stroke-width="2.5" stroke-linecap="round"/>
-                <!-- 發光紅鼻子 -->
                 <circle cx="235" cy="34" r="4.5" fill="url(#redNose)"/>
                 <circle cx="225" cy="31" r="1.8" fill="#0f172a"/>
-                <!-- 聖誕鈴鐺項圈 -->
                 <path d="M207 45 L219 49" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
                 <circle cx="215" cy="50" r="3" fill="#facc15"/>
             </svg>
@@ -820,15 +1076,11 @@
         <!-- 左側聖誕樹與禮物堆 -->
         <div class="christmas-cluster">
             <svg width="160" height="145" viewBox="0 0 160 145" xmlns="http://www.w3.org/2000/svg">
-                <!-- 樹幹 -->
                 <rect x="44" y="110" width="16" height="26" fill="#78350f"/>
-                <!-- 聖誕樹三層樹冠 -->
                 <polygon points="52,12 18,55 86,55" fill="#15803d"/>
                 <polygon points="52,36 12,85 92,85" fill="#166534"/>
                 <polygon points="52,62 6,115 98,115" fill="#14532d"/>
-                <!-- 樹頂星星 -->
                 <polygon points="52,2 55,10 64,10 57,15 59,23 52,18 45,23 47,15 40,10 49,10" fill="#facc15" class="twinkle-light"/>
-                <!-- 裝飾彩球 -->
                 <circle cx="42" cy="46" r="4" fill="#ef4444" class="twinkle-light"/>
                 <circle cx="62" cy="50" r="3.5" fill="#38bdf8" class="twinkle-light"/>
                 <circle cx="34" cy="74" r="4.5" fill="#facc15" class="twinkle-light"/>
@@ -837,15 +1089,12 @@
                 <circle cx="28" cy="104" r="4" fill="#38bdf8" class="twinkle-light"/>
                 <circle cx="76" cy="105" r="4" fill="#facc15" class="twinkle-light"/>
 
-                <!-- 禮物盒 1 (紅底金緞帶) -->
                 <rect x="78" y="106" width="32" height="30" rx="3" fill="#dc2626"/>
                 <rect x="91" y="106" width="6" height="30" fill="#facc15"/>
                 <rect x="78" y="118" width="32" height="6" fill="#facc15"/>
-                <!-- 禮物盒 2 (藍底白緞帶) -->
                 <rect x="112" y="114" width="26" height="22" rx="3" fill="#2563eb"/>
                 <rect x="122" y="114" width="5" height="22" fill="#f8fafc"/>
                 <rect x="112" y="122" width="26" height="5" fill="#f8fafc"/>
-                <!-- 小禮物盒 3 (疊在上方) -->
                 <rect x="86" y="88" width="20" height="18" rx="2" fill="#10b981"/>
                 <rect x="94" y="88" width="4" height="18" fill="#fef08a"/>
             </svg>
@@ -854,24 +1103,18 @@
         <!-- 右側聖誕樹與禮物堆 -->
         <div class="christmas-cluster">
             <svg width="160" height="145" viewBox="0 0 160 145" xmlns="http://www.w3.org/2000/svg">
-                <!-- 禮物盒 A (紫底金緞帶) -->
                 <rect x="18" y="112" width="28" height="24" rx="3" fill="#7c3aed"/>
                 <rect x="29" y="112" width="5" height="24" fill="#fde047"/>
                 <rect x="18" y="121" width="28" height="5" fill="#fde047"/>
-                <!-- 禮物盒 B (金黃底紅緞帶) -->
                 <rect x="48" y="104" width="34" height="32" rx="3" fill="#f59e0b"/>
                 <rect x="62" y="104" width="6" height="32" fill="#dc2626"/>
                 <rect x="48" y="117" width="34" height="6" fill="#dc2626"/>
 
-                <!-- 樹幹 -->
                 <rect x="102" y="110" width="16" height="26" fill="#78350f"/>
-                <!-- 聖誕樹三層樹冠 -->
                 <polygon points="110,16 78,56 142,56" fill="#15803d"/>
                 <polygon points="110,38 72,86 148,86" fill="#166534"/>
                 <polygon points="110,64 66,115 154,115" fill="#14532d"/>
-                <!-- 樹頂星星 -->
                 <polygon points="110,6 113,14 122,14 115,19 117,27 110,22 103,27 105,19 98,14 107,14" fill="#facc15" class="twinkle-light"/>
-                <!-- 裝飾彩球 -->
                 <circle cx="102" cy="48" r="4" fill="#38bdf8" class="twinkle-light"/>
                 <circle cx="120" cy="51" r="3.5" fill="#ef4444" class="twinkle-light"/>
                 <circle cx="94" cy="76" r="4.5" fill="#f43f5e" class="twinkle-light"/>
@@ -897,7 +1140,7 @@
     <button class="theme-toggle-btn" id="themeToggleBtn">🌙 暗色模式</button>
 
     <header class="reveal">
-        <!-- 頁首 Logo：已對應你 GitHub 上的 IMG_20261001_180441.jpg -->
+        <!-- 頁首 Logo -->
         <div class="header-logo-container">
             <span class="logo-santa-hat">🎅</span>
             <img src="IMG_20261001_180441.jpg" alt="沙特萬能控制板 Logo" class="header-logo">
@@ -908,10 +1151,17 @@
         <!-- 動態時間招呼語 -->
         <div class="greeting-time" id="greetingTime">載入即時時間...</div>
 
-        <!-- 動態打字機標題 -->
-        <h1>
+        <!-- 動態打字機標題 (點擊兩下重新整理網頁) -->
+        <h1 id="mainDashboardTitle" title="快速連點兩下可重新整理網頁">
             <span id="typewriter"></span><span class="typewriter-cursor"></span>
         </h1>
+
+        <!-- 登入後顯示在「沙特萬能控制板」下方的專屬招呼語 -->
+        <div class="user-welcome-bar" id="userWelcomeBar">
+            <span class="user-avatar-dot" id="userAvatarDot">G</span>
+            <span id="userWelcomeText">誰誰你好！</span>
+            <button type="button" class="switch-account-btn" id="openLoginModalBtn">切換帳號</button>
+        </div>
         
         <!-- 即時搜尋列 -->
         <div class="search-container">
@@ -1007,7 +1257,7 @@
 
     <footer class="reveal">
         <p><strong>🎄 祝大家聖誕快樂！有意製作網站，請洽沙特本人 🎁</strong></p>
-        <p><small>© 2026 沙沙網頁開發社 v.2.2</small></p>
+        <p><small>© 2026 沙沙網頁開發社 v.2.3</small></p>
     </footer>
 
     <aside id="cookieBanner" class="cookie-banner" style="display: none;">
@@ -1094,9 +1344,10 @@
             el.addEventListener('mouseleave', () => cursorOutline.classList.remove('cursor-hover'));
         });
 
-        // 3. 打字機標題動態效果
+        // 3. 打字機標題動態效果 + 雙擊重新整理網頁
         const textToType = "沙特萬能控制板";
         const typewriterEl = document.getElementById('typewriter');
+        const mainDashboardTitle = document.getElementById('mainDashboardTitle');
         let charIndex = 0;
 
         function typeWriter() {
@@ -1108,7 +1359,76 @@
         }
         setTimeout(typeWriter, 300);
 
-        // 4. 3D 卡片懸停與滑鼠互動
+        // 點擊「沙特萬能控制板」兩下就重整網頁
+        mainDashboardTitle.addEventListener('dblclick', () => {
+            window.location.reload();
+        });
+
+        // 手機雙擊防延遲支援
+        let lastTapTime = 0;
+        mainDashboardTitle.addEventListener('touchend', (e) => {
+            const currentTime = new Date().getTime();
+            const tapLength = currentTime - lastTapTime;
+            if (tapLength < 350 && tapLength > 0) {
+                e.preventDefault();
+                window.location.reload();
+            }
+            lastTapTime = currentTime;
+        });
+
+        // 4. Google 帳號登入跳出頁面邏輯與「誰誰你好」顯示
+        const googleLoginModal = document.getElementById('googleLoginModal');
+        const googleLoginForm = document.getElementById('googleLoginForm');
+        const googleAccountInput = document.getElementById('googleAccountInput');
+        const skipLoginBtn = document.getElementById('skipLoginBtn');
+        const userWelcomeBar = document.getElementById('userWelcomeBar');
+        const userWelcomeText = document.getElementById('userWelcomeText');
+        const userAvatarDot = document.getElementById('userAvatarDot');
+        const openLoginModalBtn = document.getElementById('openLoginModalBtn');
+
+        function extractDisplayName(rawInput) {
+            const trimmed = rawInput.trim();
+            if (trimmed.includes('@')) {
+                return trimmed.split('@')[0];
+            }
+            return trimmed;
+        }
+
+        function showUserGreeting(name) {
+            if (!name) return;
+            userWelcomeText.textContent = `✨ ${name} 你好！歡迎來到控制板`;
+            userAvatarDot.textContent = name.charAt(0).toUpperCase();
+            userWelcomeBar.classList.add('visible');
+        }
+
+        // 檢查是否已經登入過
+        const savedGoogleUser = localStorage.getItem('saudi_dashboard_google_user');
+        if (savedGoogleUser) {
+            googleLoginModal.classList.add('hidden');
+            showUserGreeting(savedGoogleUser);
+        }
+
+        googleLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const rawVal = googleAccountInput.value;
+            if (!rawVal.trim()) return;
+            const displayName = extractDisplayName(rawVal);
+            localStorage.setItem('saudi_dashboard_google_user', displayName);
+            googleLoginModal.classList.add('hidden');
+            showUserGreeting(displayName);
+        });
+
+        skipLoginBtn.addEventListener('click', () => {
+            googleLoginModal.classList.add('hidden');
+        });
+
+        openLoginModalBtn.addEventListener('click', () => {
+            googleAccountInput.value = localStorage.getItem('saudi_dashboard_google_user') || '';
+            googleLoginModal.classList.remove('hidden');
+            setTimeout(() => googleAccountInput.focus(), 100);
+        });
+
+        // 5. 3D 卡片懸停與滑鼠互動
         const tiltCards = document.querySelectorAll('.tilt-effect');
 
         tiltCards.forEach(card => {
@@ -1132,7 +1452,7 @@
             });
         });
 
-        // 5. 滾動/滑動觸發 (IntersectionObserver)
+        // 6. 滾動/滑動觸發 (IntersectionObserver)
         const revealElements = document.querySelectorAll('.reveal');
 
         const revealObserver = new IntersectionObserver((entries) => {
@@ -1148,7 +1468,7 @@
 
         revealElements.forEach(el => revealObserver.observe(el));
 
-        // 6. 即時搜尋與快捷鍵支援
+        // 7. 即時搜尋與快捷鍵支援
         const searchInput = document.getElementById('searchInput');
         const searchItems = document.querySelectorAll('.search-item');
 
@@ -1166,7 +1486,7 @@
         });
 
         window.addEventListener('keydown', (e) => {
-            if (e.key === '/' && document.activeElement !== searchInput) {
+            if (e.key === '/' && document.activeElement !== searchInput && document.activeElement !== googleAccountInput) {
                 e.preventDefault();
                 searchInput.focus();
             } else if (e.key === 'Escape' && document.activeElement === searchInput) {
@@ -1176,7 +1496,7 @@
             }
         });
 
-        // 7. 手動切換主題 (Light/Dark Theme Toggle)
+        // 8. 手動切換主題 (Light/Dark Theme Toggle)
         const themeToggleBtn = document.getElementById('themeToggleBtn');
         const savedTheme = localStorage.getItem('user-theme') || 'dark';
 
@@ -1193,16 +1513,16 @@
             applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
         });
 
-        // 8. 動態招呼語與時間顯示
+        // 9. 動態招呼語與時間顯示
         function updateGreeting() {
             const greetingEl = document.getElementById('greetingTime');
             const now = new Date();
             const hours = now.getHours();
             let periodGreeting = "👋 歡迎來到";
 
-            if (hours >= 5 && hours < 12) periodGreeting = "🌅 早安！歡迎來到";
+            if (hours >= 5 && hours < 12) periodGreeting = "🌅 早上好！歡迎來到";
             else if (hours >= 12 && hours < 18) periodGreeting = "☀️ 午安！歡迎來到";
-            else periodGreeting = "🌙 晚安！歡迎來到";
+            else periodGreeting = "🌙 晚上好！歡迎來到";
 
             const timeString = now.toLocaleTimeString('zh-TW', { hour12: false, hour: '2-digit', minute: '2-digit' });
             greetingEl.textContent = `${periodGreeting} | 當前時間 ${timeString}`;
@@ -1211,17 +1531,24 @@
         updateGreeting();
         setInterval(updateGreeting, 10000);
 
-        // 9. 全螢幕飄雪特效 (Canvas)
+        // 10. 全螢幕飄雪特效 (Canvas)
         const snowCanvas = document.getElementById('snowCanvas');
-        const ctx = snowCanvas.getContext('2d');
+        const snowCtx = snowCanvas.getContext('2d');
         let snowflakes = [];
 
-        function resizeSnowCanvas() {
+        // 11. 點擊聖誕老人狂掉禮物物理畫布 (Canvas)
+        const giftCanvas = document.getElementById('giftCanvas');
+        const giftCtx = giftCanvas.getContext('2d');
+        let fallingGifts = [];
+
+        function resizeCanvases() {
             snowCanvas.width = window.innerWidth;
             snowCanvas.height = window.innerHeight;
+            giftCanvas.width = window.innerWidth;
+            giftCanvas.height = window.innerHeight;
         }
-        window.addEventListener('resize', resizeSnowCanvas);
-        resizeSnowCanvas();
+        window.addEventListener('resize', resizeCanvases);
+        resizeCanvases();
 
         function createSnowflakes() {
             const count = Math.min(80, Math.floor(window.innerWidth / 12));
@@ -1239,17 +1566,86 @@
         }
         createSnowflakes();
 
-        function renderSnow() {
-            ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+        // 禮物盒樣式庫
+        const giftStyles = [
+            { box: '#ef4444', ribbon: '#facc15' }, // 紅底金帶
+            { box: '#2563eb', ribbon: '#ffffff' }, // 藍底白帶
+            { box: '#16a34a', ribbon: '#ef4444' }, // 綠底紅帶
+            { box: '#9333ea', ribbon: '#fde047' }, // 紫底黃帶
+            { box: '#f59e0b', ribbon: '#dc2626' }  // 橘底紅帶
+        ];
+
+        function spawnGiftFromSanta(x, y) {
+            const style = giftStyles[Math.floor(Math.random() * giftStyles.length)];
+            const size = Math.random() * 14 + 22; // 22px ~ 36px 大小
+            fallingGifts.push({
+                x: x + (Math.random() * 40 - 20),
+                y: y + (Math.random() * 20 - 10),
+                vx: (Math.random() - 0.5) * 7, // 水平彈開速度
+                vy: -(Math.random() * 4 + 1.5), // 先微往上拋再往下掉
+                gravity: 0.32,
+                size: size,
+                angle: Math.random() * Math.PI * 2,
+                vAngle: (Math.random() - 0.5) * 0.18,
+                bounce: 0.45,
+                style: style,
+                life: 600 // 落地停留約 8~10 秒後淡出，避免畫面過載
+            });
+
+            // 限制畫面上最多同時存在 250 個禮物，確保狂點依然超順暢
+            if (fallingGifts.length > 250) {
+                fallingGifts.shift();
+            }
+        }
+
+        function drawGiftBox(ctx, gift) {
+            ctx.save();
+            ctx.translate(gift.x, gift.y);
+            ctx.rotate(gift.angle);
+            if (gift.life < 60) {
+                ctx.globalAlpha = gift.life / 60;
+            }
+
+            const s = gift.size;
+            const half = s / 2;
+
+            // 禮物盒本體與立體陰影
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+            ctx.shadowBlur = 6;
+            ctx.shadowOffsetY = 4;
+            ctx.fillStyle = gift.style.box;
+            ctx.beginPath();
+            ctx.roundRect(-half, -half, s, s, 4);
+            ctx.fill();
+
+            // 十字緞帶
+            ctx.shadowColor = 'transparent';
+            ctx.fillStyle = gift.style.ribbon;
+            const ribbonW = Math.max(4, s * 0.2);
+            ctx.fillRect(-ribbonW / 2, -half, ribbonW, s);
+            ctx.fillRect(-half, -ribbonW / 2, s, ribbonW);
+
+            // 頂部蝴蝶結
+            ctx.beginPath();
+            ctx.arc(-ribbonW * 0.6, -half - 2, ribbonW * 0.55, 0, Math.PI * 2);
+            ctx.arc(ribbonW * 0.6, -half - 2, ribbonW * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function renderEffects() {
+            // 1. 繪製雪花
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
             const isLight = document.documentElement.getAttribute('data-theme') === 'light';
 
             snowflakes.forEach(flake => {
-                ctx.beginPath();
-                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-                ctx.fillStyle = isLight 
+                snowCtx.beginPath();
+                snowCtx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                snowCtx.fillStyle = isLight 
                     ? `rgba(148, 163, 184, ${flake.opacity + 0.15})` 
                     : `rgba(255, 255, 255, ${flake.opacity})`;
-                ctx.fill();
+                snowCtx.fill();
 
                 flake.y += flake.speedY;
                 flake.x += flake.speedX + Math.sin(flake.y * 0.015) * 0.3;
@@ -1262,24 +1658,78 @@
                 if (flake.x < 0) flake.x = snowCanvas.width;
             });
 
-            requestAnimationFrame(renderSnow);
-        }
-        renderSnow();
+            // 2. 繪製與更新掉落的禮物
+            giftCtx.clearRect(0, 0, giftCanvas.width, giftCanvas.height);
+            const floorY = giftCanvas.height - 22;
 
-        // 10. 3D 聖誕老人雪橇每 1 分鐘飛越一次
+            for (let i = fallingGifts.length - 1; i >= 0; i--) {
+                const g = fallingGifts[i];
+                g.vy += g.gravity;
+                g.x += g.vx;
+                g.y += g.vy;
+                g.angle += g.vAngle;
+
+                // 碰到畫面左右邊界反彈
+                if (g.x < g.size / 2) {
+                    g.x = g.size / 2;
+                    g.vx *= -0.7;
+                } else if (g.x > giftCanvas.width - g.size / 2) {
+                    g.x = giftCanvas.width - g.size / 2;
+                    g.vx *= -0.7;
+                }
+
+                // 碰到最底部雪地彈跳並停住
+                if (g.y >= floorY - g.size / 2) {
+                    g.y = floorY - g.size / 2;
+                    if (Math.abs(g.vy) > 1.5) {
+                        g.vy = -g.vy * g.bounce;
+                        g.vx *= 0.75;
+                        g.vAngle *= 0.6;
+                    } else {
+                        g.vy = 0;
+                        g.vx *= 0.85;
+                        g.vAngle = 0;
+                    }
+                }
+
+                g.life--;
+                if (g.life <= 0) {
+                    fallingGifts.splice(i, 1);
+                } else {
+                    drawGiftBox(giftCtx, g);
+                }
+            }
+
+            requestAnimationFrame(renderEffects);
+        }
+        renderEffects();
+
+        // 12. 3D 聖誕老人雪橇每 1 分鐘飛越一次 + 點擊噴禮物事件
         const santaWrapper = document.getElementById('santa3dWrapper');
 
+        function handleSantaGiftDrop(e) {
+            e.stopPropagation();
+            const rect = santaWrapper.getBoundingClientRect();
+            const dropX = rect.left + rect.width * 0.35; // 從雪橇禮物袋位置掉出
+            const dropY = rect.top + rect.height * 0.65;
+            // 每點一下掉出 1~2 個禮物，狂點就會有超級無敵多！
+            spawnGiftFromSanta(dropX, dropY);
+            if (Math.random() > 0.45) {
+                spawnGiftFromSanta(dropX + 10, dropY - 5);
+            }
+        }
+
+        santaWrapper.addEventListener('pointerdown', handleSantaGiftDrop);
+
         function triggerSantaFlight() {
-            // 隨機調整一點高度，都在按鈕區域上方飛越
-            const randomTop = Math.floor(Math.random() * 18) + 32; // 32% ~ 50% 螢幕高度
+            const randomTop = Math.floor(Math.random() * 18) + 32;
             santaWrapper.style.top = `${randomTop}%`;
 
             santaWrapper.classList.remove('flying');
-            void santaWrapper.offsetWidth; // 強制重繪以重新觸發動畫
+            void santaWrapper.offsetWidth;
             santaWrapper.classList.add('flying');
         }
 
-        // 網頁開啟 2.5 秒後先飛一次讓使用者看到效果，之後嚴格每 60,000 毫秒 (1 分鐘) 飛過一次
         setTimeout(() => {
             triggerSantaFlight();
             setInterval(triggerSantaFlight, 60000);
