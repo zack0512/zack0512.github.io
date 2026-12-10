@@ -284,11 +284,42 @@
             width: 100%;
             max-width: 400px;
             border-radius: 24px;
-            padding: 36px 30px 30px 30px;
+            padding: 42px 30px 32px 30px;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             text-align: center;
             position: relative;
             animation: modalPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* 右上角大一點的叉叉關閉按鈕 */
+        .modal-close-x {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: #f3f4f6;
+            color: #374151;
+            font-size: 1.5rem;
+            font-weight: 800;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer !important;
+            transition: background 0.2s, color 0.2s, transform 0.15s;
+        }
+
+        .modal-close-x:hover {
+            background: #fee2e2;
+            color: #dc2626;
+            transform: scale(1.08);
+        }
+
+        .modal-close-x:active {
+            transform: scale(0.95);
         }
 
         @keyframes modalPopIn {
@@ -341,9 +372,57 @@
             transform: translateY(-1px);
         }
 
-        .google-oauth-btn:disabled {
-            opacity: 0.65;
-            cursor: not-allowed !important;
+        /* 登入中旋轉圈圈與下方取消按鈕區域 */
+        .google-loading-area {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 8px 0 4px 0;
+        }
+
+        .google-loading-area.active {
+            display: flex;
+        }
+
+        .google-spinner {
+            width: 44px;
+            height: 44px;
+            border: 4px solid #e5e7eb;
+            border-top-color: #1a73e8;
+            border-right-color: #34a853;
+            border-radius: 50%;
+            animation: googleSpin 0.85s linear infinite;
+        }
+
+        @keyframes googleSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .google-loading-text {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .google-cancel-btn {
+            padding: 8px 26px;
+            background: #f3f4f6;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer !important;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .google-cancel-btn:hover {
+            background: #fee2e2;
+            color: #dc2626;
+            border-color: #fecaca;
         }
 
         .google-error-msg {
@@ -947,6 +1026,9 @@
     <!-- 真實 Firebase Google 帳號登入跳出頁面 -->
     <div class="google-login-overlay hidden" id="googleLoginModal" role="dialog" aria-modal="true" aria-labelledby="googleLoginHeading">
         <div class="google-login-card">
+            <!-- 右上角大一點的叉叉關閉按鈕 -->
+            <button type="button" class="modal-close-x" id="modalCloseXBtn" aria-label="關閉登入視窗" title="關閉">✕</button>
+
             <svg class="google-logo-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
                 <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
                 <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
@@ -956,6 +1038,7 @@
             <h2 class="google-login-title" id="googleLoginHeading">登入 Google 帳號</h2>
             <p class="google-login-subtitle">使用你的 Google 帳號登入「沙特萬能控制板」</p>
 
+            <!-- 登入按鈕區 -->
             <button type="button" id="firebaseGoogleSignInBtn" class="google-oauth-btn">
                 <svg width="20" height="20" viewBox="0 0 48 48">
                     <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
@@ -963,8 +1046,15 @@
                     <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
                     <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
                 </svg>
-                <span id="googleBtnLabel">使用 Google 帳號繼續</span>
+                <span>使用 Google 帳號繼續</span>
             </button>
+
+            <!-- 點下使用 Google 登入後顯示的旋轉圈圈與取消按鈕 -->
+            <div class="google-loading-area" id="googleLoadingArea">
+                <div class="google-spinner" aria-label="載入中"></div>
+                <div class="google-loading-text">正在開啟 Google 登入視窗...</div>
+                <button type="button" class="google-cancel-btn" id="googleCancelLoginBtn">取消</button>
+            </div>
 
             <div class="google-error-msg" id="googleErrorMsg"></div>
 
@@ -1257,7 +1347,7 @@
 
     <footer class="reveal">
         <p><strong>🎄 祝大家聖誕快樂！有意製作網站，請洽沙特本人 🎁</strong></p>
-        <p><small>© 2026 沙沙網頁開發社 v.2.4</small></p>
+        <p><small>© 2026 沙沙網頁開發社 v.2.5</small></p>
     </footer>
 
     <aside id="cookieBanner" class="cookie-banner" style="display: none;">
@@ -1297,8 +1387,10 @@
         const provider = new GoogleAuthProvider();
 
         const googleLoginModal = document.getElementById('googleLoginModal');
+        const modalCloseXBtn = document.getElementById('modalCloseXBtn');
         const firebaseGoogleSignInBtn = document.getElementById('firebaseGoogleSignInBtn');
-        const googleBtnLabel = document.getElementById('googleBtnLabel');
+        const googleLoadingArea = document.getElementById('googleLoadingArea');
+        const googleCancelLoginBtn = document.getElementById('googleCancelLoginBtn');
         const googleErrorMsg = document.getElementById('googleErrorMsg');
         const skipLoginBtn = document.getElementById('skipLoginBtn');
         const userWelcomeBar = document.getElementById('userWelcomeBar');
@@ -1308,6 +1400,19 @@
         const accountActionBtn = document.getElementById('accountActionBtn');
 
         let guestSkipped = false;
+        let loginCancelled = false;
+
+        function resetLoginUI() {
+            firebaseGoogleSignInBtn.style.display = 'flex';
+            googleLoadingArea.classList.remove('active');
+        }
+
+        function closeLoginModal() {
+            guestSkipped = true;
+            loginCancelled = true;
+            resetLoginUI();
+            googleLoginModal.classList.add('hidden');
+        }
 
         // 監聽 Google 登入狀態
         onAuthStateChanged(auth, (user) => {
@@ -1327,24 +1432,28 @@
 
                 accountActionBtn.textContent = '登出';
                 userWelcomeBar.classList.add('visible');
+                resetLoginUI();
                 googleLoginModal.classList.add('hidden');
             } else {
                 if (!guestSkipped) {
+                    resetLoginUI();
                     googleLoginModal.classList.remove('hidden');
                 }
                 userWelcomeBar.classList.remove('visible');
             }
         });
 
-        // 點擊「使用 Google 帳號繼續」呼叫 Google 官方登入彈窗
+        // 點擊「使用 Google 帳號繼續」：顯示轉圈圈 + 下方取消按鈕
         firebaseGoogleSignInBtn.addEventListener('click', async () => {
+            loginCancelled = false;
             googleErrorMsg.style.display = 'none';
-            firebaseGoogleSignInBtn.disabled = true;
-            googleBtnLabel.textContent = '正在開啟 Google 登入視窗...';
+            firebaseGoogleSignInBtn.style.display = 'none';
+            googleLoadingArea.classList.add('active');
 
             try {
                 await signInWithPopup(auth, provider);
             } catch (error) {
+                if (loginCancelled) return;
                 console.error("Google 登入失敗:", error);
                 googleErrorMsg.style.display = 'block';
                 if (error.code === 'auth/unauthorized-domain') {
@@ -1357,20 +1466,26 @@
                     googleErrorMsg.textContent = `登入發生錯誤 (${error.code})，請稍後再試。`;
                 }
             } finally {
-                firebaseGoogleSignInBtn.disabled = false;
-                googleBtnLabel.textContent = '使用 Google 帳號繼續';
+                resetLoginUI();
             }
         });
 
-        // 略過登入
-        skipLoginBtn.addEventListener('click', () => {
-            guestSkipped = true;
-            googleLoginModal.classList.add('hidden');
+        // 轉圈圈下方的「取消」按鈕
+        googleCancelLoginBtn.addEventListener('click', () => {
+            loginCancelled = true;
+            resetLoginUI();
         });
+
+        // 右上角大叉叉關閉登入頁面
+        modalCloseXBtn.addEventListener('click', closeLoginModal);
+
+        // 略過登入
+        skipLoginBtn.addEventListener('click', closeLoginModal);
 
         // 登出按鈕
         accountActionBtn.addEventListener('click', async () => {
             guestSkipped = false;
+            resetLoginUI();
             await signOut(auth);
             googleLoginModal.classList.remove('hidden');
         });
