@@ -268,6 +268,26 @@
             cursor: none !important;
         }
 
+        /* 遊戲內置 3D 聖誕老人雪橇 */
+        .catcher-santa-actor {
+            position: absolute;
+            top: 66px;
+            left: 50%;
+            width: 210px;
+            height: 90px;
+            transform: translateX(-50%);
+            pointer-events: none;
+            z-index: 25003;
+            filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.55));
+            will-change: transform;
+        }
+
+        .catcher-santa-actor svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
         .catcher-hud {
             position: relative;
             z-index: 25005;
@@ -276,32 +296,35 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 18px 22px;
+            gap: 8px;
+            padding: 14px 14px;
             pointer-events: auto;
         }
 
         .catcher-stat-box {
-            background: rgba(30, 41, 59, 0.85);
+            background: rgba(30, 41, 59, 0.88);
             border: 1.5px solid rgba(250, 204, 21, 0.5);
             color: #ffffff;
-            padding: 8px 18px;
-            border-radius: 16px;
+            padding: 8px 14px;
+            border-radius: 14px;
             font-weight: 800;
-            font-size: 1.05rem;
+            font-size: 0.95rem;
+            white-space: nowrap;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .catcher-quit-btn {
-            background: rgba(239, 68, 68, 0.85);
+            background: rgba(239, 68, 68, 0.9);
             color: #ffffff;
             border: none;
-            padding: 9px 16px;
+            padding: 9px 14px;
             border-radius: 14px;
             font-weight: 700;
             font-size: 0.9rem;
+            white-space: nowrap;
             cursor: pointer !important;
             transition: transform 0.15s, background 0.2s;
         }
@@ -309,6 +332,23 @@
         .catcher-quit-btn:hover {
             background: #dc2626;
             transform: scale(1.05);
+        }
+
+        @media (max-width: 480px) {
+            .catcher-stat-box {
+                padding: 7px 10px;
+                font-size: 0.85rem;
+                gap: 4px;
+            }
+            .catcher-quit-btn {
+                padding: 8px 11px;
+                font-size: 0.85rem;
+            }
+            .catcher-santa-actor {
+                top: 58px;
+                width: 185px;
+                height: 80px;
+            }
         }
 
         .catcher-result-modal {
@@ -1286,6 +1326,82 @@
     <div class="catcher-game-overlay" id="catcherGameOverlay">
         <canvas id="catcherGameCanvas"></canvas>
 
+        <!-- 同款 3D 聖誕老人＋雪橇＋紅鼻子馴鹿模型 -->
+        <div class="catcher-santa-actor" id="catcherSantaActor">
+            <svg viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="gameSantaHatGrad" cx="35%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#ff6b6b"/>
+                        <stop offset="60%" stop-color="#dc2626"/>
+                        <stop offset="100%" stop-color="#7f1d1d"/>
+                    </radialGradient>
+                    <radialGradient id="gameFaceGrad" cx="40%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#ffedd5"/>
+                        <stop offset="70%" stop-color="#fed7aa"/>
+                        <stop offset="100%" stop-color="#fb923c"/>
+                    </radialGradient>
+                    <linearGradient id="gameSleighGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#ef4444"/>
+                        <stop offset="50%" stop-color="#b91c1c"/>
+                        <stop offset="100%" stop-color="#450a0a"/>
+                    </linearGradient>
+                    <linearGradient id="gameGoldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fef08a"/>
+                        <stop offset="50%" stop-color="#eab308"/>
+                        <stop offset="100%" stop-color="#854d0e"/>
+                    </linearGradient>
+                    <radialGradient id="gameReindeerBody" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#d97706"/>
+                        <stop offset="65%" stop-color="#92400e"/>
+                        <stop offset="100%" stop-color="#451a03"/>
+                    </radialGradient>
+                    <radialGradient id="gameRedNose" cx="30%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="30%" stop-color="#ff2400"/>
+                        <stop offset="100%" stop-color="#991b1b"/>
+                    </radialGradient>
+                </defs>
+                
+                <circle cx="15" cy="70" r="3" fill="#fef08a" opacity="0.8"/>
+                <circle cx="32" cy="62" r="4" fill="#fde047" opacity="0.9"/>
+                <circle cx="25" cy="82" r="2.5" fill="#ffffff" opacity="0.7"/>
+
+                <ellipse cx="62" cy="52" rx="18" ry="20" fill="#15803d"/>
+                <ellipse cx="58" cy="48" rx="13" ry="15" fill="#22c55e" opacity="0.6"/>
+                <rect x="48" y="32" width="14" height="14" rx="2" transform="rotate(-15 48 32)" fill="#3b82f6"/>
+                <rect x="53" y="31" width="3" height="14" transform="rotate(-15 53 31)" fill="#facc15"/>
+
+                <ellipse cx="88" cy="54" rx="17" ry="19" fill="url(#gameSantaHatGrad)"/>
+                <path d="M74 46 Q88 52 102 46" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <circle cx="90" cy="33" r="11" fill="url(#gameFaceGrad)"/>
+                <path d="M80 35 Q82 48 92 48 Q102 47 101 35 Q92 39 80 35 Z" fill="#f8fafc"/>
+                <circle cx="94" cy="31" r="1.5" fill="#1e293b"/>
+                <circle cx="98" cy="34" r="2.5" fill="#f87171"/>
+                <path d="M79 27 Q88 12 101 26 Z" fill="url(#gameSantaHatGrad)"/>
+                <ellipse cx="90" cy="27" rx="12" ry="3.5" fill="#ffffff"/>
+                <circle cx="77" cy="24" r="4" fill="#ffffff"/>
+
+                <path d="M42 56 L112 56 Q120 56 116 74 L48 74 Q38 74 42 56 Z" fill="url(#gameSleighGrad)"/>
+                <path d="M42 56 L112 56" stroke="url(#gameGoldTrim)" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M36 84 L118 84 Q132 84 130 70" stroke="url(#gameGoldTrim)" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <line x1="58" y1="74" x2="58" y2="84" stroke="url(#gameGoldTrim)" stroke-width="3"/>
+                <line x1="98" y1="74" x2="98" y2="84" stroke="url(#gameGoldTrim)" stroke-width="3"/>
+
+                <path d="M100 48 Q145 58 192 46" stroke="#fde047" stroke-width="2" fill="none"/>
+
+                <line x1="185" y1="62" x2="174" y2="78" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="210" y1="62" x2="225" y2="75" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+                <ellipse cx="198" cy="54" rx="19" ry="11" transform="rotate(-8 198 54)" fill="url(#gameReindeerBody)"/>
+                <path d="M208 48 L216 32 L228 34 L222 50 Z" fill="url(#gameReindeerBody)"/>
+                <ellipse cx="224" cy="33" rx="11" ry="7.5" fill="url(#gameReindeerBody)"/>
+                <path d="M218 27 L214 14 M216 20 L210 18 M222 26 L224 13 M223 19 L229 17" stroke="#fef3c7" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="235" cy="34" r="4.5" fill="url(#gameRedNose)"/>
+                <circle cx="225" cy="31" r="1.8" fill="#0f172a"/>
+                <path d="M207 45 L219 49" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="215" cy="50" r="3" fill="#facc15"/>
+            </svg>
+        </div>
+
         <div class="catcher-hud">
             <div class="catcher-stat-box">🎁 分數：<span id="catcherScoreVal">0</span></div>
             <div class="catcher-stat-box">⏱️ 時間：<span id="catcherTimeVal">20</span>s</div>
@@ -1628,7 +1744,7 @@
 
     <footer class="reveal">
         <p><strong>🎄 祝大家聖誕快樂！有意製作網站，請洽沙特本人 🎁</strong></p>
-        <p><small>© 2026 沙沙網頁開發社 v.2.8</small></p>
+        <p><small>© 2026 沙沙網頁開發社 v.2.9</small></p>
     </footer>
 
     <aside id="cookieBanner" class="cookie-banner" style="display: none;">
@@ -1639,7 +1755,7 @@
         </div>
     </aside>
 
-    <!-- 主要互動腳本 (優先載入，確保所有按鈕立即生效) -->
+    <!-- 主要互動腳本 -->
     <script>
         // =========================================================
         // 🎅 聖誕老人「禮物接接樂」小遊戲模式完整邏輯
@@ -1649,6 +1765,7 @@
         const catcherOverlay = document.getElementById('catcherGameOverlay');
         const catcherCanvas = document.getElementById('catcherGameCanvas');
         const catcherCtx = catcherCanvas.getContext('2d');
+        const catcherSantaActor = document.getElementById('catcherSantaActor');
         const catcherScoreVal = document.getElementById('catcherScoreVal');
         const catcherTimeVal = document.getElementById('catcherTimeVal');
         const catcherQuitBtn = document.getElementById('catcherQuitBtn');
@@ -1669,14 +1786,24 @@
         let catcherSantaX = window.innerWidth / 2;
         let catcherSantaDir = 1;
         let catcherBasketX = window.innerWidth / 2;
+        let catcherTick = 0;
+
+        function updateCatcherSantaPosition() {
+            const bobY = Math.sin(catcherTick * 0.1) * 5;
+            const tiltDeg = Math.cos(catcherTick * 0.1) * 4;
+            catcherSantaActor.style.left = `${catcherSantaX}px`;
+            catcherSantaActor.style.transform = `translateX(-50%) translateY(${bobY}px) scaleX(${catcherSantaDir}) rotate(${tiltDeg}deg)`;
+        }
 
         function startCatcherGame() {
             catcherGameActive = true;
             catcherScore = 0;
             catcherTimeLeft = 20;
+            catcherTick = 0;
             catcherItems = [];
             catcherFloatTexts = [];
             catcherSantaX = window.innerWidth / 2;
+            catcherSantaDir = 1;
             catcherBasketX = window.innerWidth / 2;
 
             catcherCanvas.width = window.innerWidth;
@@ -1685,6 +1812,7 @@
             catcherTimeVal.textContent = '20';
             catcherResultModal.classList.remove('show');
             catcherOverlay.classList.add('active');
+            updateCatcherSantaPosition();
 
             clearInterval(catcherTimerInterval);
             clearInterval(catcherSpawnInterval);
@@ -1705,9 +1833,11 @@
                 if (rand > 0.82) type = 'gold';
                 else if (rand < 0.22) type = 'bomb';
 
+                // 從雪橇禮物袋的位置掉出禮物
+                const bagOffsetX = catcherSantaDir * -25;
                 catcherItems.push({
-                    x: catcherSantaX + (Math.random() * 40 - 20),
-                    y: 115,
+                    x: catcherSantaX + bagOffsetX + (Math.random() * 26 - 13),
+                    y: 125,
                     vy: Math.random() * 3.5 + 4.2,
                     vx: (Math.random() - 0.5) * 2.2,
                     type: type,
@@ -1743,28 +1873,30 @@
 
         function loopCatcherGame() {
             if (!catcherGameActive) return;
+            catcherTick++;
 
             const w = catcherCanvas.width;
             const h = catcherCanvas.height;
             catcherCtx.clearRect(0, 0, w, h);
 
-            catcherSantaX += catcherSantaDir * 6.5;
-            if (catcherSantaX > w - 70) {
-                catcherSantaX = w - 70;
+            const edgeMargin = Math.min(110, w * 0.24);
+            catcherSantaX += catcherSantaDir * 5.8;
+            if (catcherSantaX > w - edgeMargin) {
+                catcherSantaX = w - edgeMargin;
                 catcherSantaDir = -1;
-            } else if (catcherSantaX < 70) {
-                catcherSantaX = 70;
+            } else if (catcherSantaX < edgeMargin) {
+                catcherSantaX = edgeMargin;
                 catcherSantaDir = 1;
             }
 
-            catcherCtx.font = '56px system-ui, sans-serif';
-            catcherCtx.textAlign = 'center';
-            catcherCtx.textBaseline = 'middle';
-            catcherCtx.fillText('🎅🛷', catcherSantaX, 95);
+            // 更新同款 3D 聖誕老人雪橇位置與轉向
+            updateCatcherSantaPosition();
 
             const basketY = h - 75;
             const basketW = 110;
             catcherCtx.font = '68px system-ui, sans-serif';
+            catcherCtx.textAlign = 'center';
+            catcherCtx.textBaseline = 'middle';
             catcherCtx.fillText('🧦', catcherBasketX, basketY);
 
             catcherCtx.fillStyle = 'rgba(254, 240, 138, 0.85)';
@@ -2300,7 +2432,7 @@
         renderSnow();
     </script>
 
-    <!-- Firebase Modular SDK (放在最後非同步載入，避免網路延遲影響按鈕點擊) -->
+    <!-- Firebase Modular SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
