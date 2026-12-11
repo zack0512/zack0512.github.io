@@ -168,7 +168,7 @@
             z-index: 550;
         }
 
-        /* 3D 聖誕老人飛越容器 (在按鈕上方，可點擊狂噴禮物！) */
+        /* 3D 聖誕老人飛越容器 (點擊啟動禮物接接樂小遊戲！) */
         .santa-3d-wrapper {
             position: fixed;
             top: 38%;
@@ -195,25 +195,25 @@
 
         .santa-click-hint {
             position: absolute;
-            top: -12px;
+            top: -14px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(220, 38, 38, 0.92);
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
             color: #fef08a;
-            font-size: 0.78rem;
+            font-size: 0.85rem;
             font-weight: 800;
-            padding: 3px 10px;
-            border-radius: 12px;
+            padding: 4px 12px;
+            border-radius: 14px;
             border: 1.5px solid #facc15;
             white-space: nowrap;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
-            animation: hintPulse 0.8s infinite alternate;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+            animation: hintPulse 0.75s infinite alternate;
             pointer-events: none;
         }
 
         @keyframes hintPulse {
             0% { transform: translateX(-50%) scale(0.95); }
-            100% { transform: translateX(-50%) scale(1.08); }
+            100% { transform: translateX(-50%) scale(1.1); }
         }
 
         .santa-3d-model {
@@ -227,32 +227,278 @@
         }
 
         @keyframes santaFlyAcross {
-            0% {
-                left: -320px;
-                transform: translateY(20px) scale(0.9);
-            }
-            25% {
-                transform: translateY(-25px) scale(1.05);
-            }
-            50% {
-                transform: translateY(10px) scale(1.12);
-            }
-            75% {
-                transform: translateY(-20px) scale(1.05);
-            }
-            100% {
-                left: calc(100vw + 320px);
-                transform: translateY(15px) scale(0.9);
-            }
+            0% { left: -320px; transform: translateY(20px) scale(0.9); }
+            25% { transform: translateY(-25px) scale(1.05); }
+            50% { transform: translateY(10px) scale(1.12); }
+            75% { transform: translateY(-20px) scale(1.05); }
+            100% { left: calc(100vw + 320px); transform: translateY(15px) scale(0.9); }
         }
 
         @keyframes santa3DBob {
-            0% {
-                transform: rotateY(-18deg) rotateX(8deg) rotateZ(-4deg);
-            }
-            100% {
-                transform: rotateY(15deg) rotateX(-6deg) rotateZ(5deg);
-            }
+            0% { transform: rotateY(-18deg) rotateX(8deg) rotateZ(-4deg); }
+            100% { transform: rotateY(15deg) rotateX(-6deg) rotateZ(5deg); }
+        }
+
+        /* =========================================================
+           🎅 聖誕老人「禮物接接樂」全螢幕小遊戲模式
+           ========================================================= */
+        .catcher-game-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at top, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+            backdrop-filter: blur(8px);
+            z-index: 25000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+            touch-action: none;
+            cursor: crosshair !important;
+        }
+
+        .catcher-game-overlay.active {
+            display: flex;
+        }
+
+        #catcherGameCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: none !important;
+        }
+
+        .catcher-hud {
+            position: relative;
+            z-index: 25005;
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 22px;
+            pointer-events: auto;
+        }
+
+        .catcher-stat-box {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1.5px solid rgba(250, 204, 21, 0.5);
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .catcher-quit-btn {
+            background: rgba(239, 68, 68, 0.85);
+            color: #ffffff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer !important;
+            transition: transform 0.15s, background 0.2s;
+        }
+
+        .catcher-quit-btn:hover {
+            background: #dc2626;
+            transform: scale(1.05);
+        }
+
+        /* 遊戲結束結算彈窗 */
+        .catcher-result-modal {
+            position: relative;
+            z-index: 25010;
+            background: #ffffff;
+            color: #0f172a;
+            width: calc(100% - 40px);
+            max-width: 380px;
+            border-radius: 24px;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
+            margin: auto;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            animation: modalPopIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: default !important;
+        }
+
+        .catcher-result-modal.show {
+            display: flex;
+        }
+
+        .catcher-result-score {
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: #dc2626;
+            line-height: 1.1;
+        }
+
+        .catcher-result-btns {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .catcher-btn-primary {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer !important;
+        }
+
+        .catcher-btn-secondary {
+            flex: 1;
+            padding: 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            background: #f8fafc;
+            color: #334155;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer !important;
+        }
+
+        /* =========================================================
+           ⭐ 我的最愛釘選 & 🕒 最近常玩紀錄 區塊樣式
+           ========================================================= */
+        .personal-panel-wrapper {
+            width: 100%;
+            max-width: 840px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 0 auto 22px auto;
+        }
+
+        .personal-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 14px 18px;
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow);
+            text-align: left;
+        }
+
+        .personal-box-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-color);
+        }
+
+        .personal-clear-btn {
+            background: none;
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            padding: 3px 9px;
+            border-radius: 10px;
+            cursor: pointer !important;
+            transition: all 0.2s;
+        }
+
+        .personal-clear-btn:hover {
+            color: #ef4444;
+            border-color: #ef4444;
+        }
+
+        .personal-chips-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .personal-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            background: rgba(37, 99, 235, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 700;
+            transition: transform 0.15s, background 0.2s, border-color 0.2s;
+        }
+
+        .personal-chip:hover {
+            transform: translateY(-2px);
+            background: rgba(37, 99, 235, 0.22);
+            border-color: var(--primary-color);
+        }
+
+        .personal-chip-unpin {
+            background: none;
+            border: none;
+            color: #f59e0b;
+            font-size: 0.95rem;
+            padding: 0 2px;
+            line-height: 1;
+            cursor: pointer !important;
+        }
+
+        /* 每個按鈕右上角的釘選星星按鈕 */
+        .pin-star-btn {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(15, 23, 42, 0.32);
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.95rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            cursor: pointer !important;
+            transition: transform 0.15s, background 0.2s, color 0.2s;
+        }
+
+        .btn .pin-star-btn {
+            background: rgba(148, 163, 184, 0.2);
+            color: var(--text-muted);
+        }
+
+        .pin-star-btn:hover {
+            transform: scale(1.18);
+            background: rgba(245, 158, 11, 0.25);
+            color: #facc15;
+        }
+
+        .pin-star-btn.pinned {
+            color: #facc15 !important;
+            background: rgba(245, 158, 11, 0.28) !important;
+            text-shadow: 0 0 6px rgba(250, 204, 21, 0.8);
         }
 
         /* 真實 Firebase Google 帳號登入跳出頁面 (Modal) */
@@ -291,7 +537,6 @@
             animation: modalPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* 右上角大一點的叉叉關閉按鈕 */
         .modal-close-x {
             position: absolute;
             top: 14px;
@@ -372,7 +617,6 @@
             transform: translateY(-1px);
         }
 
-        /* 登入中旋轉圈圈與下方取消按鈕區域 */
         .google-loading-area {
             display: none;
             flex-direction: column;
@@ -592,7 +836,6 @@
             opacity: 1;
         }
 
-        /* 鼠標滑動流星粒子特效 */
         .cursor-particle {
             position: fixed;
             pointer-events: none;
@@ -608,7 +851,6 @@
             100% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
         }
 
-        /* 鼠標點擊波紋特效 */
         .cursor-ripple {
             position: fixed;
             pointer-events: none;
@@ -656,7 +898,6 @@
             color: var(--primary-color);
         }
 
-        /* 分享成功提示 Toast */
         .share-toast {
             position: fixed;
             top: 105px;
@@ -716,7 +957,6 @@
             z-index: 10;
         }
 
-        /* 頁首 Logo 樣式 */
         .header-logo-container {
             position: relative;
             width: 126px;
@@ -744,7 +984,6 @@
             box-shadow: 0 0 35px #ef4444;
         }
 
-        /* Logo 頂部小聖誕帽裝飾 */
         .logo-santa-hat {
             position: absolute;
             top: -18px;
@@ -782,7 +1021,6 @@
             font-weight: 600;
         }
 
-        /* 雙擊重新整理標題 */
         h1#mainDashboardTitle {
             margin: 0 0 14px 0;
             font-size: 2.5rem;
@@ -819,11 +1057,21 @@
             50% { opacity: 0; }
         }
 
-        /* 搜尋列 */
-        .search-container {
+        /* 搜尋列與召喚小遊戲快速按鈕 */
+        .search-toolbar {
             width: 100%;
-            max-width: 500px;
-            margin: 0 auto 24px auto;
+            max-width: 580px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-container {
+            flex: 1;
+            min-width: 240px;
             position: relative;
         }
 
@@ -857,6 +1105,25 @@
             border-radius: 6px;
             font-size: 0.75rem;
             pointer-events: none;
+        }
+
+        .launch-santa-game-btn {
+            padding: 13px 18px;
+            border-radius: 24px;
+            border: 1.5px solid #facc15;
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: #fef08a;
+            font-weight: 800;
+            font-size: 0.9rem;
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
+            cursor: pointer !important;
+            white-space: nowrap;
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+
+        .launch-santa-game-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 22px rgba(220, 38, 38, 0.55);
         }
 
         .header-actions {
@@ -896,7 +1163,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 18px 20px;
+            padding: 18px 34px 18px 20px;
             background: var(--card-bg);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -918,7 +1185,6 @@
             display: none !important;
         }
 
-        /* 光澤高光層 */
         .btn::after {
             content: '';
             position: absolute;
@@ -963,7 +1229,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 18px 28px;
+            padding: 18px 38px 18px 28px;
             border-radius: var(--border-radius);
             text-decoration: none;
             color: #ffffff;
@@ -988,7 +1254,6 @@
             box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
         }
 
-        /* 滑動觸發入場動畫 */
         .reveal {
             opacity: 0;
             transform: translateY(30px);
@@ -1000,7 +1265,6 @@
             transform: translateY(0);
         }
 
-        /* 頁尾升級 */
         footer {
             margin-top: 60px;
             text-align: center;
@@ -1016,7 +1280,6 @@
 
         footer p { margin: 6px 0; }
 
-        /* Cookie Banner */
         .cookie-banner {
             position: fixed;
             bottom: 20px;
@@ -1041,43 +1304,47 @@
         }
 
         .cookie-banner p { margin: 0; }
-
-        .cookie-banner a {
-            color: #60a5fa;
-            text-decoration: underline;
-            transition: color 0.2s;
-        }
-
-        .cookie-banner a:hover {
-            color: #93c5fd;
-        }
-
+        .cookie-banner a { color: #60a5fa; text-decoration: underline; }
         .cookie-btns { display: flex; gap: 8px; }
-
         .cookie-btns button {
             border: none;
             padding: 8px 16px;
             border-radius: 8px;
             cursor: pointer;
             font-weight: 700;
-            transition: all 0.2s;
         }
-
         .btn-accept { background-color: var(--primary-color); color: white; }
         .btn-decline { background-color: rgba(255, 255, 255, 0.15); color: white; }
-
-        .btn-accept:hover, .btn-decline:hover {
-            opacity: 0.9;
-            transform: translateY(-1px);
-        }
     </style>
 </head>
 <body>
 
+    <!-- 🎅 聖誕老人「禮物接接樂」小遊戲全螢幕模式 -->
+    <div class="catcher-game-overlay" id="catcherGameOverlay">
+        <canvas id="catcherGameCanvas"></canvas>
+
+        <div class="catcher-hud">
+            <div class="catcher-stat-box">🎁 分數：<span id="catcherScoreVal">0</span></div>
+            <div class="catcher-stat-box">⏱️ 時間：<span id="catcherTimeVal">20</span>s</div>
+            <button type="button" class="catcher-quit-btn" id="catcherQuitBtn">✕ 結束遊戲</button>
+        </div>
+
+        <!-- 遊戲結束結算彈窗 -->
+        <div class="catcher-result-modal" id="catcherResultModal">
+            <div style="font-size: 2.4rem;">🎅🎄🎁</div>
+            <h3 style="margin: 0; font-size: 1.35rem; font-weight: 800;">時間到！接禮物戰績</h3>
+            <div class="catcher-result-score"><span id="catcherFinalScore">0</span> 分</div>
+            <div style="font-size: 0.9rem; color: #64748b; font-weight: 700;">🏆 歷史最高紀錄：<span id="catcherBestScore">0</span> 分</div>
+            <div class="catcher-result-btns">
+                <button type="button" class="catcher-btn-primary" id="catcherPlayAgainBtn">🔄 再玩一次</button>
+                <button type="button" class="catcher-btn-secondary" id="catcherCloseModalBtn">返回控制板</button>
+            </div>
+        </div>
+    </div>
+
     <!-- 真實 Firebase Google 帳號登入跳出頁面 -->
     <div class="google-login-overlay hidden" id="googleLoginModal" role="dialog" aria-modal="true" aria-labelledby="googleLoginHeading">
         <div class="google-login-card">
-            <!-- 右上角大一點的叉叉關閉按鈕 -->
             <button type="button" class="modal-close-x" id="modalCloseXBtn" aria-label="關閉登入視窗" title="關閉">✕</button>
 
             <svg class="google-logo-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -1089,7 +1356,6 @@
             <h2 class="google-login-title" id="googleLoginHeading">登入 Google 帳號</h2>
             <p class="google-login-subtitle">使用你的 Google 帳號登入「沙特萬能控制板」</p>
 
-            <!-- 登入按鈕區 -->
             <button type="button" id="firebaseGoogleSignInBtn" class="google-oauth-btn">
                 <svg width="20" height="20" viewBox="0 0 48 48">
                     <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
@@ -1100,7 +1366,6 @@
                 <span>使用 Google 帳號繼續</span>
             </button>
 
-            <!-- 點下使用 Google 登入後顯示的旋轉圈圈與取消按鈕 -->
             <div class="google-loading-area" id="googleLoadingArea">
                 <div class="google-spinner" aria-label="載入中"></div>
                 <div class="google-loading-text">正在開啟 Google 登入視窗...</div>
@@ -1119,9 +1384,9 @@
     <!-- 掉落禮物物理特效畫布 -->
     <canvas id="giftCanvas"></canvas>
 
-    <!-- 3D 聖誕老人雪橇 (每 1 分鐘飛越按鈕上方一次，點擊狂噴禮物！) -->
-    <div class="santa-3d-wrapper" id="santa3dWrapper" title="狂點聖誕老人掉禮物！">
-        <div class="santa-click-hint">🎁 狂點我掉禮物！</div>
+    <!-- 3D 聖誕老人雪橇 (點擊直接開始「禮物接接樂」小遊戲！) -->
+    <div class="santa-3d-wrapper" id="santa3dWrapper" title="點擊開始禮物接接樂小遊戲！">
+        <div class="santa-click-hint">🎮 給我開始玩遊戲！</div>
         <div class="santa-3d-model">
             <svg width="260" height="110" viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -1157,44 +1422,33 @@
                     </radialGradient>
                 </defs>
                 
-                <!-- 魔法星光尾跡 -->
                 <circle cx="15" cy="70" r="3" fill="#fef08a" opacity="0.8"/>
                 <circle cx="32" cy="62" r="4" fill="#fde047" opacity="0.9"/>
                 <circle cx="25" cy="82" r="2.5" fill="#ffffff" opacity="0.7"/>
 
-                <!-- 禮物袋 -->
                 <ellipse cx="62" cy="52" rx="18" ry="20" fill="#15803d"/>
                 <ellipse cx="58" cy="48" rx="13" ry="15" fill="#22c55e" opacity="0.6"/>
                 <rect x="48" y="32" width="14" height="14" rx="2" transform="rotate(-15 48 32)" fill="#3b82f6"/>
                 <rect x="53" y="31" width="3" height="14" transform="rotate(-15 53 31)" fill="#facc15"/>
 
-                <!-- 聖誕老人身體與披風 -->
                 <ellipse cx="88" cy="54" rx="17" ry="19" fill="url(#santaHatGrad)"/>
                 <path d="M74 46 Q88 52 102 46" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none"/>
-                <!-- 聖誕老人頭部 -->
                 <circle cx="90" cy="33" r="11" fill="url(#faceGrad)"/>
-                <!-- 蓬鬆白鬍子 -->
                 <path d="M80 35 Q82 48 92 48 Q102 47 101 35 Q92 39 80 35 Z" fill="#f8fafc"/>
-                <!-- 眼睛與紅鼻子 -->
                 <circle cx="94" cy="31" r="1.5" fill="#1e293b"/>
                 <circle cx="98" cy="34" r="2.5" fill="#f87171"/>
-                <!-- 聖誕帽 -->
                 <path d="M79 27 Q88 12 101 26 Z" fill="url(#santaHatGrad)"/>
                 <ellipse cx="90" cy="27" rx="12" ry="3.5" fill="#ffffff"/>
                 <circle cx="77" cy="24" r="4" fill="#ffffff"/>
 
-                <!-- 3D 雪橇主體 -->
                 <path d="M42 56 L112 56 Q120 56 116 74 L48 74 Q38 74 42 56 Z" fill="url(#sleighGrad)"/>
                 <path d="M42 56 L112 56" stroke="url(#goldTrim)" stroke-width="3.5" stroke-linecap="round"/>
-                <!-- 雪橇滑軌 -->
                 <path d="M36 84 L118 84 Q132 84 130 70" stroke="url(#goldTrim)" stroke-width="4" stroke-linecap="round" fill="none"/>
                 <line x1="58" y1="74" x2="58" y2="84" stroke="url(#goldTrim)" stroke-width="3"/>
                 <line x1="98" y1="74" x2="98" y2="84" stroke="url(#goldTrim)" stroke-width="3"/>
 
-                <!-- 韁繩 -->
                 <path d="M100 48 Q145 58 192 46" stroke="#fde047" stroke-width="2" fill="none"/>
 
-                <!-- 領頭紅鼻子馴鹿魯道夫 -->
                 <line x1="185" y1="62" x2="174" y2="78" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
                 <line x1="210" y1="62" x2="225" y2="75" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
                 <ellipse cx="198" cy="54" rx="19" ry="11" transform="rotate(-8 198 54)" fill="url(#reindeerBody)"/>
@@ -1213,7 +1467,6 @@
     <div class="christmas-bottom-scene" aria-hidden="true">
         <div class="christmas-snow-ground"></div>
 
-        <!-- 左側聖誕樹與禮物堆 -->
         <div class="christmas-cluster">
             <svg width="160" height="145" viewBox="0 0 160 145" xmlns="http://www.w3.org/2000/svg">
                 <rect x="44" y="110" width="16" height="26" fill="#78350f"/>
@@ -1240,7 +1493,6 @@
             </svg>
         </div>
 
-        <!-- 右側聖誕樹與禮物堆 -->
         <div class="christmas-cluster">
             <svg width="160" height="145" viewBox="0 0 160 145" xmlns="http://www.w3.org/2000/svg">
                 <rect x="18" y="112" width="28" height="24" rx="3" fill="#7c3aed"/>
@@ -1284,7 +1536,6 @@
     <button class="theme-toggle-btn" id="themeToggleBtn">🌙 暗色模式</button>
 
     <header class="reveal">
-        <!-- 頁首 Logo -->
         <div class="header-logo-container">
             <span class="logo-santa-hat">🎅</span>
             <img src="IMG_20261001_180441.jpg" alt="沙特萬能控制板 Logo" class="header-logo">
@@ -1292,15 +1543,12 @@
 
         <span class="brand-badge">🎄 Zack Dashboard ❄️</span>
         
-        <!-- 動態時間招呼語 -->
         <div class="greeting-time" id="greetingTime">載入即時時間...</div>
 
-        <!-- 動態打字機標題 (點擊兩下重新整理網頁) -->
         <h1 id="mainDashboardTitle" title="快速連點兩下可重新整理網頁">
             <span id="typewriter"></span><span class="typewriter-cursor"></span>
         </h1>
 
-        <!-- 登入後顯示在「沙特萬能控制板」下方的專屬招呼語 -->
         <div class="user-welcome-bar" id="userWelcomeBar">
             <img id="userAvatarImg" class="user-avatar-img" alt="頭像">
             <span class="user-avatar-dot" id="userAvatarDot">G</span>
@@ -1308,11 +1556,33 @@
             <button type="button" class="switch-account-btn" id="accountActionBtn">登出</button>
         </div>
         
-        <!-- 即時搜尋列 -->
-        <div class="search-container">
-            <input type="text" id="searchInput" class="search-input" placeholder="搜尋快捷功能或遊戲... (按下 / 快速搜尋)" autocomplete="off">
-            <span class="search-shortcut-hint">/</span>
+        <!-- 即時搜尋列 + 禮物接接樂小遊戲快速按鈕 -->
+        <div class="search-toolbar">
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="搜尋快捷功能或遊戲... (按下 / 快速搜尋)" autocomplete="off">
+                <span class="search-shortcut-hint">/</span>
+            </div>
+            <button type="button" class="launch-santa-game-btn" id="launchSantaGameBtn">🎅 禮物接接樂</button>
         </div>
+
+        <!-- ⭐ 我的最愛釘選 & 🕒 最近常玩紀錄 專屬區塊 -->
+        <div class="personal-panel-wrapper" id="personalPanelWrapper">
+            <div class="personal-box" id="pinnedSection" style="display: none;">
+                <div class="personal-box-header">
+                    <span>📌 我的最愛釘選（點擊項目右上角 ☆ 可新增）</span>
+                </div>
+                <div class="personal-chips-grid" id="pinnedChipsGrid"></div>
+            </div>
+
+            <div class="personal-box" id="recentSection" style="display: none;">
+                <div class="personal-box-header">
+                    <span>🕒 最近常玩 / 常用紀錄</span>
+                    <button type="button" class="personal-clear-btn" id="clearRecentBtn">清除紀錄</button>
+                </div>
+                <div class="personal-chips-grid" id="recentChipsGrid"></div>
+            </div>
+        </div>
+
         <p class="survey-prompt">⭐ 各種方便工具 ⭐</p>
         <div class="header-actions">
             <a href="https://zack0512.github.io/white/" class="btn-colorful-flash tilt-effect search-item" target="_blank" rel="noopener noreferrer">
@@ -1402,7 +1672,7 @@
 
     <footer class="reveal">
         <p><strong>🎄 祝大家聖誕快樂！有意製作網站，請洽沙特本人 🎁</strong></p>
-        <p><small>© 2026 沙沙網頁開發社 v.2.6</small></p>
+        <p><small>© 2026 沙沙網頁開發社 v.2.7</small></p>
     </footer>
 
     <aside id="cookieBanner" class="cookie-banner" style="display: none;">
@@ -1413,7 +1683,7 @@
         </div>
     </aside>
 
-    <!-- Firebase Modular SDK (真實 Google 帳號登入與 Analytics) -->
+    <!-- Firebase Modular SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
@@ -1469,7 +1739,6 @@
             googleLoginModal.classList.add('hidden');
         }
 
-        // 監聽 Google 登入狀態
         onAuthStateChanged(auth, (user) => {
             if (user) {
                 const displayName = user.displayName || (user.email ? user.email.split('@')[0] : '貴賓');
@@ -1498,7 +1767,6 @@
             }
         });
 
-        // 點擊「使用 Google 帳號繼續」：顯示轉圈圈 + 下方取消按鈕
         firebaseGoogleSignInBtn.addEventListener('click', async () => {
             loginCancelled = false;
             googleErrorMsg.style.display = 'none';
@@ -1525,19 +1793,14 @@
             }
         });
 
-        // 轉圈圈下方的「取消」按鈕
         googleCancelLoginBtn.addEventListener('click', () => {
             loginCancelled = true;
             resetLoginUI();
         });
 
-        // 右上角大叉叉關閉登入頁面
         modalCloseXBtn.addEventListener('click', closeLoginModal);
-
-        // 略過登入
         skipLoginBtn.addEventListener('click', closeLoginModal);
 
-        // 登出按鈕
         accountActionBtn.addEventListener('click', async () => {
             guestSkipped = false;
             resetLoginUI();
@@ -1547,7 +1810,7 @@
     </script>
 
     <script>
-        // 0. 頂部寒冷注意橫條關閉邏輯 (同步調整左上角分享按鈕與右上角主題按鈕位置)
+        // 0. 頂部寒冷注意橫條關閉邏輯
         const coldAlertBanner = document.getElementById('coldAlertBanner');
         const closeColdAlert = document.getElementById('closeColdAlert');
         const themeBtn = document.getElementById('themeToggleBtn');
@@ -1589,7 +1852,6 @@
                 }
             }
 
-            // 電腦版或不支援原生分享時，自動複製網址
             try {
                 await navigator.clipboard.writeText(SITE_SHARE_URL);
                 showShareToast('✅ 已複製網址：' + SITE_SHARE_URL);
@@ -1603,6 +1865,138 @@
                 showShareToast('✅ 已複製網址：' + SITE_SHARE_URL);
             }
         });
+
+        // =========================================================
+        // ⭐ 我的最愛釘選 & 🕒 最近常玩紀錄 邏輯
+        // =========================================================
+        const PINNED_STORAGE_KEY = 'zack_dashboard_pinned_v1';
+        const RECENT_STORAGE_KEY = 'zack_dashboard_recent_v1';
+
+        let pinnedItems = JSON.parse(localStorage.getItem(PINNED_STORAGE_KEY) || '[]');
+        let recentItems = JSON.parse(localStorage.getItem(RECENT_STORAGE_KEY) || '[]');
+
+        const pinnedSection = document.getElementById('pinnedSection');
+        const pinnedChipsGrid = document.getElementById('pinnedChipsGrid');
+        const recentSection = document.getElementById('recentSection');
+        const recentChipsGrid = document.getElementById('recentChipsGrid');
+        const clearRecentBtn = document.getElementById('clearRecentBtn');
+
+        function savePersonalData() {
+            localStorage.setItem(PINNED_STORAGE_KEY, JSON.stringify(pinnedItems));
+            localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(recentItems));
+        }
+
+        function recordRecentPlay(title, url) {
+            recentItems = recentItems.filter(item => item.title !== title);
+            recentItems.unshift({ title, url });
+            if (recentItems.length > 4) recentItems.length = 4;
+            savePersonalData();
+            renderPersonalPanels();
+        }
+
+        function togglePinItem(title, url) {
+            const existsIdx = pinnedItems.findIndex(item => item.title === title);
+            if (existsIdx >= 0) {
+                pinnedItems.splice(existsIdx, 1);
+            } else {
+                pinnedItems.push({ title, url });
+            }
+            savePersonalData();
+            syncStarButtonsUI();
+            renderPersonalPanels();
+        }
+
+        function renderPersonalPanels() {
+            // 渲染我的最愛釘選
+            if (pinnedItems.length > 0) {
+                pinnedSection.style.display = 'block';
+                pinnedChipsGrid.innerHTML = '';
+                pinnedItems.forEach(item => {
+                    const chip = document.createElement('a');
+                    chip.href = item.url;
+                    chip.target = '_blank';
+                    chip.rel = 'noopener noreferrer';
+                    chip.className = 'personal-chip';
+                    chip.innerHTML = `<span>${item.title}</span>`;
+
+                    const unpinBtn = document.createElement('button');
+                    unpinBtn.type = 'button';
+                    unpinBtn.className = 'personal-chip-unpin';
+                    unpinBtn.title = '取消釘選';
+                    unpinBtn.textContent = '★';
+                    unpinBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        togglePinItem(item.title, item.url);
+                    });
+
+                    chip.addEventListener('click', () => recordRecentPlay(item.title, item.url));
+                    chip.appendChild(unpinBtn);
+                    pinnedChipsGrid.appendChild(chip);
+                });
+            } else {
+                pinnedSection.style.display = 'none';
+            }
+
+            // 渲染最近常玩紀錄
+            if (recentItems.length > 0) {
+                recentSection.style.display = 'block';
+                recentChipsGrid.innerHTML = '';
+                recentItems.forEach(item => {
+                    const chip = document.createElement('a');
+                    chip.href = item.url;
+                    chip.target = '_blank';
+                    chip.rel = 'noopener noreferrer';
+                    chip.className = 'personal-chip';
+                    chip.textContent = item.title;
+                    chip.addEventListener('click', () => recordRecentPlay(item.title, item.url));
+                    recentChipsGrid.appendChild(chip);
+                });
+            } else {
+                recentSection.style.display = 'none';
+            }
+        }
+
+        function syncStarButtonsUI() {
+            document.querySelectorAll('.search-item').forEach(link => {
+                const title = link.dataset.itemTitle;
+                const starBtn = link.querySelector('.pin-star-btn');
+                if (!starBtn) return;
+                const isPinned = pinnedItems.some(p => p.title === title);
+                starBtn.textContent = isPinned ? '★' : '☆';
+                starBtn.classList.toggle('pinned', isPinned);
+                starBtn.title = isPinned ? '取消最愛釘選' : '加入我的最愛釘選';
+            });
+        }
+
+        // 自動為所有工具與遊戲按鈕加上「☆ 釘選星星」與「最近常玩追蹤」
+        document.querySelectorAll('.search-item').forEach(link => {
+            const cleanTitle = link.textContent.trim();
+            const href = link.getAttribute('href');
+            link.dataset.itemTitle = cleanTitle;
+
+            const starBtn = document.createElement('button');
+            starBtn.type = 'button';
+            starBtn.className = 'pin-star-btn';
+            starBtn.textContent = '☆';
+            starBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                togglePinItem(cleanTitle, href);
+            });
+
+            link.appendChild(starBtn);
+            link.addEventListener('click', () => recordRecentPlay(cleanTitle, href));
+        });
+
+        clearRecentBtn.addEventListener('click', () => {
+            recentItems = [];
+            savePersonalData();
+            renderPersonalPanels();
+        });
+
+        syncStarButtonsUI();
+        renderPersonalPanels();
 
         // 1. Cookie 邏輯
         window.addEventListener('DOMContentLoaded', () => {
@@ -1668,7 +2062,7 @@
             el.addEventListener('mouseleave', () => cursorOutline.classList.remove('cursor-hover'));
         });
 
-        // 3. 打字機標題動態效果 + 點擊「沙特萬能控制板」兩下重新整理網頁
+        // 3. 打字機標題動態效果 + 點擊兩下重新整理
         const textToType = "沙特萬能控制板";
         const typewriterEl = document.getElementById('typewriter');
         const mainDashboardTitle = document.getElementById('mainDashboardTitle');
@@ -1683,9 +2077,7 @@
         }
         setTimeout(typeWriter, 300);
 
-        mainDashboardTitle.addEventListener('dblclick', () => {
-            window.location.reload();
-        });
+        mainDashboardTitle.addEventListener('dblclick', () => window.location.reload());
 
         let lastTapTime = 0;
         mainDashboardTitle.addEventListener('touchend', (e) => {
@@ -1700,7 +2092,6 @@
 
         // 4. 3D 卡片懸停與滑鼠互動
         const tiltCards = document.querySelectorAll('.tilt-effect');
-
         tiltCards.forEach(card => {
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
@@ -1722,9 +2113,8 @@
             });
         });
 
-        // 5. 滾動/滑動觸發 (IntersectionObserver)
+        // 5. 滾動觸發動畫
         const revealElements = document.querySelectorAll('.reveal');
-
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry, index) => {
                 if (entry.isIntersecting) {
@@ -1738,15 +2128,14 @@
 
         revealElements.forEach(el => revealObserver.observe(el));
 
-        // 6. 即時搜尋與快捷鍵支援
+        // 6. 即時搜尋與快捷鍵
         const searchInput = document.getElementById('searchInput');
         const searchItems = document.querySelectorAll('.search-item');
 
         searchInput.addEventListener('input', (e) => {
             const query = e.target.value.toLowerCase().trim();
-
             searchItems.forEach(item => {
-                const text = item.textContent.toLowerCase();
+                const text = (item.dataset.itemTitle || item.textContent).toLowerCase();
                 if (text.includes(query)) {
                     item.classList.remove('hidden');
                 } else {
@@ -1766,7 +2155,7 @@
             }
         });
 
-        // 7. 手動切換主題 (Light/Dark Theme Toggle)
+        // 7. 手動切換主題
         const themeToggleBtn = document.getElementById('themeToggleBtn');
         const savedTheme = localStorage.getItem('user-theme') || 'dark';
 
@@ -1783,7 +2172,7 @@
             applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
         });
 
-        // 8. 動態招呼語與時間顯示
+        // 8. 動態招呼語與時間
         function updateGreeting() {
             const greetingEl = document.getElementById('greetingTime');
             const now = new Date();
@@ -1801,21 +2190,18 @@
         updateGreeting();
         setInterval(updateGreeting, 10000);
 
-        // 9. 全螢幕飄雪特效 (Canvas)
+        // 9. 全螢幕飄雪特效
         const snowCanvas = document.getElementById('snowCanvas');
         const snowCtx = snowCanvas.getContext('2d');
         let snowflakes = [];
 
-        // 10. 點擊聖誕老人狂掉禮物物理畫布 (Canvas)
-        const giftCanvas = document.getElementById('giftCanvas');
-        const giftCtx = giftCanvas.getContext('2d');
-        let fallingGifts = [];
-
         function resizeCanvases() {
             snowCanvas.width = window.innerWidth;
             snowCanvas.height = window.innerHeight;
-            giftCanvas.width = window.innerWidth;
-            giftCanvas.height = window.innerHeight;
+            if (catcherGameActive) {
+                catcherCanvas.width = window.innerWidth;
+                catcherCanvas.height = window.innerHeight;
+            }
         }
         window.addEventListener('resize', resizeCanvases);
         resizeCanvases();
@@ -1836,70 +2222,7 @@
         }
         createSnowflakes();
 
-        const giftStyles = [
-            { box: '#ef4444', ribbon: '#facc15' },
-            { box: '#2563eb', ribbon: '#ffffff' },
-            { box: '#16a34a', ribbon: '#ef4444' },
-            { box: '#9333ea', ribbon: '#fde047' },
-            { box: '#f59e0b', ribbon: '#dc2626' }
-        ];
-
-        function spawnGiftFromSanta(x, y) {
-            const style = giftStyles[Math.floor(Math.random() * giftStyles.length)];
-            const size = Math.random() * 14 + 22;
-            fallingGifts.push({
-                x: x + (Math.random() * 40 - 20),
-                y: y + (Math.random() * 20 - 10),
-                vx: (Math.random() - 0.5) * 7,
-                vy: -(Math.random() * 4 + 1.5),
-                gravity: 0.32,
-                size: size,
-                angle: Math.random() * Math.PI * 2,
-                vAngle: (Math.random() - 0.5) * 0.18,
-                bounce: 0.45,
-                style: style,
-                life: 600
-            });
-
-            if (fallingGifts.length > 250) {
-                fallingGifts.shift();
-            }
-        }
-
-        function drawGiftBox(ctx, gift) {
-            ctx.save();
-            ctx.translate(gift.x, gift.y);
-            ctx.rotate(gift.angle);
-            if (gift.life < 60) {
-                ctx.globalAlpha = gift.life / 60;
-            }
-
-            const s = gift.size;
-            const half = s / 2;
-
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
-            ctx.shadowBlur = 6;
-            ctx.shadowOffsetY = 4;
-            ctx.fillStyle = gift.style.box;
-            ctx.beginPath();
-            ctx.roundRect(-half, -half, s, s, 4);
-            ctx.fill();
-
-            ctx.shadowColor = 'transparent';
-            ctx.fillStyle = gift.style.ribbon;
-            const ribbonW = Math.max(4, s * 0.2);
-            ctx.fillRect(-ribbonW / 2, -half, ribbonW, s);
-            ctx.fillRect(-half, -ribbonW / 2, s, ribbonW);
-
-            ctx.beginPath();
-            ctx.arc(-ribbonW * 0.6, -half - 2, ribbonW * 0.55, 0, Math.PI * 2);
-            ctx.arc(ribbonW * 0.6, -half - 2, ribbonW * 0.55, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.restore();
-        }
-
-        function renderEffects() {
+        function renderSnow() {
             snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
             const isLight = document.documentElement.getAttribute('data-theme') === 'light';
 
@@ -1922,65 +2245,216 @@
                 if (flake.x < 0) flake.x = snowCanvas.width;
             });
 
-            giftCtx.clearRect(0, 0, giftCanvas.width, giftCanvas.height);
-            const floorY = giftCanvas.height - 22;
-
-            for (let i = fallingGifts.length - 1; i >= 0; i--) {
-                const g = fallingGifts[i];
-                g.vy += g.gravity;
-                g.x += g.vx;
-                g.y += g.vy;
-                g.angle += g.vAngle;
-
-                if (g.x < g.size / 2) {
-                    g.x = g.size / 2;
-                    g.vx *= -0.7;
-                } else if (g.x > giftCanvas.width - g.size / 2) {
-                    g.x = giftCanvas.width - g.size / 2;
-                    g.vx *= -0.7;
-                }
-
-                if (g.y >= floorY - g.size / 2) {
-                    g.y = floorY - g.size / 2;
-                    if (Math.abs(g.vy) > 1.5) {
-                        g.vy = -g.vy * g.bounce;
-                        g.vx *= 0.75;
-                        g.vAngle *= 0.6;
-                    } else {
-                        g.vy = 0;
-                        g.vx *= 0.85;
-                        g.vAngle = 0;
-                    }
-                }
-
-                g.life--;
-                if (g.life <= 0) {
-                    fallingGifts.splice(i, 1);
-                } else {
-                    drawGiftBox(giftCtx, g);
-                }
-            }
-
-            requestAnimationFrame(renderEffects);
+            requestAnimationFrame(renderSnow);
         }
-        renderEffects();
+        renderSnow();
 
-        // 11. 3D 聖誕老人雪橇每 1 分鐘飛越一次 + 點擊噴禮物事件
+        // =========================================================
+        // 🎅 聖誕老人「禮物接接樂」小遊戲模式完整邏輯
+        // =========================================================
         const santaWrapper = document.getElementById('santa3dWrapper');
+        const launchSantaGameBtn = document.getElementById('launchSantaGameBtn');
+        const catcherOverlay = document.getElementById('catcherGameOverlay');
+        const catcherCanvas = document.getElementById('catcherGameCanvas');
+        const catcherCtx = catcherCanvas.getContext('2d');
+        const catcherScoreVal = document.getElementById('catcherScoreVal');
+        const catcherTimeVal = document.getElementById('catcherTimeVal');
+        const catcherQuitBtn = document.getElementById('catcherQuitBtn');
+        const catcherResultModal = document.getElementById('catcherResultModal');
+        const catcherFinalScore = document.getElementById('catcherFinalScore');
+        const catcherBestScore = document.getElementById('catcherBestScore');
+        const catcherPlayAgainBtn = document.getElementById('catcherPlayAgainBtn');
+        const catcherCloseModalBtn = document.getElementById('catcherCloseModalBtn');
 
-        function handleSantaGiftDrop(e) {
-            e.stopPropagation();
-            const rect = santaWrapper.getBoundingClientRect();
-            const dropX = rect.left + rect.width * 0.35;
-            const dropY = rect.top + rect.height * 0.65;
-            spawnGiftFromSanta(dropX, dropY);
-            if (Math.random() > 0.45) {
-                spawnGiftFromSanta(dropX + 10, dropY - 5);
-            }
+        let catcherGameActive = false;
+        let catcherScore = 0;
+        let catcherTimeLeft = 20;
+        let catcherTimerInterval = null;
+        let catcherSpawnInterval = null;
+        let catcherAnimId = null;
+        let catcherItems = [];
+        let catcherFloatTexts = [];
+        let catcherSantaX = window.innerWidth / 2;
+        let catcherSantaDir = 1;
+        let catcherBasketX = window.innerWidth / 2;
+
+        function startCatcherGame() {
+            catcherGameActive = true;
+            catcherScore = 0;
+            catcherTimeLeft = 20;
+            catcherItems = [];
+            catcherFloatTexts = [];
+            catcherSantaX = window.innerWidth / 2;
+            catcherBasketX = window.innerWidth / 2;
+
+            catcherCanvas.width = window.innerWidth;
+            catcherCanvas.height = window.innerHeight;
+            catcherScoreVal.textContent = '0';
+            catcherTimeVal.textContent = '20';
+            catcherResultModal.classList.remove('show');
+            catcherOverlay.classList.add('active');
+
+            clearInterval(catcherTimerInterval);
+            clearInterval(catcherSpawnInterval);
+            cancelAnimationFrame(catcherAnimId);
+
+            catcherTimerInterval = setInterval(() => {
+                catcherTimeLeft--;
+                catcherTimeVal.textContent = catcherTimeLeft;
+                if (catcherTimeLeft <= 0) {
+                    endCatcherGame();
+                }
+            }, 1000);
+
+            catcherSpawnInterval = setInterval(() => {
+                if (!catcherGameActive) return;
+                const rand = Math.random();
+                let type = 'normal'; // 🎁 +10
+                if (rand > 0.82) type = 'gold'; // 🌟 +30
+                else if (rand < 0.22) type = 'bomb'; // 💣 -20
+
+                catcherItems.push({
+                    x: catcherSantaX + (Math.random() * 40 - 20),
+                    y: 115,
+                    vy: Math.random() * 3.5 + 4.2,
+                    vx: (Math.random() - 0.5) * 2.2,
+                    type: type,
+                    size: type === 'gold' ? 38 : 32
+                });
+            }, 340);
+
+            loopCatcherGame();
         }
 
-        santaWrapper.addEventListener('pointerdown', handleSantaGiftDrop);
+        function endCatcherGame() {
+            catcherGameActive = false;
+            clearInterval(catcherTimerInterval);
+            clearInterval(catcherSpawnInterval);
 
+            const best = Math.max(catcherScore, Number(localStorage.getItem('zack_santa_best_score') || 0));
+            localStorage.setItem('zack_santa_best_score', best);
+
+            catcherFinalScore.textContent = catcherScore;
+            catcherBestScore.textContent = best;
+            catcherResultModal.classList.add('show');
+        }
+
+        function closeCatcherGame() {
+            catcherGameActive = false;
+            clearInterval(catcherTimerInterval);
+            clearInterval(catcherSpawnInterval);
+            cancelAnimationFrame(catcherAnimId);
+            catcherResultModal.classList.remove('show');
+            catcherOverlay.classList.remove('active');
+        }
+
+        function loopCatcherGame() {
+            if (!catcherGameActive) return;
+
+            const w = catcherCanvas.width;
+            const h = catcherCanvas.height;
+            catcherCtx.clearRect(0, 0, w, h);
+
+            // 1. 空中瘋狂左右飛馳的聖誕老人
+            catcherSantaX += catcherSantaDir * 6.5;
+            if (catcherSantaX > w - 70) {
+                catcherSantaX = w - 70;
+                catcherSantaDir = -1;
+            } else if (catcherSantaX < 70) {
+                catcherSantaX = 70;
+                catcherSantaDir = 1;
+            }
+
+            catcherCtx.font = '56px system-ui, sans-serif';
+            catcherCtx.textAlign = 'center';
+            catcherCtx.textBaseline = 'middle';
+            catcherCtx.fillText('🎅🛷', catcherSantaX, 95);
+
+            // 2. 底部玩家控制的巨無霸聖誕襪籃子
+            const basketY = h - 75;
+            const basketW = 110;
+            catcherCtx.font = '68px system-ui, sans-serif';
+            catcherCtx.fillText('🧦', catcherBasketX, basketY);
+
+            catcherCtx.fillStyle = 'rgba(254, 240, 138, 0.85)';
+            catcherCtx.font = 'bold 13px system-ui, sans-serif';
+            catcherCtx.fillText('左右移動接禮物！', catcherBasketX, basketY + 46);
+
+            // 3. 更新與繪製掉落物
+            for (let i = catcherItems.length - 1; i >= 0; i--) {
+                const item = catcherItems[i];
+                item.x += item.vx;
+                item.y += item.vy;
+
+                let emoji = '🎁';
+                if (item.type === 'gold') emoji = '🌟';
+                else if (item.type === 'bomb') emoji = '💣';
+
+                catcherCtx.font = `${item.size}px system-ui, sans-serif`;
+                catcherCtx.fillText(emoji, item.x, item.y);
+
+                // 碰撞判定
+                if (Math.abs(item.x - catcherBasketX) < basketW * 0.55 && Math.abs(item.y - basketY) < 42) {
+                    let delta = 10;
+                    let label = '+10';
+                    let color = '#4ade80';
+
+                    if (item.type === 'gold') {
+                        delta = 30;
+                        label = '+30 🌟';
+                        color = '#facc15';
+                    } else if (item.type === 'bomb') {
+                        delta = -20;
+                        label = '-20 💥';
+                        color = '#f87171';
+                    }
+
+                    catcherScore = Math.max(0, catcherScore + delta);
+                    catcherScoreVal.textContent = catcherScore;
+                    catcherFloatTexts.push({ x: item.x, y: basketY - 25, text: label, color: color, life: 35 });
+                    catcherItems.splice(i, 1);
+                    continue;
+                }
+
+                if (item.y > h + 40) {
+                    catcherItems.splice(i, 1);
+                }
+            }
+
+            // 4. 得分飄浮字
+            for (let i = catcherFloatTexts.length - 1; i >= 0; i--) {
+                const ft = catcherFloatTexts[i];
+                ft.y -= 1.6;
+                ft.life--;
+                catcherCtx.globalAlpha = Math.max(0, ft.life / 35);
+                catcherCtx.fillStyle = ft.color;
+                catcherCtx.font = '900 22px system-ui, sans-serif';
+                catcherCtx.fillText(ft.text, ft.x, ft.y);
+                catcherCtx.globalAlpha = 1;
+                if (ft.life <= 0) catcherFloatTexts.splice(i, 1);
+            }
+
+            catcherAnimId = requestAnimationFrame(loopCatcherGame);
+        }
+
+        // 滑鼠與觸控控制聖誕襪位置
+        catcherOverlay.addEventListener('pointermove', (e) => {
+            if (!catcherGameActive) return;
+            catcherBasketX = Math.max(55, Math.min(window.innerWidth - 55, e.clientX));
+        });
+
+        // 點擊飛過的聖誕老人直接啟動小遊戲！
+        santaWrapper.addEventListener('pointerdown', (e) => {
+            e.stopPropagation();
+            startCatcherGame();
+        });
+
+        launchSantaGameBtn.addEventListener('click', startCatcherGame);
+        catcherQuitBtn.addEventListener('click', closeCatcherGame);
+        catcherCloseModalBtn.addEventListener('click', closeCatcherGame);
+        catcherPlayAgainBtn.addEventListener('click', startCatcherGame);
+
+        // 3D 聖誕老人雪橇每 1 分鐘飛越一次
         function triggerSantaFlight() {
             const randomTop = Math.floor(Math.random() * 18) + 32;
             santaWrapper.style.top = `${randomTop}%`;
