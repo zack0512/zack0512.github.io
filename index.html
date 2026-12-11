@@ -30,7 +30,6 @@
             --grid-pattern: rgba(0, 0, 0, 0.03);
         }
 
-        /* 手動切換或系統深色 */
         [data-theme="dark"] {
             --primary-color: #3b82f6;
             --primary-glow: rgba(59, 130, 246, 0.35);
@@ -135,7 +134,6 @@
             background: rgba(255, 255, 255, 0.35);
         }
 
-        /* 科技背景網格圖層 */
         body::before {
             content: '';
             position: fixed;
@@ -146,7 +144,6 @@
             z-index: -2;
         }
 
-        /* 全螢幕飄雪畫布 */
         #snowCanvas {
             position: fixed;
             top: 0;
@@ -157,7 +154,6 @@
             z-index: 500;
         }
 
-        /* 掉落禮物畫布 */
         #giftCanvas {
             position: fixed;
             top: 0;
@@ -168,7 +164,7 @@
             z-index: 550;
         }
 
-        /* 3D 聖誕老人飛越容器 (點擊啟動禮物接接樂小遊戲！) */
+        /* 3D 聖誕老人飛越容器 */
         .santa-3d-wrapper {
             position: fixed;
             top: 38%;
@@ -239,16 +235,14 @@
             100% { transform: rotateY(15deg) rotateX(-6deg) rotateZ(5deg); }
         }
 
-        /* =========================================================
-           🎅 聖誕老人「禮物接接樂」全螢幕小遊戲模式
-           ========================================================= */
+        /* 🎅 聖誕老人「禮物接接樂」全螢幕小遊戲模式 */
         .catcher-game-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: radial-gradient(circle at top, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+            background: radial-gradient(circle at top, rgba(15, 23, 42, 0.94), rgba(2, 6, 23, 0.98));
             backdrop-filter: blur(8px);
             z-index: 25000;
             display: none;
@@ -261,7 +255,7 @@
         }
 
         .catcher-game-overlay.active {
-            display: flex;
+            display: flex !important;
         }
 
         #catcherGameCanvas {
@@ -317,7 +311,6 @@
             transform: scale(1.05);
         }
 
-        /* 遊戲結束結算彈窗 */
         .catcher-result-modal {
             position: relative;
             z-index: 25010;
@@ -338,7 +331,7 @@
         }
 
         .catcher-result-modal.show {
-            display: flex;
+            display: flex !important;
         }
 
         .catcher-result-score {
@@ -378,9 +371,7 @@
             cursor: pointer !important;
         }
 
-        /* =========================================================
-           ⭐ 我的最愛釘選 & 🕒 最近常玩紀錄 區塊樣式
-           ========================================================= */
+        /* 我的最愛釘選 & 最近常玩紀錄 */
         .personal-panel-wrapper {
             width: 100%;
             max-width: 840px;
@@ -463,7 +454,6 @@
             cursor: pointer !important;
         }
 
-        /* 每個按鈕右上角的釘選星星按鈕 */
         .pin-star-btn {
             position: absolute;
             top: 6px;
@@ -501,7 +491,7 @@
             text-shadow: 0 0 6px rgba(250, 204, 21, 0.8);
         }
 
-        /* 真實 Firebase Google 帳號登入跳出頁面 (Modal) */
+        /* Google 登入跳出頁面 */
         .google-login-overlay {
             position: fixed;
             top: 0;
@@ -561,10 +551,6 @@
             background: #fee2e2;
             color: #dc2626;
             transform: scale(1.08);
-        }
-
-        .modal-close-x:active {
-            transform: scale(0.95);
         }
 
         @keyframes modalPopIn {
@@ -692,7 +678,6 @@
             cursor: pointer !important;
         }
 
-        /* 登入後的「誰誰你好」專屬歡迎橫幅 */
         .user-welcome-bar {
             display: none;
             align-items: center;
@@ -708,16 +693,10 @@
             color: var(--text-color);
             box-shadow: 0 4px 15px var(--primary-glow);
             backdrop-filter: blur(8px);
-            animation: welcomeFadeIn 0.5s ease;
         }
 
         .user-welcome-bar.visible {
             display: inline-flex;
-        }
-
-        @keyframes welcomeFadeIn {
-            from { opacity: 0; transform: translateY(-8px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .user-avatar-img {
@@ -750,15 +729,8 @@
             padding: 3px 9px;
             border-radius: 12px;
             cursor: pointer !important;
-            transition: all 0.2s;
         }
 
-        .switch-account-btn:hover {
-            color: var(--primary-color);
-            border-color: var(--primary-color);
-        }
-
-        /* 底部聖誕樹與禮物背景裝飾 */
         .christmas-bottom-scene {
             position: fixed;
             bottom: 0;
@@ -804,7 +776,6 @@
             100% { opacity: 1; filter: drop-shadow(0 0 8px #fef08a); }
         }
 
-        /* 自訂游標 */
         .cursor-dot {
             width: 8px; height: 8px;
             background-color: var(--primary-color);
@@ -871,7 +842,6 @@
             .cursor-dot, .cursor-outline { display: none !important; }
         }
 
-        /* 左上角分享按鈕 */
         .share-site-btn {
             position: absolute;
             top: 56px;
@@ -921,7 +891,6 @@
             transform: translateY(0);
         }
 
-        /* 右上角切換主題按鈕 */
         .theme-toggle-btn {
             position: absolute;
             top: 56px;
@@ -944,7 +913,6 @@
             border-color: var(--primary-color);
         }
 
-        /* 標頭區域 */
         header {
             text-align: center;
             margin-bottom: 30px;
@@ -1038,10 +1006,6 @@
             transition: transform 0.15s ease;
         }
 
-        h1#mainDashboardTitle:active {
-            transform: scale(0.96);
-        }
-
         .typewriter-cursor {
             display: inline-block;
             width: 4px; height: 2.2rem;
@@ -1057,7 +1021,6 @@
             50% { opacity: 0; }
         }
 
-        /* 搜尋列與召喚小遊戲快速按鈕 */
         .search-toolbar {
             width: 100%;
             max-width: 580px;
@@ -1118,6 +1081,8 @@
             box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
             cursor: pointer !important;
             white-space: nowrap;
+            position: relative;
+            z-index: 20;
             transition: transform 0.15s, box-shadow 0.2s;
         }
 
@@ -1150,7 +1115,6 @@
             z-index: 10;
         }
 
-        /* 網格與 3D 懸停按鈕效果 */
         .menu-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -1218,7 +1182,6 @@
 
         .btn:hover::before { opacity: 1; }
 
-        /* 彩虹流光按鈕 */
         @keyframes rainbowFlow {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
@@ -1329,7 +1292,6 @@
             <button type="button" class="catcher-quit-btn" id="catcherQuitBtn">✕ 結束遊戲</button>
         </div>
 
-        <!-- 遊戲結束結算彈窗 -->
         <div class="catcher-result-modal" id="catcherResultModal">
             <div style="font-size: 2.4rem;">🎅🎄🎁</div>
             <h3 style="margin: 0; font-size: 1.35rem; font-weight: 800;">時間到！接禮物戰績</h3>
@@ -1378,10 +1340,7 @@
         </div>
     </div>
 
-    <!-- 全螢幕飄雪特效 -->
     <canvas id="snowCanvas"></canvas>
-
-    <!-- 掉落禮物物理特效畫布 -->
     <canvas id="giftCanvas"></canvas>
 
     <!-- 3D 聖誕老人雪橇 (點擊直接開始「禮物接接樂」小遊戲！) -->
@@ -1524,18 +1483,15 @@
         <button class="cold-alert-close" id="closeColdAlert" aria-label="關閉提醒">✕</button>
     </div>
 
-    <!-- 自訂游標 -->
     <div class="cursor-dot"></div>
     <div class="cursor-outline"></div>
 
-    <!-- 左上角分享按鈕與提示 -->
     <button type="button" class="share-site-btn" id="shareSiteBtn" aria-label="分享網站">🔗 分享網站</button>
     <div class="share-toast" id="shareToast">✅ 已複製網址：https://zack0512.github.io/</div>
 
-    <!-- 右上角主題切換按鈕 -->
     <button class="theme-toggle-btn" id="themeToggleBtn">🌙 暗色模式</button>
 
-    <header class="reveal">
+    <header class="reveal active">
         <div class="header-logo-container">
             <span class="logo-santa-hat">🎅</span>
             <img src="IMG_20261001_180441.jpg" alt="沙特萬能控制板 Logo" class="header-logo">
@@ -1562,10 +1518,10 @@
                 <input type="text" id="searchInput" class="search-input" placeholder="搜尋快捷功能或遊戲... (按下 / 快速搜尋)" autocomplete="off">
                 <span class="search-shortcut-hint">/</span>
             </div>
-            <button type="button" class="launch-santa-game-btn" id="launchSantaGameBtn">🎅 禮物接接樂</button>
+            <button type="button" class="launch-santa-game-btn" id="launchSantaGameBtn" onclick="window.startSantaCatcherGame && window.startSantaCatcherGame()">🎅 禮物接接樂</button>
         </div>
 
-        <!-- ⭐ 我的最愛釘選 & 🕒 最近常玩紀錄 專屬區塊 -->
+        <!-- 我的最愛釘選 & 最近常玩紀錄 專屬區塊 -->
         <div class="personal-panel-wrapper" id="personalPanelWrapper">
             <div class="personal-box" id="pinnedSection" style="display: none;">
                 <div class="personal-box-header">
@@ -1672,7 +1628,7 @@
 
     <footer class="reveal">
         <p><strong>🎄 祝大家聖誕快樂！有意製作網站，請洽沙特本人 🎁</strong></p>
-        <p><small>© 2026 沙沙網頁開發社 v.2.7</small></p>
+        <p><small>© 2026 沙沙網頁開發社 v.2.8</small></p>
     </footer>
 
     <aside id="cookieBanner" class="cookie-banner" style="display: none;">
@@ -1683,133 +1639,230 @@
         </div>
     </aside>
 
-    <!-- Firebase Modular SDK -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
-        import { 
-            getAuth, 
-            GoogleAuthProvider, 
-            signInWithPopup, 
-            onAuthStateChanged, 
-            signOut 
-        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyBZ9s5Ku8aEzaVEmk_7ztbIiHXI6qmz5H0",
-            authDomain: "my-project-zack0512.firebaseapp.com",
-            databaseURL: "https://my-project-zack0512-default-rtdb.firebaseio.com",
-            projectId: "my-project-zack0512",
-            storageBucket: "my-project-zack0512.firebasestorage.app",
-            messagingSenderId: "972310414233",
-            appId: "1:972310414233:web:64ee4510e681d250530908",
-            measurementId: "G-S6MP3RY3FX"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const analytics = getAnalytics(app);
-        const auth = getAuth(app);
-        const provider = new GoogleAuthProvider();
-
-        const googleLoginModal = document.getElementById('googleLoginModal');
-        const modalCloseXBtn = document.getElementById('modalCloseXBtn');
-        const firebaseGoogleSignInBtn = document.getElementById('firebaseGoogleSignInBtn');
-        const googleLoadingArea = document.getElementById('googleLoadingArea');
-        const googleCancelLoginBtn = document.getElementById('googleCancelLoginBtn');
-        const googleErrorMsg = document.getElementById('googleErrorMsg');
-        const skipLoginBtn = document.getElementById('skipLoginBtn');
-        const userWelcomeBar = document.getElementById('userWelcomeBar');
-        const userWelcomeText = document.getElementById('userWelcomeText');
-        const userAvatarImg = document.getElementById('userAvatarImg');
-        const userAvatarDot = document.getElementById('userAvatarDot');
-        const accountActionBtn = document.getElementById('accountActionBtn');
-
-        let guestSkipped = false;
-        let loginCancelled = false;
-
-        function resetLoginUI() {
-            firebaseGoogleSignInBtn.style.display = 'flex';
-            googleLoadingArea.classList.remove('active');
-        }
-
-        function closeLoginModal() {
-            guestSkipped = true;
-            loginCancelled = true;
-            resetLoginUI();
-            googleLoginModal.classList.add('hidden');
-        }
-
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                const displayName = user.displayName || (user.email ? user.email.split('@')[0] : '貴賓');
-                userWelcomeText.textContent = `✨ ${displayName} 你好！歡迎來到控制板`;
-                
-                if (user.photoURL) {
-                    userAvatarImg.src = user.photoURL;
-                    userAvatarImg.style.display = 'block';
-                    userAvatarDot.style.display = 'none';
-                } else {
-                    userAvatarImg.style.display = 'none';
-                    userAvatarDot.style.display = 'flex';
-                    userAvatarDot.textContent = displayName.charAt(0).toUpperCase();
-                }
-
-                accountActionBtn.textContent = '登出';
-                userWelcomeBar.classList.add('visible');
-                resetLoginUI();
-                googleLoginModal.classList.add('hidden');
-            } else {
-                if (!guestSkipped) {
-                    resetLoginUI();
-                    googleLoginModal.classList.remove('hidden');
-                }
-                userWelcomeBar.classList.remove('visible');
-            }
-        });
-
-        firebaseGoogleSignInBtn.addEventListener('click', async () => {
-            loginCancelled = false;
-            googleErrorMsg.style.display = 'none';
-            firebaseGoogleSignInBtn.style.display = 'none';
-            googleLoadingArea.classList.add('active');
-
-            try {
-                await signInWithPopup(auth, provider);
-            } catch (error) {
-                if (loginCancelled) return;
-                console.error("Google 登入失敗:", error);
-                googleErrorMsg.style.display = 'block';
-                if (error.code === 'auth/unauthorized-domain') {
-                    googleErrorMsg.textContent = '⚠️ 網域尚未授權：請到 Firebase Console -> Authentication -> Settings -> Authorized domains 新增 zack0512.github.io。';
-                } else if (error.code === 'auth/operation-not-allowed') {
-                    googleErrorMsg.textContent = '⚠️ 尚未開啟 Google 登入：請到 Firebase Console -> Authentication -> Sign-in method 啟用 Google。';
-                } else if (error.code === 'auth/popup-closed-by-user') {
-                    googleErrorMsg.textContent = '你已關閉 Google 登入視窗，請再點一次按鈕登入。';
-                } else {
-                    googleErrorMsg.textContent = `登入發生錯誤 (${error.code})，請稍後再試。`;
-                }
-            } finally {
-                resetLoginUI();
-            }
-        });
-
-        googleCancelLoginBtn.addEventListener('click', () => {
-            loginCancelled = true;
-            resetLoginUI();
-        });
-
-        modalCloseXBtn.addEventListener('click', closeLoginModal);
-        skipLoginBtn.addEventListener('click', closeLoginModal);
-
-        accountActionBtn.addEventListener('click', async () => {
-            guestSkipped = false;
-            resetLoginUI();
-            await signOut(auth);
-            googleLoginModal.classList.remove('hidden');
-        });
-    </script>
-
+    <!-- 主要互動腳本 (優先載入，確保所有按鈕立即生效) -->
     <script>
+        // =========================================================
+        // 🎅 聖誕老人「禮物接接樂」小遊戲模式完整邏輯
+        // =========================================================
+        const santaWrapper = document.getElementById('santa3dWrapper');
+        const launchSantaGameBtn = document.getElementById('launchSantaGameBtn');
+        const catcherOverlay = document.getElementById('catcherGameOverlay');
+        const catcherCanvas = document.getElementById('catcherGameCanvas');
+        const catcherCtx = catcherCanvas.getContext('2d');
+        const catcherScoreVal = document.getElementById('catcherScoreVal');
+        const catcherTimeVal = document.getElementById('catcherTimeVal');
+        const catcherQuitBtn = document.getElementById('catcherQuitBtn');
+        const catcherResultModal = document.getElementById('catcherResultModal');
+        const catcherFinalScore = document.getElementById('catcherFinalScore');
+        const catcherBestScore = document.getElementById('catcherBestScore');
+        const catcherPlayAgainBtn = document.getElementById('catcherPlayAgainBtn');
+        const catcherCloseModalBtn = document.getElementById('catcherCloseModalBtn');
+
+        let catcherGameActive = false;
+        let catcherScore = 0;
+        let catcherTimeLeft = 20;
+        let catcherTimerInterval = null;
+        let catcherSpawnInterval = null;
+        let catcherAnimId = null;
+        let catcherItems = [];
+        let catcherFloatTexts = [];
+        let catcherSantaX = window.innerWidth / 2;
+        let catcherSantaDir = 1;
+        let catcherBasketX = window.innerWidth / 2;
+
+        function startCatcherGame() {
+            catcherGameActive = true;
+            catcherScore = 0;
+            catcherTimeLeft = 20;
+            catcherItems = [];
+            catcherFloatTexts = [];
+            catcherSantaX = window.innerWidth / 2;
+            catcherBasketX = window.innerWidth / 2;
+
+            catcherCanvas.width = window.innerWidth;
+            catcherCanvas.height = window.innerHeight;
+            catcherScoreVal.textContent = '0';
+            catcherTimeVal.textContent = '20';
+            catcherResultModal.classList.remove('show');
+            catcherOverlay.classList.add('active');
+
+            clearInterval(catcherTimerInterval);
+            clearInterval(catcherSpawnInterval);
+            cancelAnimationFrame(catcherAnimId);
+
+            catcherTimerInterval = setInterval(() => {
+                catcherTimeLeft--;
+                catcherTimeVal.textContent = catcherTimeLeft;
+                if (catcherTimeLeft <= 0) {
+                    endCatcherGame();
+                }
+            }, 1000);
+
+            catcherSpawnInterval = setInterval(() => {
+                if (!catcherGameActive) return;
+                const rand = Math.random();
+                let type = 'normal';
+                if (rand > 0.82) type = 'gold';
+                else if (rand < 0.22) type = 'bomb';
+
+                catcherItems.push({
+                    x: catcherSantaX + (Math.random() * 40 - 20),
+                    y: 115,
+                    vy: Math.random() * 3.5 + 4.2,
+                    vx: (Math.random() - 0.5) * 2.2,
+                    type: type,
+                    size: type === 'gold' ? 38 : 32
+                });
+            }, 340);
+
+            loopCatcherGame();
+        }
+        window.startSantaCatcherGame = startCatcherGame;
+
+        function endCatcherGame() {
+            catcherGameActive = false;
+            clearInterval(catcherTimerInterval);
+            clearInterval(catcherSpawnInterval);
+
+            const best = Math.max(catcherScore, Number(localStorage.getItem('zack_santa_best_score') || 0));
+            localStorage.setItem('zack_santa_best_score', best);
+
+            catcherFinalScore.textContent = catcherScore;
+            catcherBestScore.textContent = best;
+            catcherResultModal.classList.add('show');
+        }
+
+        function closeCatcherGame() {
+            catcherGameActive = false;
+            clearInterval(catcherTimerInterval);
+            clearInterval(catcherSpawnInterval);
+            cancelAnimationFrame(catcherAnimId);
+            catcherResultModal.classList.remove('show');
+            catcherOverlay.classList.remove('active');
+        }
+
+        function loopCatcherGame() {
+            if (!catcherGameActive) return;
+
+            const w = catcherCanvas.width;
+            const h = catcherCanvas.height;
+            catcherCtx.clearRect(0, 0, w, h);
+
+            catcherSantaX += catcherSantaDir * 6.5;
+            if (catcherSantaX > w - 70) {
+                catcherSantaX = w - 70;
+                catcherSantaDir = -1;
+            } else if (catcherSantaX < 70) {
+                catcherSantaX = 70;
+                catcherSantaDir = 1;
+            }
+
+            catcherCtx.font = '56px system-ui, sans-serif';
+            catcherCtx.textAlign = 'center';
+            catcherCtx.textBaseline = 'middle';
+            catcherCtx.fillText('🎅🛷', catcherSantaX, 95);
+
+            const basketY = h - 75;
+            const basketW = 110;
+            catcherCtx.font = '68px system-ui, sans-serif';
+            catcherCtx.fillText('🧦', catcherBasketX, basketY);
+
+            catcherCtx.fillStyle = 'rgba(254, 240, 138, 0.85)';
+            catcherCtx.font = 'bold 13px system-ui, sans-serif';
+            catcherCtx.fillText('左右移動接禮物！', catcherBasketX, basketY + 46);
+
+            for (let i = catcherItems.length - 1; i >= 0; i--) {
+                const item = catcherItems[i];
+                item.x += item.vx;
+                item.y += item.vy;
+
+                let emoji = '🎁';
+                if (item.type === 'gold') emoji = '🌟';
+                else if (item.type === 'bomb') emoji = '💣';
+
+                catcherCtx.font = `${item.size}px system-ui, sans-serif`;
+                catcherCtx.fillText(emoji, item.x, item.y);
+
+                if (Math.abs(item.x - catcherBasketX) < basketW * 0.55 && Math.abs(item.y - basketY) < 42) {
+                    let delta = 10;
+                    let label = '+10';
+                    let color = '#4ade80';
+
+                    if (item.type === 'gold') {
+                        delta = 30;
+                        label = '+30 🌟';
+                        color = '#facc15';
+                    } else if (item.type === 'bomb') {
+                        delta = -20;
+                        label = '-20 💥';
+                        color = '#f87171';
+                    }
+
+                    catcherScore = Math.max(0, catcherScore + delta);
+                    catcherScoreVal.textContent = catcherScore;
+                    catcherFloatTexts.push({ x: item.x, y: basketY - 25, text: label, color: color, life: 35 });
+                    catcherItems.splice(i, 1);
+                    continue;
+                }
+
+                if (item.y > h + 40) {
+                    catcherItems.splice(i, 1);
+                }
+            }
+
+            for (let i = catcherFloatTexts.length - 1; i >= 0; i--) {
+                const ft = catcherFloatTexts[i];
+                ft.y -= 1.6;
+                ft.life--;
+                catcherCtx.globalAlpha = Math.max(0, ft.life / 35);
+                catcherCtx.fillStyle = ft.color;
+                catcherCtx.font = '900 22px system-ui, sans-serif';
+                catcherCtx.fillText(ft.text, ft.x, ft.y);
+                catcherCtx.globalAlpha = 1;
+                if (ft.life <= 0) catcherFloatTexts.splice(i, 1);
+            }
+
+            catcherAnimId = requestAnimationFrame(loopCatcherGame);
+        }
+
+        catcherOverlay.addEventListener('pointermove', (e) => {
+            if (!catcherGameActive) return;
+            catcherBasketX = Math.max(55, Math.min(window.innerWidth - 55, e.clientX));
+        });
+
+        catcherOverlay.addEventListener('touchmove', (e) => {
+            if (!catcherGameActive || !e.touches[0]) return;
+            catcherBasketX = Math.max(55, Math.min(window.innerWidth - 55, e.touches[0].clientX));
+        }, { passive: true });
+
+        santaWrapper.addEventListener('click', (e) => {
+            e.stopPropagation();
+            startCatcherGame();
+        });
+
+        launchSantaGameBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            startCatcherGame();
+        });
+
+        catcherQuitBtn.addEventListener('click', closeCatcherGame);
+        catcherCloseModalBtn.addEventListener('click', closeCatcherGame);
+        catcherPlayAgainBtn.addEventListener('click', startCatcherGame);
+
+        function triggerSantaFlight() {
+            const randomTop = Math.floor(Math.random() * 18) + 32;
+            santaWrapper.style.top = `${randomTop}%`;
+
+            santaWrapper.classList.remove('flying');
+            void santaWrapper.offsetWidth;
+            santaWrapper.classList.add('flying');
+        }
+
+        setTimeout(() => {
+            triggerSantaFlight();
+            setInterval(triggerSantaFlight, 60000);
+        }, 2500);
+
         // 0. 頂部寒冷注意橫條關閉邏輯
         const coldAlertBanner = document.getElementById('coldAlertBanner');
         const closeColdAlert = document.getElementById('closeColdAlert');
@@ -1907,7 +1960,6 @@
         }
 
         function renderPersonalPanels() {
-            // 渲染我的最愛釘選
             if (pinnedItems.length > 0) {
                 pinnedSection.style.display = 'block';
                 pinnedChipsGrid.innerHTML = '';
@@ -1938,7 +1990,6 @@
                 pinnedSection.style.display = 'none';
             }
 
-            // 渲染最近常玩紀錄
             if (recentItems.length > 0) {
                 recentSection.style.display = 'block';
                 recentChipsGrid.innerHTML = '';
@@ -1969,7 +2020,6 @@
             });
         }
 
-        // 自動為所有工具與遊戲按鈕加上「☆ 釘選星星」與「最近常玩追蹤」
         document.querySelectorAll('.search-item').forEach(link => {
             const cleanTitle = link.textContent.trim();
             const href = link.getAttribute('href');
@@ -2248,226 +2298,132 @@
             requestAnimationFrame(renderSnow);
         }
         renderSnow();
+    </script>
 
-        // =========================================================
-        // 🎅 聖誕老人「禮物接接樂」小遊戲模式完整邏輯
-        // =========================================================
-        const santaWrapper = document.getElementById('santa3dWrapper');
-        const launchSantaGameBtn = document.getElementById('launchSantaGameBtn');
-        const catcherOverlay = document.getElementById('catcherGameOverlay');
-        const catcherCanvas = document.getElementById('catcherGameCanvas');
-        const catcherCtx = catcherCanvas.getContext('2d');
-        const catcherScoreVal = document.getElementById('catcherScoreVal');
-        const catcherTimeVal = document.getElementById('catcherTimeVal');
-        const catcherQuitBtn = document.getElementById('catcherQuitBtn');
-        const catcherResultModal = document.getElementById('catcherResultModal');
-        const catcherFinalScore = document.getElementById('catcherFinalScore');
-        const catcherBestScore = document.getElementById('catcherBestScore');
-        const catcherPlayAgainBtn = document.getElementById('catcherPlayAgainBtn');
-        const catcherCloseModalBtn = document.getElementById('catcherCloseModalBtn');
+    <!-- Firebase Modular SDK (放在最後非同步載入，避免網路延遲影響按鈕點擊) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+        import { 
+            getAuth, 
+            GoogleAuthProvider, 
+            signInWithPopup, 
+            onAuthStateChanged, 
+            signOut 
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
-        let catcherGameActive = false;
-        let catcherScore = 0;
-        let catcherTimeLeft = 20;
-        let catcherTimerInterval = null;
-        let catcherSpawnInterval = null;
-        let catcherAnimId = null;
-        let catcherItems = [];
-        let catcherFloatTexts = [];
-        let catcherSantaX = window.innerWidth / 2;
-        let catcherSantaDir = 1;
-        let catcherBasketX = window.innerWidth / 2;
+        const firebaseConfig = {
+            apiKey: "AIzaSyBZ9s5Ku8aEzaVEmk_7ztbIiHXI6qmz5H0",
+            authDomain: "my-project-zack0512.firebaseapp.com",
+            databaseURL: "https://my-project-zack0512-default-rtdb.firebaseio.com",
+            projectId: "my-project-zack0512",
+            storageBucket: "my-project-zack0512.firebasestorage.app",
+            messagingSenderId: "972310414233",
+            appId: "1:972310414233:web:64ee4510e681d250530908",
+            measurementId: "G-S6MP3RY3FX"
+        };
 
-        function startCatcherGame() {
-            catcherGameActive = true;
-            catcherScore = 0;
-            catcherTimeLeft = 20;
-            catcherItems = [];
-            catcherFloatTexts = [];
-            catcherSantaX = window.innerWidth / 2;
-            catcherBasketX = window.innerWidth / 2;
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
 
-            catcherCanvas.width = window.innerWidth;
-            catcherCanvas.height = window.innerHeight;
-            catcherScoreVal.textContent = '0';
-            catcherTimeVal.textContent = '20';
-            catcherResultModal.classList.remove('show');
-            catcherOverlay.classList.add('active');
+        const googleLoginModal = document.getElementById('googleLoginModal');
+        const modalCloseXBtn = document.getElementById('modalCloseXBtn');
+        const firebaseGoogleSignInBtn = document.getElementById('firebaseGoogleSignInBtn');
+        const googleLoadingArea = document.getElementById('googleLoadingArea');
+        const googleCancelLoginBtn = document.getElementById('googleCancelLoginBtn');
+        const googleErrorMsg = document.getElementById('googleErrorMsg');
+        const skipLoginBtn = document.getElementById('skipLoginBtn');
+        const userWelcomeBar = document.getElementById('userWelcomeBar');
+        const userWelcomeText = document.getElementById('userWelcomeText');
+        const userAvatarImg = document.getElementById('userAvatarImg');
+        const userAvatarDot = document.getElementById('userAvatarDot');
+        const accountActionBtn = document.getElementById('accountActionBtn');
 
-            clearInterval(catcherTimerInterval);
-            clearInterval(catcherSpawnInterval);
-            cancelAnimationFrame(catcherAnimId);
+        let guestSkipped = false;
+        let loginCancelled = false;
 
-            catcherTimerInterval = setInterval(() => {
-                catcherTimeLeft--;
-                catcherTimeVal.textContent = catcherTimeLeft;
-                if (catcherTimeLeft <= 0) {
-                    endCatcherGame();
-                }
-            }, 1000);
-
-            catcherSpawnInterval = setInterval(() => {
-                if (!catcherGameActive) return;
-                const rand = Math.random();
-                let type = 'normal'; // 🎁 +10
-                if (rand > 0.82) type = 'gold'; // 🌟 +30
-                else if (rand < 0.22) type = 'bomb'; // 💣 -20
-
-                catcherItems.push({
-                    x: catcherSantaX + (Math.random() * 40 - 20),
-                    y: 115,
-                    vy: Math.random() * 3.5 + 4.2,
-                    vx: (Math.random() - 0.5) * 2.2,
-                    type: type,
-                    size: type === 'gold' ? 38 : 32
-                });
-            }, 340);
-
-            loopCatcherGame();
+        function resetLoginUI() {
+            firebaseGoogleSignInBtn.style.display = 'flex';
+            googleLoadingArea.classList.remove('active');
         }
 
-        function endCatcherGame() {
-            catcherGameActive = false;
-            clearInterval(catcherTimerInterval);
-            clearInterval(catcherSpawnInterval);
-
-            const best = Math.max(catcherScore, Number(localStorage.getItem('zack_santa_best_score') || 0));
-            localStorage.setItem('zack_santa_best_score', best);
-
-            catcherFinalScore.textContent = catcherScore;
-            catcherBestScore.textContent = best;
-            catcherResultModal.classList.add('show');
+        function closeLoginModal() {
+            guestSkipped = true;
+            loginCancelled = true;
+            resetLoginUI();
+            googleLoginModal.classList.add('hidden');
         }
 
-        function closeCatcherGame() {
-            catcherGameActive = false;
-            clearInterval(catcherTimerInterval);
-            clearInterval(catcherSpawnInterval);
-            cancelAnimationFrame(catcherAnimId);
-            catcherResultModal.classList.remove('show');
-            catcherOverlay.classList.remove('active');
-        }
-
-        function loopCatcherGame() {
-            if (!catcherGameActive) return;
-
-            const w = catcherCanvas.width;
-            const h = catcherCanvas.height;
-            catcherCtx.clearRect(0, 0, w, h);
-
-            // 1. 空中瘋狂左右飛馳的聖誕老人
-            catcherSantaX += catcherSantaDir * 6.5;
-            if (catcherSantaX > w - 70) {
-                catcherSantaX = w - 70;
-                catcherSantaDir = -1;
-            } else if (catcherSantaX < 70) {
-                catcherSantaX = 70;
-                catcherSantaDir = 1;
-            }
-
-            catcherCtx.font = '56px system-ui, sans-serif';
-            catcherCtx.textAlign = 'center';
-            catcherCtx.textBaseline = 'middle';
-            catcherCtx.fillText('🎅🛷', catcherSantaX, 95);
-
-            // 2. 底部玩家控制的巨無霸聖誕襪籃子
-            const basketY = h - 75;
-            const basketW = 110;
-            catcherCtx.font = '68px system-ui, sans-serif';
-            catcherCtx.fillText('🧦', catcherBasketX, basketY);
-
-            catcherCtx.fillStyle = 'rgba(254, 240, 138, 0.85)';
-            catcherCtx.font = 'bold 13px system-ui, sans-serif';
-            catcherCtx.fillText('左右移動接禮物！', catcherBasketX, basketY + 46);
-
-            // 3. 更新與繪製掉落物
-            for (let i = catcherItems.length - 1; i >= 0; i--) {
-                const item = catcherItems[i];
-                item.x += item.vx;
-                item.y += item.vy;
-
-                let emoji = '🎁';
-                if (item.type === 'gold') emoji = '🌟';
-                else if (item.type === 'bomb') emoji = '💣';
-
-                catcherCtx.font = `${item.size}px system-ui, sans-serif`;
-                catcherCtx.fillText(emoji, item.x, item.y);
-
-                // 碰撞判定
-                if (Math.abs(item.x - catcherBasketX) < basketW * 0.55 && Math.abs(item.y - basketY) < 42) {
-                    let delta = 10;
-                    let label = '+10';
-                    let color = '#4ade80';
-
-                    if (item.type === 'gold') {
-                        delta = 30;
-                        label = '+30 🌟';
-                        color = '#facc15';
-                    } else if (item.type === 'bomb') {
-                        delta = -20;
-                        label = '-20 💥';
-                        color = '#f87171';
-                    }
-
-                    catcherScore = Math.max(0, catcherScore + delta);
-                    catcherScoreVal.textContent = catcherScore;
-                    catcherFloatTexts.push({ x: item.x, y: basketY - 25, text: label, color: color, life: 35 });
-                    catcherItems.splice(i, 1);
-                    continue;
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                const displayName = user.displayName || (user.email ? user.email.split('@')[0] : '貴賓');
+                userWelcomeText.textContent = `✨ ${displayName} 你好！歡迎來到控制板`;
+                
+                if (user.photoURL) {
+                    userAvatarImg.src = user.photoURL;
+                    userAvatarImg.style.display = 'block';
+                    userAvatarDot.style.display = 'none';
+                } else {
+                    userAvatarImg.style.display = 'none';
+                    userAvatarDot.style.display = 'flex';
+                    userAvatarDot.textContent = displayName.charAt(0).toUpperCase();
                 }
 
-                if (item.y > h + 40) {
-                    catcherItems.splice(i, 1);
+                accountActionBtn.textContent = '登出';
+                userWelcomeBar.classList.add('visible');
+                resetLoginUI();
+                googleLoginModal.classList.add('hidden');
+            } else {
+                if (!guestSkipped) {
+                    resetLoginUI();
+                    googleLoginModal.classList.remove('hidden');
                 }
+                userWelcomeBar.classList.remove('visible');
             }
-
-            // 4. 得分飄浮字
-            for (let i = catcherFloatTexts.length - 1; i >= 0; i--) {
-                const ft = catcherFloatTexts[i];
-                ft.y -= 1.6;
-                ft.life--;
-                catcherCtx.globalAlpha = Math.max(0, ft.life / 35);
-                catcherCtx.fillStyle = ft.color;
-                catcherCtx.font = '900 22px system-ui, sans-serif';
-                catcherCtx.fillText(ft.text, ft.x, ft.y);
-                catcherCtx.globalAlpha = 1;
-                if (ft.life <= 0) catcherFloatTexts.splice(i, 1);
-            }
-
-            catcherAnimId = requestAnimationFrame(loopCatcherGame);
-        }
-
-        // 滑鼠與觸控控制聖誕襪位置
-        catcherOverlay.addEventListener('pointermove', (e) => {
-            if (!catcherGameActive) return;
-            catcherBasketX = Math.max(55, Math.min(window.innerWidth - 55, e.clientX));
         });
 
-        // 點擊飛過的聖誕老人直接啟動小遊戲！
-        santaWrapper.addEventListener('pointerdown', (e) => {
-            e.stopPropagation();
-            startCatcherGame();
+        firebaseGoogleSignInBtn.addEventListener('click', async () => {
+            loginCancelled = false;
+            googleErrorMsg.style.display = 'none';
+            firebaseGoogleSignInBtn.style.display = 'none';
+            googleLoadingArea.classList.add('active');
+
+            try {
+                await signInWithPopup(auth, provider);
+            } catch (error) {
+                if (loginCancelled) return;
+                console.error("Google 登入失敗:", error);
+                googleErrorMsg.style.display = 'block';
+                if (error.code === 'auth/unauthorized-domain') {
+                    googleErrorMsg.textContent = '⚠️ 網域尚未授權：請到 Firebase Console -> Authentication -> Settings -> Authorized domains 新增 zack0512.github.io。';
+                } else if (error.code === 'auth/operation-not-allowed') {
+                    googleErrorMsg.textContent = '⚠️ 尚未開啟 Google 登入：請到 Firebase Console -> Authentication -> Sign-in method 啟用 Google。';
+                } else if (error.code === 'auth/popup-closed-by-user') {
+                    googleErrorMsg.textContent = '你已關閉 Google 登入視窗，請再點一次按鈕登入。';
+                } else {
+                    googleErrorMsg.textContent = `登入發生錯誤 (${error.code})，請稍後再試。`;
+                }
+            } finally {
+                resetLoginUI();
+            }
         });
 
-        launchSantaGameBtn.addEventListener('click', startCatcherGame);
-        catcherQuitBtn.addEventListener('click', closeCatcherGame);
-        catcherCloseModalBtn.addEventListener('click', closeCatcherGame);
-        catcherPlayAgainBtn.addEventListener('click', startCatcherGame);
+        googleCancelLoginBtn.addEventListener('click', () => {
+            loginCancelled = true;
+            resetLoginUI();
+        });
 
-        // 3D 聖誕老人雪橇每 1 分鐘飛越一次
-        function triggerSantaFlight() {
-            const randomTop = Math.floor(Math.random() * 18) + 32;
-            santaWrapper.style.top = `${randomTop}%`;
+        modalCloseXBtn.addEventListener('click', closeLoginModal);
+        skipLoginBtn.addEventListener('click', closeLoginModal);
 
-            santaWrapper.classList.remove('flying');
-            void santaWrapper.offsetWidth;
-            santaWrapper.classList.add('flying');
-        }
-
-        setTimeout(() => {
-            triggerSantaFlight();
-            setInterval(triggerSantaFlight, 60000);
-        }, 2500);
+        accountActionBtn.addEventListener('click', async () => {
+            guestSkipped = false;
+            resetLoginUI();
+            await signOut(auth);
+            googleLoginModal.classList.remove('hidden');
+        });
     </script>
 </body>
 </html>
