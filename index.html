@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>沙特萬能控制板</title>
+    <title>沙特萬能控制板 - 跨年特別版</title>
     <meta name="description" content="沙特萬能控制板 - 提供常用工具、遊戲與專屬頁面快捷入口">
     
     <!-- Google 驗證與 AdSense -->
@@ -12,50 +12,50 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1973255703694706" crossorigin="anonymous"></script>
 
     <style>
-        /* 1. 現代化配色系統 */
+        /* 1. 現代化配色系統 (跨年璀璨夜空版) */
         :root {
             color-scheme: light dark;
             
-            --primary-color: #2563eb;
-            --primary-glow: rgba(37, 99, 235, 0.25);
-            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            --primary-color: #d97706;
+            --primary-glow: rgba(217, 119, 6, 0.25);
+            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #fef3c7 100%);
             --card-bg: rgba(255, 255, 255, 0.85);
             --card-border: rgba(226, 232, 240, 0.8);
             --text-color: #0f172a;
             --text-muted: #64748b;
             --border-radius: 14px;
             --shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.05);
-            --shadow-hover: 0 20px 30px -10px rgba(37, 99, 235, 0.25);
+            --shadow-hover: 0 20px 30px -10px rgba(217, 119, 6, 0.25);
             --footer-border: rgba(203, 213, 225, 0.6);
             --grid-pattern: rgba(0, 0, 0, 0.03);
         }
 
         [data-theme="dark"] {
-            --primary-color: #3b82f6;
-            --primary-glow: rgba(59, 130, 246, 0.35);
-            --bg-gradient: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
-            --card-bg: rgba(30, 41, 59, 0.7);
-            --card-border: rgba(255, 255, 255, 0.08);
+            --primary-color: #f59e0b;
+            --primary-glow: rgba(245, 158, 11, 0.35);
+            --bg-gradient: radial-gradient(circle at top, #1e1b4b 0%, #090d16 70%, #020617 100%);
+            --card-bg: rgba(15, 23, 42, 0.72);
+            --card-border: rgba(250, 204, 21, 0.16);
             --text-color: #f8fafc;
             --text-muted: #94a3b8;
-            --shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.3);
-            --shadow-hover: 0 20px 35px -5px rgba(0, 0, 0, 0.6), 0 0 20px var(--primary-glow);
-            --footer-border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.4);
+            --shadow-hover: 0 20px 35px -5px rgba(0, 0, 0, 0.7), 0 0 20px var(--primary-glow);
+            --footer-border: rgba(250, 204, 21, 0.15);
             --grid-pattern: rgba(255, 255, 255, 0.03);
         }
 
         @media (prefers-color-scheme: dark) {
             :root:not([data-theme="light"]) {
-                --primary-color: #3b82f6;
-                --primary-glow: rgba(59, 130, 246, 0.35);
-                --bg-gradient: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
-                --card-bg: rgba(30, 41, 59, 0.7);
-                --card-border: rgba(255, 255, 255, 0.08);
+                --primary-color: #f59e0b;
+                --primary-glow: rgba(245, 158, 11, 0.35);
+                --bg-gradient: radial-gradient(circle at top, #1e1b4b 0%, #090d16 70%, #020617 100%);
+                --card-bg: rgba(15, 23, 42, 0.72);
+                --card-border: rgba(250, 204, 21, 0.16);
                 --text-color: #f8fafc;
                 --text-muted: #94a3b8;
-                --shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.3);
-                --shadow-hover: 0 20px 35px -5px rgba(0, 0, 0, 0.6), 0 0 20px var(--primary-glow);
-                --footer-border: rgba(255, 255, 255, 0.1);
+                --shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.4);
+                --shadow-hover: 0 20px 35px -5px rgba(0, 0, 0, 0.7), 0 0 20px var(--primary-glow);
+                --footer-border: rgba(250, 204, 21, 0.15);
                 --grid-pattern: rgba(255, 255, 255, 0.03);
             }
         }
@@ -69,7 +69,7 @@
         body {
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             margin: 0;
-            padding: 64px 20px 140px 20px;
+            padding: 64px 20px 220px 20px;
             background: var(--bg-gradient);
             background-attachment: fixed;
             color: var(--text-color);
@@ -82,36 +82,36 @@
             position: relative;
         }
 
-        /* 頂部寒冷注意橫條 */
-        .cold-alert-banner {
+        /* 頂部跨年橫條 */
+        .nye-alert-banner {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            background: linear-gradient(90deg, #0284c7, #38bdf8, #0284c7);
-            background-size: 200% 100%;
-            animation: coldBannerShift 6s ease infinite;
+            background: linear-gradient(90deg, #b45309, #f59e0b, #d946ef, #4f46e5, #b45309);
+            background-size: 300% 100%;
+            animation: nyeBannerShift 8s ease infinite;
             color: #ffffff;
             text-align: center;
             padding: 10px 40px 10px 16px;
-            font-weight: 700;
+            font-weight: 800;
             font-size: 0.95rem;
             letter-spacing: 0.5px;
             z-index: 10000;
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+            box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
         }
 
-        @keyframes coldBannerShift {
+        @keyframes nyeBannerShift {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
-        .cold-alert-close {
+        .nye-alert-close {
             position: absolute;
             right: 14px;
             top: 50%;
@@ -130,7 +130,7 @@
             transition: background 0.2s;
         }
 
-        .cold-alert-close:hover {
+        .nye-alert-close:hover {
             background: rgba(255, 255, 255, 0.35);
         }
 
@@ -144,271 +144,143 @@
             z-index: -2;
         }
 
-        #snowCanvas {
+        /* 跨年煙火全螢幕畫布 */
+        #fireworksCanvas {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            pointer-events: none;
-            z-index: 500;
-        }
-
-        #giftCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 550;
-        }
-
-        /* 3D 聖誕老人飛越容器 */
-        .santa-3d-wrapper {
-            position: fixed;
-            top: 38%;
-            left: -320px;
-            z-index: 650;
             pointer-events: auto;
-            cursor: pointer !important;
-            perspective: 900px;
-            display: none;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-            padding: 15px;
+            z-index: 2;
         }
 
-        .santa-3d-wrapper.flying {
-            display: block;
-            animation: santaFlyAcross 11s linear forwards;
-        }
-
-        .santa-3d-wrapper:active .santa-3d-model {
-            transform: scale(1.22) rotateZ(-8deg) !important;
-            filter: drop-shadow(0 0 25px #fde047);
-        }
-
-        .santa-click-hint {
-            position: absolute;
-            top: -14px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: linear-gradient(135deg, #dc2626, #b91c1c);
-            color: #fef08a;
-            font-size: 0.85rem;
-            font-weight: 800;
-            padding: 4px 12px;
-            border-radius: 14px;
-            border: 1.5px solid #facc15;
-            white-space: nowrap;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.45);
-            animation: hintPulse 0.75s infinite alternate;
-            pointer-events: none;
-        }
-
-        @keyframes hintPulse {
-            0% { transform: translateX(-50%) scale(0.95); }
-            100% { transform: translateX(-50%) scale(1.1); }
-        }
-
-        .santa-3d-model {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transform-style: preserve-3d;
-            animation: santa3DBob 1.4s ease-in-out infinite alternate;
-            filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.45));
-            transition: transform 0.08s ease;
-        }
-
-        @keyframes santaFlyAcross {
-            0% { left: -320px; transform: translateY(20px) scale(0.9); }
-            25% { transform: translateY(-25px) scale(1.05); }
-            50% { transform: translateY(10px) scale(1.12); }
-            75% { transform: translateY(-20px) scale(1.05); }
-            100% { left: calc(100vw + 320px); transform: translateY(15px) scale(0.9); }
-        }
-
-        @keyframes santa3DBob {
-            0% { transform: rotateY(-18deg) rotateX(8deg) rotateZ(-4deg); }
-            100% { transform: rotateY(15deg) rotateX(-6deg) rotateZ(5deg); }
-        }
-
-        /* 🎅 聖誕老人「禮物接接樂」全螢幕小遊戲模式 */
-        .catcher-game-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: radial-gradient(circle at top, rgba(15, 23, 42, 0.94), rgba(2, 6, 23, 0.98));
-            backdrop-filter: blur(8px);
-            z-index: 25000;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            user-select: none;
-            touch-action: none;
-            cursor: crosshair !important;
-        }
-
-        .catcher-game-overlay.active {
-            display: flex !important;
-        }
-
-        #catcherGameCanvas {
-            position: absolute;
-            top: 0;
-            left: 0;
+        /* 跨年倒數計時器區塊 */
+        .countdown-wrapper {
             width: 100%;
-            height: 100%;
-            display: block;
-            cursor: none !important;
-        }
-
-        /* 遊戲內置 3D 聖誕老人雪橇 */
-        .catcher-santa-actor {
-            position: absolute;
-            top: 66px;
-            left: 50%;
-            width: 210px;
-            height: 90px;
-            transform: translateX(-50%);
-            pointer-events: none;
-            z-index: 25003;
-            filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.55));
-            will-change: transform;
-        }
-
-        .catcher-santa-actor svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        .catcher-hud {
-            position: relative;
-            z-index: 25005;
-            width: 100%;
-            max-width: 720px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 14px 14px;
-            pointer-events: auto;
-        }
-
-        .catcher-stat-box {
-            background: rgba(30, 41, 59, 0.88);
-            border: 1.5px solid rgba(250, 204, 21, 0.5);
-            color: #ffffff;
-            padding: 8px 14px;
-            border-radius: 14px;
-            font-weight: 800;
-            font-size: 0.95rem;
-            white-space: nowrap;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .catcher-quit-btn {
-            background: rgba(239, 68, 68, 0.9);
-            color: #ffffff;
-            border: none;
-            padding: 9px 14px;
-            border-radius: 14px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            white-space: nowrap;
-            cursor: pointer !important;
-            transition: transform 0.15s, background 0.2s;
-        }
-
-        .catcher-quit-btn:hover {
-            background: #dc2626;
-            transform: scale(1.05);
-        }
-
-        @media (max-width: 480px) {
-            .catcher-stat-box {
-                padding: 7px 10px;
-                font-size: 0.85rem;
-                gap: 4px;
-            }
-            .catcher-quit-btn {
-                padding: 8px 11px;
-                font-size: 0.85rem;
-            }
-            .catcher-santa-actor {
-                top: 58px;
-                width: 185px;
-                height: 80px;
-            }
-        }
-
-        .catcher-result-modal {
-            position: relative;
-            z-index: 25010;
-            background: #ffffff;
-            color: #0f172a;
-            width: calc(100% - 40px);
-            max-width: 380px;
-            border-radius: 24px;
-            padding: 28px 24px;
+            max-width: 680px;
+            margin: 0 auto 22px auto;
+            padding: 18px 20px;
+            border-radius: 22px;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1.5px solid rgba(250, 204, 21, 0.45);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 25px rgba(245, 158, 11, 0.2);
+            backdrop-filter: blur(12px);
             text-align: center;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
-            margin: auto;
-            display: none;
-            flex-direction: column;
-            gap: 12px;
-            animation: modalPopIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            cursor: default !important;
+            position: relative;
+            z-index: 15;
         }
 
-        .catcher-result-modal.show {
-            display: flex !important;
-        }
-
-        .catcher-result-score {
-            font-size: 2.6rem;
-            font-weight: 900;
-            color: #dc2626;
-            line-height: 1.1;
-        }
-
-        .catcher-result-btns {
-            display: flex;
-            gap: 10px;
-            margin-top: 8px;
-        }
-
-        .catcher-btn-primary {
-            flex: 1;
-            padding: 12px;
-            border: none;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: #ffffff;
+        .countdown-label {
+            font-size: 0.95rem;
             font-weight: 800;
-            font-size: 0.95rem;
-            cursor: pointer !important;
+            letter-spacing: 1px;
+            color: #fde047;
+            margin-bottom: 12px;
+            text-shadow: 0 0 10px rgba(250, 204, 21, 0.4);
         }
 
-        .catcher-btn-secondary {
-            flex: 1;
-            padding: 12px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 12px;
-            background: #f8fafc;
-            color: #334155;
+        .countdown-grid {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: nowrap;
+        }
+
+        .countdown-box {
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+            border: 1px solid rgba(250, 204, 21, 0.3);
+            border-radius: 14px;
+            padding: 10px 12px;
+            min-width: 78px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .countdown-box.seconds-box {
+            min-width: 98px;
+            border-color: rgba(244, 63, 94, 0.55);
+            box-shadow: 0 0 14px rgba(244, 63, 94, 0.25);
+        }
+
+        .countdown-value {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1.9rem;
+            font-weight: 900;
+            line-height: 1.1;
+            color: #ffffff;
+            text-shadow: 0 0 12px rgba(250, 204, 21, 0.5);
+        }
+
+        .countdown-box.seconds-box .countdown-value {
+            color: #fde047;
+        }
+
+        .countdown-unit {
+            font-size: 0.72rem;
             font-weight: 700;
-            font-size: 0.95rem;
-            cursor: pointer !important;
+            color: #cbd5e1;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .countdown-sep {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #facc15;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 520px) {
+            .countdown-grid { gap: 6px; }
+            .countdown-box { min-width: 58px; padding: 8px 6px; }
+            .countdown-box.seconds-box { min-width: 76px; }
+            .countdown-value { font-size: 1.35rem; }
+            .countdown-sep { font-size: 1.1rem; }
+        }
+
+        /* 底部台北 101 跨年夜景背景 */
+        .taipei101-bottom-scene {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 290px;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .city-skyline-glow {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(245, 158, 11, 0.14) 55%, rgba(15, 23, 42, 0.92) 100%);
+        }
+
+        .taipei101-svg {
+            position: relative;
+            z-index: 2;
+            height: 275px;
+            width: auto;
+            filter: drop-shadow(0 0 24px rgba(250, 204, 21, 0.25));
+        }
+
+        .tower-light-pulse {
+            animation: towerPulse 1.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes towerPulse {
+            0% { opacity: 0.55; }
+            100% { opacity: 1; }
         }
 
         /* 我的最愛釘選 & 最近常玩紀錄 */
@@ -469,8 +341,8 @@
             gap: 8px;
             padding: 9px 14px;
             border-radius: 12px;
-            background: rgba(37, 99, 235, 0.12);
-            border: 1px solid rgba(59, 130, 246, 0.35);
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(250, 204, 21, 0.35);
             color: var(--text-color);
             text-decoration: none;
             font-size: 0.88rem;
@@ -480,7 +352,7 @@
 
         .personal-chip:hover {
             transform: translateY(-2px);
-            background: rgba(37, 99, 235, 0.22);
+            background: rgba(245, 158, 11, 0.24);
             border-color: var(--primary-color);
         }
 
@@ -550,9 +422,7 @@
             transition: opacity 0.3s ease;
         }
 
-        .google-login-overlay.hidden {
-            display: none;
-        }
+        .google-login-overlay.hidden { display: none; }
 
         .google-login-card {
             background: #ffffff;
@@ -598,25 +468,9 @@
             100% { opacity: 1; transform: scale(1) translateY(0); }
         }
 
-        .google-logo-svg {
-            width: 46px;
-            height: 46px;
-            margin-bottom: 12px;
-        }
-
-        .google-login-title {
-            font-size: 1.45rem;
-            font-weight: 700;
-            margin: 0 0 8px 0;
-            color: #111827;
-        }
-
-        .google-login-subtitle {
-            font-size: 0.92rem;
-            color: #4b5563;
-            margin: 0 0 24px 0;
-            line-height: 1.5;
-        }
+        .google-logo-svg { width: 46px; height: 46px; margin-bottom: 12px; }
+        .google-login-title { font-size: 1.45rem; font-weight: 700; margin: 0 0 8px 0; color: #111827; }
+        .google-login-subtitle { font-size: 0.92rem; color: #4b5563; margin: 0 0 24px 0; line-height: 1.5; }
 
         .google-oauth-btn {
             width: 100%;
@@ -652,9 +506,7 @@
             padding: 8px 0 4px 0;
         }
 
-        .google-loading-area.active {
-            display: flex;
-        }
+        .google-loading-area.active { display: flex; }
 
         .google-spinner {
             width: 44px;
@@ -671,11 +523,7 @@
             100% { transform: rotate(360deg); }
         }
 
-        .google-loading-text {
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: #374151;
-        }
+        .google-loading-text { font-size: 0.92rem; font-weight: 600; color: #374151; }
 
         .google-cancel-btn {
             padding: 8px 26px;
@@ -686,13 +534,6 @@
             font-size: 0.92rem;
             font-weight: 700;
             cursor: pointer !important;
-            transition: background 0.2s, color 0.2s;
-        }
-
-        .google-cancel-btn:hover {
-            background: #fee2e2;
-            color: #dc2626;
-            border-color: #fecaca;
         }
 
         .google-error-msg {
@@ -723,8 +564,8 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            background: linear-gradient(135deg, rgba(220, 38, 38, 0.15), rgba(37, 99, 235, 0.18));
-            border: 1px solid rgba(59, 130, 246, 0.4);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(168, 85, 247, 0.18));
+            border: 1px solid rgba(250, 204, 21, 0.45);
             padding: 8px 18px;
             border-radius: 999px;
             margin: -6px 0 18px 0;
@@ -735,30 +576,18 @@
             backdrop-filter: blur(8px);
         }
 
-        .user-welcome-bar.visible {
-            display: inline-flex;
-        }
+        .user-welcome-bar.visible { display: inline-flex; }
 
         .user-avatar-img {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 1.5px solid #3b82f6;
-            display: none;
+            width: 28px; height: 28px; border-radius: 50%; object-fit: cover;
+            border: 1.5px solid #f59e0b; display: none;
         }
 
         .user-avatar-dot {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #2563eb, #ef4444);
-            color: #ffffff;
-            font-size: 0.85rem;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 28px; height: 28px; border-radius: 50%;
+            background: linear-gradient(135deg, #f59e0b, #ec4899);
+            color: #ffffff; font-size: 0.85rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
         }
 
         .switch-account-btn {
@@ -771,51 +600,7 @@
             cursor: pointer !important;
         }
 
-        .christmas-bottom-scene {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 150px;
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-        }
-
-        .christmas-snow-ground {
-            position: absolute;
-            bottom: -15px;
-            left: -5%;
-            width: 110%;
-            height: 45px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(226, 232, 240, 0.9) 100%);
-            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-            box-shadow: 0 -4px 20px rgba(255, 255, 255, 0.4);
-        }
-
-        .christmas-cluster {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            align-items: flex-end;
-            padding: 0 12px 10px 12px;
-        }
-
-        .twinkle-light {
-            animation: lightTwinkle 1.6s infinite alternate;
-        }
-        .twinkle-light:nth-child(odd) {
-            animation-delay: 0.8s;
-        }
-
-        @keyframes lightTwinkle {
-            0% { opacity: 0.4; filter: drop-shadow(0 0 2px #fde047); }
-            100% { opacity: 1; filter: drop-shadow(0 0 8px #fef08a); }
-        }
-
+        /* 自訂游標 */
         .cursor-dot {
             width: 8px; height: 8px;
             background-color: var(--primary-color);
@@ -848,8 +633,7 @@
         }
 
         .cursor-particle {
-            position: fixed;
-            pointer-events: none;
+            position: fixed; pointer-events: none;
             background: var(--primary-color);
             border-radius: 50%;
             box-shadow: 0 0 8px var(--primary-color);
@@ -863,8 +647,7 @@
         }
 
         .cursor-ripple {
-            position: fixed;
-            pointer-events: none;
+            position: fixed; pointer-events: none;
             width: 10px; height: 10px;
             border: 2px solid var(--primary-color);
             border-radius: 50%;
@@ -882,10 +665,9 @@
             .cursor-dot, .cursor-outline { display: none !important; }
         }
 
-        .share-site-btn {
+        .share-site-btn, .theme-toggle-btn {
             position: absolute;
             top: 56px;
-            left: 20px;
             background: var(--card-bg);
             border: 1px solid var(--card-border);
             color: var(--text-color);
@@ -897,15 +679,14 @@
             box-shadow: var(--shadow);
             transition: all 0.2s ease;
             z-index: 100;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
         }
 
-        .share-site-btn:hover {
+        .share-site-btn { left: 20px; display: inline-flex; align-items: center; gap: 5px; }
+        .theme-toggle-btn { right: 20px; }
+
+        .share-site-btn:hover, .theme-toggle-btn:hover {
             transform: scale(1.05);
             border-color: var(--primary-color);
-            color: var(--primary-color);
         }
 
         .share-toast {
@@ -926,32 +707,7 @@
             transition: opacity 0.25s ease, transform 0.25s ease;
         }
 
-        .share-toast.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .theme-toggle-btn {
-            position: absolute;
-            top: 56px;
-            right: 20px;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            color: var(--text-color);
-            padding: 8px 14px;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            backdrop-filter: blur(10px);
-            box-shadow: var(--shadow);
-            transition: all 0.2s ease;
-            z-index: 100;
-        }
-
-        .theme-toggle-btn:hover {
-            transform: scale(1.05);
-            border-color: var(--primary-color);
-        }
+        .share-toast.show { opacity: 1; transform: translateY(0); }
 
         header {
             text-align: center;
@@ -980,8 +736,8 @@
             height: 120px;
             border-radius: 50%;
             object-fit: cover;
-            border: 3px solid #ef4444;
-            box-shadow: 0 0 25px rgba(239, 68, 68, 0.45), 0 0 12px var(--primary-glow);
+            border: 3px solid #f59e0b;
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.45), 0 0 12px var(--primary-glow);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             animation: logoGlow 3s infinite alternate;
             background-color: #0f172a;
@@ -989,23 +745,12 @@
 
         .header-logo:hover {
             transform: scale(1.08) rotate(5deg);
-            box-shadow: 0 0 35px #ef4444;
-        }
-
-        .logo-santa-hat {
-            position: absolute;
-            top: -18px;
-            right: -6px;
-            font-size: 2.2rem;
-            transform: rotate(22deg);
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
-            pointer-events: none;
-            z-index: 12;
+            box-shadow: 0 0 35px #f59e0b;
         }
 
         @keyframes logoGlow {
-            0% { box-shadow: 0 0 12px rgba(239, 68, 68, 0.35), 0 0 10px var(--primary-glow); }
-            100% { box-shadow: 0 0 26px rgba(34, 197, 94, 0.55), 0 0 22px var(--primary-color); }
+            0% { box-shadow: 0 0 14px rgba(245, 158, 11, 0.4), 0 0 10px var(--primary-glow); }
+            100% { box-shadow: 0 0 28px rgba(217, 70, 239, 0.6), 0 0 22px #facc15; }
         }
 
         .brand-badge {
@@ -1038,12 +783,11 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, var(--text-color) 30%, var(--primary-color) 100%);
+            background: linear-gradient(135deg, #fde047 10%, #f59e0b 50%, #ec4899 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             cursor: pointer !important;
             user-select: none;
-            transition: transform 0.15s ease;
         }
 
         .typewriter-cursor {
@@ -1072,11 +816,7 @@
             justify-content: center;
         }
 
-        .search-container {
-            flex: 1;
-            min-width: 240px;
-            position: relative;
-        }
+        .search-container { flex: 1; min-width: 240px; position: relative; }
 
         .search-input {
             width: 100%;
@@ -1108,27 +848,6 @@
             border-radius: 6px;
             font-size: 0.75rem;
             pointer-events: none;
-        }
-
-        .launch-santa-game-btn {
-            padding: 13px 18px;
-            border-radius: 24px;
-            border: 1.5px solid #facc15;
-            background: linear-gradient(135deg, #dc2626, #991b1b);
-            color: #fef08a;
-            font-weight: 800;
-            font-size: 0.9rem;
-            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
-            cursor: pointer !important;
-            white-space: nowrap;
-            position: relative;
-            z-index: 20;
-            transition: transform 0.15s, box-shadow 0.2s;
-        }
-
-        .launch-santa-game-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 22px rgba(220, 38, 38, 0.55);
         }
 
         .header-actions {
@@ -1185,9 +904,7 @@
             transition: transform 0.15s ease-out, box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.3s ease;
         }
 
-        .btn.hidden {
-            display: none !important;
-        }
+        .btn.hidden { display: none !important; }
 
         .btn::after {
             content: '';
@@ -1252,10 +969,7 @@
         }
 
         .btn-colorful-flash.hidden { display: none !important; }
-
-        .btn-colorful-flash:hover {
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
-        }
+        .btn-colorful-flash:hover { box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3); }
 
         .reveal {
             opacity: 0;
@@ -1263,10 +977,7 @@
             transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
 
         footer {
             margin-top: 60px;
@@ -1309,116 +1020,12 @@
         .cookie-banner p { margin: 0; }
         .cookie-banner a { color: #60a5fa; text-decoration: underline; }
         .cookie-btns { display: flex; gap: 8px; }
-        .cookie-btns button {
-            border: none;
-            padding: 8px 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 700;
-        }
+        .cookie-btns button { border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 700; }
         .btn-accept { background-color: var(--primary-color); color: white; }
         .btn-decline { background-color: rgba(255, 255, 255, 0.15); color: white; }
     </style>
 </head>
 <body>
-
-    <!-- 🎅 聖誕老人「禮物接接樂」小遊戲全螢幕模式 -->
-    <div class="catcher-game-overlay" id="catcherGameOverlay">
-        <canvas id="catcherGameCanvas"></canvas>
-
-        <!-- 同款 3D 聖誕老人＋雪橇＋紅鼻子馴鹿模型 -->
-        <div class="catcher-santa-actor" id="catcherSantaActor">
-            <svg viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <radialGradient id="gameSantaHatGrad" cx="35%" cy="35%" r="65%">
-                        <stop offset="0%" stop-color="#ff6b6b"/>
-                        <stop offset="60%" stop-color="#dc2626"/>
-                        <stop offset="100%" stop-color="#7f1d1d"/>
-                    </radialGradient>
-                    <radialGradient id="gameFaceGrad" cx="40%" cy="35%" r="65%">
-                        <stop offset="0%" stop-color="#ffedd5"/>
-                        <stop offset="70%" stop-color="#fed7aa"/>
-                        <stop offset="100%" stop-color="#fb923c"/>
-                    </radialGradient>
-                    <linearGradient id="gameSleighGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#ef4444"/>
-                        <stop offset="50%" stop-color="#b91c1c"/>
-                        <stop offset="100%" stop-color="#450a0a"/>
-                    </linearGradient>
-                    <linearGradient id="gameGoldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#fef08a"/>
-                        <stop offset="50%" stop-color="#eab308"/>
-                        <stop offset="100%" stop-color="#854d0e"/>
-                    </linearGradient>
-                    <radialGradient id="gameReindeerBody" cx="35%" cy="30%" r="70%">
-                        <stop offset="0%" stop-color="#d97706"/>
-                        <stop offset="65%" stop-color="#92400e"/>
-                        <stop offset="100%" stop-color="#451a03"/>
-                    </radialGradient>
-                    <radialGradient id="gameRedNose" cx="30%" cy="30%" r="70%">
-                        <stop offset="0%" stop-color="#ffffff"/>
-                        <stop offset="30%" stop-color="#ff2400"/>
-                        <stop offset="100%" stop-color="#991b1b"/>
-                    </radialGradient>
-                </defs>
-                
-                <circle cx="15" cy="70" r="3" fill="#fef08a" opacity="0.8"/>
-                <circle cx="32" cy="62" r="4" fill="#fde047" opacity="0.9"/>
-                <circle cx="25" cy="82" r="2.5" fill="#ffffff" opacity="0.7"/>
-
-                <ellipse cx="62" cy="52" rx="18" ry="20" fill="#15803d"/>
-                <ellipse cx="58" cy="48" rx="13" ry="15" fill="#22c55e" opacity="0.6"/>
-                <rect x="48" y="32" width="14" height="14" rx="2" transform="rotate(-15 48 32)" fill="#3b82f6"/>
-                <rect x="53" y="31" width="3" height="14" transform="rotate(-15 53 31)" fill="#facc15"/>
-
-                <ellipse cx="88" cy="54" rx="17" ry="19" fill="url(#gameSantaHatGrad)"/>
-                <path d="M74 46 Q88 52 102 46" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none"/>
-                <circle cx="90" cy="33" r="11" fill="url(#gameFaceGrad)"/>
-                <path d="M80 35 Q82 48 92 48 Q102 47 101 35 Q92 39 80 35 Z" fill="#f8fafc"/>
-                <circle cx="94" cy="31" r="1.5" fill="#1e293b"/>
-                <circle cx="98" cy="34" r="2.5" fill="#f87171"/>
-                <path d="M79 27 Q88 12 101 26 Z" fill="url(#gameSantaHatGrad)"/>
-                <ellipse cx="90" cy="27" rx="12" ry="3.5" fill="#ffffff"/>
-                <circle cx="77" cy="24" r="4" fill="#ffffff"/>
-
-                <path d="M42 56 L112 56 Q120 56 116 74 L48 74 Q38 74 42 56 Z" fill="url(#gameSleighGrad)"/>
-                <path d="M42 56 L112 56" stroke="url(#gameGoldTrim)" stroke-width="3.5" stroke-linecap="round"/>
-                <path d="M36 84 L118 84 Q132 84 130 70" stroke="url(#gameGoldTrim)" stroke-width="4" stroke-linecap="round" fill="none"/>
-                <line x1="58" y1="74" x2="58" y2="84" stroke="url(#gameGoldTrim)" stroke-width="3"/>
-                <line x1="98" y1="74" x2="98" y2="84" stroke="url(#gameGoldTrim)" stroke-width="3"/>
-
-                <path d="M100 48 Q145 58 192 46" stroke="#fde047" stroke-width="2" fill="none"/>
-
-                <line x1="185" y1="62" x2="174" y2="78" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
-                <line x1="210" y1="62" x2="225" y2="75" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
-                <ellipse cx="198" cy="54" rx="19" ry="11" transform="rotate(-8 198 54)" fill="url(#gameReindeerBody)"/>
-                <path d="M208 48 L216 32 L228 34 L222 50 Z" fill="url(#gameReindeerBody)"/>
-                <ellipse cx="224" cy="33" rx="11" ry="7.5" fill="url(#gameReindeerBody)"/>
-                <path d="M218 27 L214 14 M216 20 L210 18 M222 26 L224 13 M223 19 L229 17" stroke="#fef3c7" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="235" cy="34" r="4.5" fill="url(#gameRedNose)"/>
-                <circle cx="225" cy="31" r="1.8" fill="#0f172a"/>
-                <path d="M207 45 L219 49" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="215" cy="50" r="3" fill="#facc15"/>
-            </svg>
-        </div>
-
-        <div class="catcher-hud">
-            <div class="catcher-stat-box">🎁 分數：<span id="catcherScoreVal">0</span></div>
-            <div class="catcher-stat-box">⏱️ 時間：<span id="catcherTimeVal">20</span>s</div>
-            <button type="button" class="catcher-quit-btn" id="catcherQuitBtn">✕ 結束遊戲</button>
-        </div>
-
-        <div class="catcher-result-modal" id="catcherResultModal">
-            <div style="font-size: 2.4rem;">🎅🎄🎁</div>
-            <h3 style="margin: 0; font-size: 1.35rem; font-weight: 800;">時間到！接禮物戰績</h3>
-            <div class="catcher-result-score"><span id="catcherFinalScore">0</span> 分</div>
-            <div style="font-size: 0.9rem; color: #64748b; font-weight: 700;">🏆 歷史最高紀錄：<span id="catcherBestScore">0</span> 分</div>
-            <div class="catcher-result-btns">
-                <button type="button" class="catcher-btn-primary" id="catcherPlayAgainBtn">🔄 再玩一次</button>
-                <button type="button" class="catcher-btn-secondary" id="catcherCloseModalBtn">返回控制板</button>
-            </div>
-        </div>
-    </div>
 
     <!-- 真實 Firebase Google 帳號登入跳出頁面 -->
     <div class="google-login-overlay hidden" id="googleLoginModal" role="dialog" aria-modal="true" aria-labelledby="googleLoginHeading">
@@ -1456,147 +1063,75 @@
         </div>
     </div>
 
-    <canvas id="snowCanvas"></canvas>
-    <canvas id="giftCanvas"></canvas>
+    <!-- 全螢幕跨年煙火與互動飛行煙火畫布 -->
+    <canvas id="fireworksCanvas"></canvas>
 
-    <!-- 3D 聖誕老人雪橇 (點擊直接開始「禮物接接樂」小遊戲！) -->
-    <div class="santa-3d-wrapper" id="santa3dWrapper" title="點擊開始禮物接接樂小遊戲！">
-        <div class="santa-click-hint">🎮 給我開始玩遊戲！</div>
-        <div class="santa-3d-model">
-            <svg width="260" height="110" viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <radialGradient id="santaHatGrad" cx="35%" cy="35%" r="65%">
-                        <stop offset="0%" stop-color="#ff6b6b"/>
-                        <stop offset="60%" stop-color="#dc2626"/>
-                        <stop offset="100%" stop-color="#7f1d1d"/>
-                    </radialGradient>
-                    <radialGradient id="faceGrad" cx="40%" cy="35%" r="65%">
-                        <stop offset="0%" stop-color="#ffedd5"/>
-                        <stop offset="70%" stop-color="#fed7aa"/>
-                        <stop offset="100%" stop-color="#fb923c"/>
-                    </radialGradient>
-                    <linearGradient id="sleighGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#ef4444"/>
-                        <stop offset="50%" stop-color="#b91c1c"/>
-                        <stop offset="100%" stop-color="#450a0a"/>
-                    </linearGradient>
-                    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#fef08a"/>
-                        <stop offset="50%" stop-color="#eab308"/>
-                        <stop offset="100%" stop-color="#854d0e"/>
-                    </linearGradient>
-                    <radialGradient id="reindeerBody" cx="35%" cy="30%" r="70%">
-                        <stop offset="0%" stop-color="#d97706"/>
-                        <stop offset="65%" stop-color="#92400e"/>
-                        <stop offset="100%" stop-color="#451a03"/>
-                    </radialGradient>
-                    <radialGradient id="redNose" cx="30%" cy="30%" r="70%">
-                        <stop offset="0%" stop-color="#ffffff"/>
-                        <stop offset="30%" stop-color="#ff2400"/>
-                        <stop offset="100%" stop-color="#991b1b"/>
-                    </radialGradient>
-                </defs>
-                
-                <circle cx="15" cy="70" r="3" fill="#fef08a" opacity="0.8"/>
-                <circle cx="32" cy="62" r="4" fill="#fde047" opacity="0.9"/>
-                <circle cx="25" cy="82" r="2.5" fill="#ffffff" opacity="0.7"/>
+    <!-- 底部台北 101 跨年夜景背景 -->
+    <div class="taipei101-bottom-scene" aria-hidden="true">
+        <div class="city-skyline-glow"></div>
+        <!-- 台北 101 經典八節竹節造型 SVG -->
+        <svg class="taipei101-svg" viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="towerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0f172a"/>
+                    <stop offset="50%" stop-color="#1e293b"/>
+                    <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+                <linearGradient id="towerEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#facc15"/>
+                    <stop offset="50%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+            </defs>
 
-                <ellipse cx="62" cy="52" rx="18" ry="20" fill="#15803d"/>
-                <ellipse cx="58" cy="48" rx="13" ry="15" fill="#22c55e" opacity="0.6"/>
-                <rect x="48" y="32" width="14" height="14" rx="2" transform="rotate(-15 48 32)" fill="#3b82f6"/>
-                <rect x="53" y="31" width="3" height="14" transform="rotate(-15 53 31)" fill="#facc15"/>
+            <!-- 左右側城市剪影 -->
+            <rect x="0" y="270" width="42" height="50" fill="#0b1120"/>
+            <rect x="35" y="250" width="32" height="70" fill="#0f172a"/>
+            <rect x="133" y="255" width="30" height="65" fill="#0f172a"/>
+            <rect x="158" y="275" width="42" height="45" fill="#0b1120"/>
 
-                <ellipse cx="88" cy="54" rx="17" ry="19" fill="url(#santaHatGrad)"/>
-                <path d="M74 46 Q88 52 102 46" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none"/>
-                <circle cx="90" cy="33" r="11" fill="url(#faceGrad)"/>
-                <path d="M80 35 Q82 48 92 48 Q102 47 101 35 Q92 39 80 35 Z" fill="#f8fafc"/>
-                <circle cx="94" cy="31" r="1.5" fill="#1e293b"/>
-                <circle cx="98" cy="34" r="2.5" fill="#f87171"/>
-                <path d="M79 27 Q88 12 101 26 Z" fill="url(#santaHatGrad)"/>
-                <ellipse cx="90" cy="27" rx="12" ry="3.5" fill="#ffffff"/>
-                <circle cx="77" cy="24" r="4" fill="#ffffff"/>
+            <!-- 頂部避雷針天線 -->
+            <line x1="100" y1="8" x2="100" y2="52" stroke="#facc15" stroke-width="2.5"/>
+            <circle cx="100" cy="8" r="3.5" fill="#ef4444" class="tower-light-pulse"/>
 
-                <path d="M42 56 L112 56 Q120 56 116 74 L48 74 Q38 74 42 56 Z" fill="url(#sleighGrad)"/>
-                <path d="M42 56 L112 56" stroke="url(#goldTrim)" stroke-width="3.5" stroke-linecap="round"/>
-                <path d="M36 84 L118 84 Q132 84 130 70" stroke="url(#goldTrim)" stroke-width="4" stroke-linecap="round" fill="none"/>
-                <line x1="58" y1="74" x2="58" y2="84" stroke="url(#goldTrim)" stroke-width="3"/>
-                <line x1="98" y1="74" x2="98" y2="84" stroke="url(#goldTrim)" stroke-width="3"/>
+            <!-- 觀景台頂部結構 -->
+            <polygon points="88,68 112,68 106,52 94,52" fill="url(#towerGrad)" stroke="url(#towerEdge)" stroke-width="1"/>
+            <rect x="85" y="68" width="30" height="10" fill="url(#towerGrad)" stroke="url(#towerEdge)" stroke-width="1"/>
 
-                <path d="M100 48 Q145 58 192 46" stroke="#fde047" stroke-width="2" fill="none"/>
+            <!-- 八個竹節樓層 -->
+            <polygon points="81,78 119,78 115,98 85,98" fill="url(#towerGrad)" stroke="url(#towerEdge)" stroke-width="1"/>
+            <polygon points="80,98 120,98 115,118 85,118" fill="url(#towerGrad)" stroke="url(#towerEdge)" stroke-width="1"/>
+            <polygon points="79,118 121,118 115,138 85,138" fill="url(#towerGrad)" stroke="url(#towerEdge)" stroke-width="1"/>
+            <polygon points="78,138 122,138 115,158 85,158" fill="url(#towerGrad)" stroke="url(#towerEdge)" stroke-width="1"/>
+            <polygon points="77,158 123,158 115,178 85,178" fill="url(#towerGrad)" stroke="url(#towerEdge)" stroke-width="1"/>
+            <polygon points="76,178 124,178 115,198 85,198" fill="url(#towerGrad)" stroke="url(#towerEdge)" stroke-width="1"/>
+            <polygon points="75,198 125,198 115,218 85,218" fill="url(#towerGrad)" stroke="url(#towerEdge)" stroke-width="1"/>
+            <polygon points="74,218 126,218 116,238 84,238" fill="url(#towerGrad)" stroke="url(#towerEdge)" stroke-width="1"/>
 
-                <line x1="185" y1="62" x2="174" y2="78" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
-                <line x1="210" y1="62" x2="225" y2="75" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
-                <ellipse cx="198" cy="54" rx="19" ry="11" transform="rotate(-8 198 54)" fill="url(#reindeerBody)"/>
-                <path d="M208 48 L216 32 L228 34 L222 50 Z" fill="url(#reindeerBody)"/>
-                <ellipse cx="224" cy="33" rx="11" ry="7.5" fill="url(#reindeerBody)"/>
-                <path d="M218 27 L214 14 M216 20 L210 18 M222 26 L224 13 M223 19 L229 17" stroke="#fef3c7" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="235" cy="34" r="4.5" fill="url(#redNose)"/>
-                <circle cx="225" cy="31" r="1.8" fill="#0f172a"/>
-                <path d="M207 45 L219 49" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="215" cy="50" r="3" fill="#facc15"/>
-            </svg>
-        </div>
+            <!-- 基座 -->
+            <polygon points="74,238 126,238 134,320 66,320" fill="url(#towerGrad)" stroke="url(#towerEdge)" stroke-width="1.2"/>
+
+            <!-- 大樓發光窗燈 -->
+            <g class="tower-light-pulse" fill="#fde047">
+                <rect x="92" y="84" width="16" height="2" rx="1"/>
+                <rect x="90" y="104" width="20" height="2" rx="1"/>
+                <rect x="92" y="124" width="16" height="2" rx="1" fill="#38bdf8"/>
+                <rect x="89" y="144" width="22" height="2" rx="1"/>
+                <rect x="91" y="164" width="18" height="2" rx="1" fill="#ec4899"/>
+                <rect x="88" y="184" width="24" height="2" rx="1"/>
+                <rect x="90" y="204" width="20" height="2" rx="1" fill="#38bdf8"/>
+                <rect x="87" y="224" width="26" height="2" rx="1"/>
+            </g>
+            <!-- 中央銅錢裝飾 -->
+            <circle cx="100" cy="256" r="10" fill="none" stroke="#facc15" stroke-width="2" class="tower-light-pulse"/>
+            <rect x="96" y="252" width="8" height="8" fill="none" stroke="#facc15" stroke-width="1.5"/>
+        </svg>
     </div>
 
-    <!-- 底部聖誕樹與禮物背景 -->
-    <div class="christmas-bottom-scene" aria-hidden="true">
-        <div class="christmas-snow-ground"></div>
-
-        <div class="christmas-cluster">
-            <svg width="160" height="145" viewBox="0 0 160 145" xmlns="http://www.w3.org/2000/svg">
-                <rect x="44" y="110" width="16" height="26" fill="#78350f"/>
-                <polygon points="52,12 18,55 86,55" fill="#15803d"/>
-                <polygon points="52,36 12,85 92,85" fill="#166534"/>
-                <polygon points="52,62 6,115 98,115" fill="#14532d"/>
-                <polygon points="52,2 55,10 64,10 57,15 59,23 52,18 45,23 47,15 40,10 49,10" fill="#facc15" class="twinkle-light"/>
-                <circle cx="42" cy="46" r="4" fill="#ef4444" class="twinkle-light"/>
-                <circle cx="62" cy="50" r="3.5" fill="#38bdf8" class="twinkle-light"/>
-                <circle cx="34" cy="74" r="4.5" fill="#facc15" class="twinkle-light"/>
-                <circle cx="68" cy="76" r="4" fill="#f43f5e" class="twinkle-light"/>
-                <circle cx="52" cy="96" r="4.5" fill="#a855f7" class="twinkle-light"/>
-                <circle cx="28" cy="104" r="4" fill="#38bdf8" class="twinkle-light"/>
-                <circle cx="76" cy="105" r="4" fill="#facc15" class="twinkle-light"/>
-
-                <rect x="78" y="106" width="32" height="30" rx="3" fill="#dc2626"/>
-                <rect x="91" y="106" width="6" height="30" fill="#facc15"/>
-                <rect x="78" y="118" width="32" height="6" fill="#facc15"/>
-                <rect x="112" y="114" width="26" height="22" rx="3" fill="#2563eb"/>
-                <rect x="122" y="114" width="5" height="22" fill="#f8fafc"/>
-                <rect x="112" y="122" width="26" height="5" fill="#f8fafc"/>
-                <rect x="86" y="88" width="20" height="18" rx="2" fill="#10b981"/>
-                <rect x="94" y="88" width="4" height="18" fill="#fef08a"/>
-            </svg>
-        </div>
-
-        <div class="christmas-cluster">
-            <svg width="160" height="145" viewBox="0 0 160 145" xmlns="http://www.w3.org/2000/svg">
-                <rect x="18" y="112" width="28" height="24" rx="3" fill="#7c3aed"/>
-                <rect x="29" y="112" width="5" height="24" fill="#fde047"/>
-                <rect x="18" y="121" width="28" height="5" fill="#fde047"/>
-                <rect x="48" y="104" width="34" height="32" rx="3" fill="#f59e0b"/>
-                <rect x="62" y="104" width="6" height="32" fill="#dc2626"/>
-                <rect x="48" y="117" width="34" height="6" fill="#dc2626"/>
-
-                <rect x="102" y="110" width="16" height="26" fill="#78350f"/>
-                <polygon points="110,16 78,56 142,56" fill="#15803d"/>
-                <polygon points="110,38 72,86 148,86" fill="#166534"/>
-                <polygon points="110,64 66,115 154,115" fill="#14532d"/>
-                <polygon points="110,6 113,14 122,14 115,19 117,27 110,22 103,27 105,19 98,14 107,14" fill="#facc15" class="twinkle-light"/>
-                <circle cx="102" cy="48" r="4" fill="#38bdf8" class="twinkle-light"/>
-                <circle cx="120" cy="51" r="3.5" fill="#ef4444" class="twinkle-light"/>
-                <circle cx="94" cy="76" r="4.5" fill="#f43f5e" class="twinkle-light"/>
-                <circle cx="126" cy="78" r="4" fill="#facc15" class="twinkle-light"/>
-                <circle cx="110" cy="98" r="4.5" fill="#38bdf8" class="twinkle-light"/>
-                <circle cx="88" cy="105" r="4" fill="#facc15" class="twinkle-light"/>
-                <circle cx="132" cy="104" r="4" fill="#ef4444" class="twinkle-light"/>
-            </svg>
-        </div>
-    </div>
-
-    <!-- 頂部注意橫條 -->
-    <div class="cold-alert-banner" id="coldAlertBanner" role="alert">
-        <span>❄️ ⚠️ 注意：小心寒冷，請注意保暖！🎄</span>
-        <button class="cold-alert-close" id="closeColdAlert" aria-label="關閉提醒">✕</button>
+    <!-- 頂部跨年橫條 -->
+    <div class="nye-alert-banner" id="nyeAlertBanner" role="alert">
+        <span>🎆 2027 跨年煙火派對開始！點擊天空飛過的煙火可觸發更多煙火 ✨</span>
+        <button class="nye-alert-close" id="closeNyeAlert" aria-label="關閉提醒">✕</button>
     </div>
 
     <div class="cursor-dot"></div>
@@ -1609,13 +1144,38 @@
 
     <header class="reveal active">
         <div class="header-logo-container">
-            <span class="logo-santa-hat">🎅</span>
             <img src="IMG_20261001_180441.jpg" alt="沙特萬能控制板 Logo" class="header-logo">
         </div>
 
-        <span class="brand-badge">🎄 Zack Dashboard ❄️</span>
+        <span class="brand-badge">🎆 Zack New Year Dashboard 🎇</span>
         
         <div class="greeting-time" id="greetingTime">載入即時時間...</div>
+
+        <!-- 跨年倒數計時器 -->
+        <div class="countdown-wrapper" id="countdownWrapper">
+            <div class="countdown-label" id="countdownLabel">🎉 距離 2027 跨年倒數 🎉</div>
+            <div class="countdown-grid">
+                <div class="countdown-box">
+                    <span class="countdown-value" id="cdDays">00</span>
+                    <span class="countdown-unit">天</span>
+                </div>
+                <span class="countdown-sep">:</span>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="cdHours">00</span>
+                    <span class="countdown-unit">小時</span>
+                </div>
+                <span class="countdown-sep">:</span>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="cdMinutes">00</span>
+                    <span class="countdown-unit">分鐘</span>
+                </div>
+                <span class="countdown-sep">:</span>
+                <div class="countdown-box seconds-box">
+                    <span class="countdown-value" id="cdSeconds">00.0</span>
+                    <span class="countdown-unit">秒</span>
+                </div>
+            </div>
+        </div>
 
         <h1 id="mainDashboardTitle" title="快速連點兩下可重新整理網頁">
             <span id="typewriter"></span><span class="typewriter-cursor"></span>
@@ -1628,13 +1188,12 @@
             <button type="button" class="switch-account-btn" id="accountActionBtn">登出</button>
         </div>
         
-        <!-- 即時搜尋列 + 禮物接接樂小遊戲快速按鈕 -->
+        <!-- 即時搜尋列 -->
         <div class="search-toolbar">
             <div class="search-container">
                 <input type="text" id="searchInput" class="search-input" placeholder="搜尋快捷功能或遊戲... (按下 / 快速搜尋)" autocomplete="off">
                 <span class="search-shortcut-hint">/</span>
             </div>
-            <button type="button" class="launch-santa-game-btn" id="launchSantaGameBtn" onclick="window.startSantaCatcherGame && window.startSantaCatcherGame()">🎅 禮物接接樂</button>
         </div>
 
         <!-- 我的最愛釘選 & 最近常玩紀錄 專屬區塊 -->
@@ -1747,8 +1306,8 @@
     </main>
 
     <footer class="reveal">
-        <p><strong>🎄 祝大家聖誕快樂！有意製作網站，請洽沙特本人 🎁</strong></p>
-        <p><small>© 2026 沙沙網頁開發社 v.2.9</small></p>
+        <p><strong>🎆 祝大家 2027 新年快樂！有意製作網站，請洽沙特本人 🥂</strong></p>
+        <p><small>© 2026-2027 沙沙網頁開發社 v.3.0 跨年限定版</small></p>
     </footer>
 
     <aside id="cookieBanner" class="cookie-banner" style="display: none;">
@@ -1762,252 +1321,257 @@
     <!-- 主要互動腳本 -->
     <script>
         // =========================================================
-        // 🎅 聖誕老人「禮物接接樂」小遊戲模式完整邏輯
+        // 🎉 1. 跨年倒數計時器（含 1 位小數秒數）
         // =========================================================
-        const santaWrapper = document.getElementById('santa3dWrapper');
-        const launchSantaGameBtn = document.getElementById('launchSantaGameBtn');
-        const catcherOverlay = document.getElementById('catcherGameOverlay');
-        const catcherCanvas = document.getElementById('catcherGameCanvas');
-        const catcherCtx = catcherCanvas.getContext('2d');
-        const catcherSantaActor = document.getElementById('catcherSantaActor');
-        const catcherScoreVal = document.getElementById('catcherScoreVal');
-        const catcherTimeVal = document.getElementById('catcherTimeVal');
-        const catcherQuitBtn = document.getElementById('catcherQuitBtn');
-        const catcherResultModal = document.getElementById('catcherResultModal');
-        const catcherFinalScore = document.getElementById('catcherFinalScore');
-        const catcherBestScore = document.getElementById('catcherBestScore');
-        const catcherPlayAgainBtn = document.getElementById('catcherPlayAgainBtn');
-        const catcherCloseModalBtn = document.getElementById('catcherCloseModalBtn');
+        const cdDays = document.getElementById('cdDays');
+        const cdHours = document.getElementById('cdHours');
+        const cdMinutes = document.getElementById('cdMinutes');
+        const cdSeconds = document.getElementById('cdSeconds');
+        const countdownLabel = document.getElementById('countdownLabel');
 
-        let catcherGameActive = false;
-        let catcherScore = 0;
-        let catcherTimeLeft = 20;
-        let catcherTimerInterval = null;
-        let catcherSpawnInterval = null;
-        let catcherAnimId = null;
-        let catcherItems = [];
-        let catcherFloatTexts = [];
-        let catcherSantaX = window.innerWidth / 2;
-        let catcherSantaDir = 1;
-        let catcherBasketX = window.innerWidth / 2;
-        let catcherTick = 0;
-
-        function updateCatcherSantaPosition() {
-            const bobY = Math.sin(catcherTick * 0.1) * 5;
-            const tiltDeg = Math.cos(catcherTick * 0.1) * 4;
-            catcherSantaActor.style.left = `${catcherSantaX}px`;
-            catcherSantaActor.style.transform = `translateX(-50%) translateY(${bobY}px) scaleX(${catcherSantaDir}) rotate(${tiltDeg}deg)`;
+        function getNextNewYear() {
+            const now = new Date();
+            const targetYear = now.getFullYear() + 1;
+            return {
+                year: targetYear,
+                time: new Date(targetYear, 0, 1, 0, 0, 0, 0).getTime()
+            };
         }
 
-        function startCatcherGame() {
-            catcherGameActive = true;
-            catcherScore = 0;
-            catcherTimeLeft = 20;
-            catcherTick = 0;
-            catcherItems = [];
-            catcherFloatTexts = [];
-            catcherSantaX = window.innerWidth / 2;
-            catcherSantaDir = 1;
-            catcherBasketX = window.innerWidth / 2;
+        const nextNY = getNextNewYear();
+        countdownLabel.textContent = `🎉 距離 ${nextNY.year} 跨年倒數 🎉`;
 
-            catcherCanvas.width = window.innerWidth;
-            catcherCanvas.height = window.innerHeight;
-            catcherScoreVal.textContent = '0';
-            catcherTimeVal.textContent = '20';
-            catcherResultModal.classList.remove('show');
-            catcherOverlay.classList.add('active');
-            updateCatcherSantaPosition();
+        function updateCountdown() {
+            const now = Date.now();
+            let diff = nextNY.time - now;
 
-            clearInterval(catcherTimerInterval);
-            clearInterval(catcherSpawnInterval);
-            cancelAnimationFrame(catcherAnimId);
-
-            catcherTimerInterval = setInterval(() => {
-                catcherTimeLeft--;
-                catcherTimeVal.textContent = catcherTimeLeft;
-                if (catcherTimeLeft <= 0) {
-                    endCatcherGame();
-                }
-            }, 1000);
-
-            catcherSpawnInterval = setInterval(() => {
-                if (!catcherGameActive) return;
-                const rand = Math.random();
-                let type = 'normal';
-                if (rand > 0.82) type = 'gold';
-                else if (rand < 0.22) type = 'bomb';
-
-                // 從雪橇禮物袋的位置掉出禮物
-                const bagOffsetX = catcherSantaDir * -25;
-                catcherItems.push({
-                    x: catcherSantaX + bagOffsetX + (Math.random() * 26 - 13),
-                    y: 125,
-                    vy: Math.random() * 3.5 + 4.2,
-                    vx: (Math.random() - 0.5) * 2.2,
-                    type: type,
-                    size: type === 'gold' ? 38 : 32
-                });
-            }, 340);
-
-            loopCatcherGame();
-        }
-        window.startSantaCatcherGame = startCatcherGame;
-
-        function endCatcherGame() {
-            catcherGameActive = false;
-            clearInterval(catcherTimerInterval);
-            clearInterval(catcherSpawnInterval);
-
-            const best = Math.max(catcherScore, Number(localStorage.getItem('zack_santa_best_score') || 0));
-            localStorage.setItem('zack_santa_best_score', best);
-
-            catcherFinalScore.textContent = catcherScore;
-            catcherBestScore.textContent = best;
-            catcherResultModal.classList.add('show');
-        }
-
-        function closeCatcherGame() {
-            catcherGameActive = false;
-            clearInterval(catcherTimerInterval);
-            clearInterval(catcherSpawnInterval);
-            cancelAnimationFrame(catcherAnimId);
-            catcherResultModal.classList.remove('show');
-            catcherOverlay.classList.remove('active');
-        }
-
-        function loopCatcherGame() {
-            if (!catcherGameActive) return;
-            catcherTick++;
-
-            const w = catcherCanvas.width;
-            const h = catcherCanvas.height;
-            catcherCtx.clearRect(0, 0, w, h);
-
-            const edgeMargin = Math.min(110, w * 0.24);
-            catcherSantaX += catcherSantaDir * 5.8;
-            if (catcherSantaX > w - edgeMargin) {
-                catcherSantaX = w - edgeMargin;
-                catcherSantaDir = -1;
-            } else if (catcherSantaX < edgeMargin) {
-                catcherSantaX = edgeMargin;
-                catcherSantaDir = 1;
+            if (diff <= 0) {
+                countdownLabel.textContent = `🎆 ${nextNY.year} 新年快樂！Happy New Year! 🎆`;
+                cdDays.textContent = '00';
+                cdHours.textContent = '00';
+                cdMinutes.textContent = '00';
+                cdSeconds.textContent = '00.0';
+                return;
             }
 
-            // 更新同款 3D 聖誕老人雪橇位置與轉向
-            updateCatcherSantaPosition();
+            const totalSeconds = diff / 1000;
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = (totalSeconds % 60).toFixed(1);
 
-            const basketY = h - 75;
-            const basketW = 110;
-            catcherCtx.font = '68px system-ui, sans-serif';
-            catcherCtx.textAlign = 'center';
-            catcherCtx.textBaseline = 'middle';
-            catcherCtx.fillText('🧦', catcherBasketX, basketY);
+            cdDays.textContent = String(days).padStart(2, '0');
+            cdHours.textContent = String(hours).padStart(2, '0');
+            cdMinutes.textContent = String(minutes).padStart(2, '0');
+            cdSeconds.textContent = Number(seconds) < 10 ? `0${seconds}` : seconds;
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 50);
 
-            catcherCtx.fillStyle = 'rgba(254, 240, 138, 0.85)';
-            catcherCtx.font = 'bold 13px system-ui, sans-serif';
-            catcherCtx.fillText('左右移動接禮物！', catcherBasketX, basketY + 46);
+        // =========================================================
+        // 🎆 2. 跨年背景煙火 + 兩側飛出可點擊互動煙火
+        // =========================================================
+        const fwCanvas = document.getElementById('fireworksCanvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let rockets = [];
+        let particles = [];
 
-            for (let i = catcherItems.length - 1; i >= 0; i--) {
-                const item = catcherItems[i];
-                item.x += item.vx;
-                item.y += item.vy;
+        function resizeFwCanvas() {
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeFwCanvas);
+        resizeFwCanvas();
 
-                let emoji = '🎁';
-                if (item.type === 'gold') emoji = '🌟';
-                else if (item.type === 'bomb') emoji = '💣';
+        const fwColors = ['#facc15', '#f43f5e', '#38bdf8', '#a855f7', '#4ade80', '#fb923c', '#ffffff'];
 
-                catcherCtx.font = `${item.size}px system-ui, sans-serif`;
-                catcherCtx.fillText(emoji, item.x, item.y);
+        function spawnRocket(fromSide = null) {
+            const w = fwCanvas.width;
+            const h = fwCanvas.height;
+            const color = fwColors[Math.floor(Math.random() * fwColors.length)];
 
-                if (Math.abs(item.x - catcherBasketX) < basketW * 0.55 && Math.abs(item.y - basketY) < 42) {
-                    let delta = 10;
-                    let label = '+10';
-                    let color = '#4ade80';
+            // 如果指定從兩側飛出（取代原本馴鹿雪橇）
+            if (fromSide === 'left' || fromSide === 'right') {
+                const startX = fromSide === 'left' ? -15 : w + 15;
+                const startY = h * (0.28 + Math.random() * 0.35);
+                const vx = fromSide === 'left' ? (4.5 + Math.random() * 2.5) : -(4.5 + Math.random() * 2.5);
+                const vy = -(2.2 + Math.random() * 2.0);
+                rockets.push({
+                    x: startX, y: startY, vx, vy,
+                    targetY: h * (0.12 + Math.random() * 0.25),
+                    color,
+                    isSideFlying: true,
+                    trail: [],
+                    radius: 6
+                });
+            } else {
+                // 一般從底部 / 台北 101 附近升空的背景煙火
+                const startX = w * (0.15 + Math.random() * 0.7);
+                const vx = (Math.random() - 0.5) * 1.8;
+                const vy = -(7.5 + Math.random() * 3.5);
+                rockets.push({
+                    x: startX, y: h, vx, vy,
+                    targetY: h * (0.12 + Math.random() * 0.35),
+                    color,
+                    isSideFlying: false,
+                    trail: [],
+                    radius: 3.5
+                });
+            }
+        }
 
-                    if (item.type === 'gold') {
-                        delta = 30;
-                        label = '+30 🌟';
-                        color = '#facc15';
-                    } else if (item.type === 'bomb') {
-                        delta = -20;
-                        label = '-20 💥';
-                        color = '#f87171';
+        function explodeRocket(x, y, baseColor, count = 48) {
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+                const speed = 1.8 + Math.random() * 4.8;
+                const color = Math.random() > 0.25 ? baseColor : fwColors[Math.floor(Math.random() * fwColors.length)];
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: 0.014 + Math.random() * 0.015,
+                    color,
+                    size: 1.8 + Math.random() * 2.4
+                });
+            }
+        }
+
+        // 點擊正在飛行的煙火，觸發更多煙火飛出來！
+        fwCanvas.addEventListener('click', (e) => {
+            const clickX = e.clientX;
+            const clickY = e.clientY;
+            let hitRocket = false;
+
+            for (let i = rockets.length - 1; i >= 0; i--) {
+                const r = rockets[i];
+                const dist = Math.hypot(r.x - clickX, r.y - clickY);
+                if (dist < (r.isSideFlying ? 42 : 28)) {
+                    hitRocket = true;
+                    explodeRocket(r.x, r.y, r.color, 72);
+                    rockets.splice(i, 1);
+                    // 額外連鎖發射 6 發煙火（含兩側與底部）
+                    for (let k = 0; k < 6; k++) {
+                        setTimeout(() => {
+                            const side = k % 3 === 0 ? 'left' : (k % 3 === 1 ? 'right' : null);
+                            spawnRocket(side);
+                        }, k * 120);
                     }
+                    break;
+                }
+            }
 
-                    catcherScore = Math.max(0, catcherScore + delta);
-                    catcherScoreVal.textContent = catcherScore;
-                    catcherFloatTexts.push({ x: item.x, y: basketY - 25, text: label, color: color, life: 35 });
-                    catcherItems.splice(i, 1);
+            // 如果點到空白處，也直接施放一小朵煙火
+            if (!hitRocket) {
+                const randomColor = fwColors[Math.floor(Math.random() * fwColors.length)];
+                explodeRocket(clickX, clickY, randomColor, 36);
+            }
+        });
+
+        // 定期施放背景煙火與兩側飛入的互動煙火
+        setInterval(() => spawnRocket(null), 2200);
+        setInterval(() => {
+            spawnRocket(Math.random() > 0.5 ? 'left' : 'right');
+        }, 4200);
+
+        // 開場先放一組煙火
+        setTimeout(() => {
+            spawnRocket('left');
+            spawnRocket('right');
+            spawnRocket(null);
+        }, 400);
+
+        function animateFireworks() {
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+            // 更新飛行中煙火火箭
+            for (let i = rockets.length - 1; i >= 0; i--) {
+                const r = rockets[i];
+                r.trail.push({ x: r.x, y: r.y });
+                if (r.trail.length > 10) r.trail.shift();
+
+                r.x += r.vx;
+                r.y += r.vy;
+                if (!r.isSideFlying) {
+                    r.vy += 0.09;
+                } else {
+                    r.vy += 0.045;
+                }
+
+                // 畫尾跡
+                for (let t = 0; t < r.trail.length; t++) {
+                    const pt = r.trail[t];
+                    fwCtx.beginPath();
+                    fwCtx.arc(pt.x, pt.y, (r.radius * t) / r.trail.length, 0, Math.PI * 2);
+                    fwCtx.fillStyle = r.color;
+                    fwCtx.globalAlpha = (t / r.trail.length) * 0.65;
+                    fwCtx.fill();
+                }
+
+                // 畫本體與發光圈（兩側飛入的煙火特別明顯方便點擊）
+                fwCtx.globalAlpha = 1;
+                fwCtx.beginPath();
+                fwCtx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+                fwCtx.fillStyle = '#ffffff';
+                fwCtx.shadowColor = r.color;
+                fwCtx.shadowBlur = r.isSideFlying ? 18 : 8;
+                fwCtx.fill();
+                fwCtx.shadowBlur = 0;
+
+                if (r.isSideFlying) {
+                    fwCtx.beginPath();
+                    fwCtx.arc(r.x, r.y, 13, 0, Math.PI * 2);
+                    fwCtx.strokeStyle = r.color;
+                    fwCtx.globalAlpha = 0.55;
+                    fwCtx.lineWidth = 1.5;
+                    fwCtx.stroke();
+                    fwCtx.globalAlpha = 1;
+                }
+
+                // 到達高度或開始下落就炸開
+                if (r.y <= r.targetY || (r.vy > 0 && !r.isSideFlying) || r.x < -50 || r.x > fwCanvas.width + 50 || r.y > fwCanvas.height + 50) {
+                    if (r.x > 0 && r.x < fwCanvas.width && r.y > 0 && r.y < fwCanvas.height) {
+                        explodeRocket(r.x, r.y, r.color, r.isSideFlying ? 60 : 45);
+                    }
+                    rockets.splice(i, 1);
+                }
+            }
+
+            // 更新爆炸粒子
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.05;
+                p.vx *= 0.985;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
                     continue;
                 }
 
-                if (item.y > h + 40) {
-                    catcherItems.splice(i, 1);
-                }
+                fwCtx.globalAlpha = p.alpha;
+                fwCtx.beginPath();
+                fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                fwCtx.fillStyle = p.color;
+                fwCtx.fill();
             }
+            fwCtx.globalAlpha = 1;
 
-            for (let i = catcherFloatTexts.length - 1; i >= 0; i--) {
-                const ft = catcherFloatTexts[i];
-                ft.y -= 1.6;
-                ft.life--;
-                catcherCtx.globalAlpha = Math.max(0, ft.life / 35);
-                catcherCtx.fillStyle = ft.color;
-                catcherCtx.font = '900 22px system-ui, sans-serif';
-                catcherCtx.fillText(ft.text, ft.x, ft.y);
-                catcherCtx.globalAlpha = 1;
-                if (ft.life <= 0) catcherFloatTexts.splice(i, 1);
-            }
-
-            catcherAnimId = requestAnimationFrame(loopCatcherGame);
+            requestAnimationFrame(animateFireworks);
         }
+        animateFireworks();
 
-        catcherOverlay.addEventListener('pointermove', (e) => {
-            if (!catcherGameActive) return;
-            catcherBasketX = Math.max(55, Math.min(window.innerWidth - 55, e.clientX));
-        });
-
-        catcherOverlay.addEventListener('touchmove', (e) => {
-            if (!catcherGameActive || !e.touches[0]) return;
-            catcherBasketX = Math.max(55, Math.min(window.innerWidth - 55, e.touches[0].clientX));
-        }, { passive: true });
-
-        santaWrapper.addEventListener('click', (e) => {
-            e.stopPropagation();
-            startCatcherGame();
-        });
-
-        launchSantaGameBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            startCatcherGame();
-        });
-
-        catcherQuitBtn.addEventListener('click', closeCatcherGame);
-        catcherCloseModalBtn.addEventListener('click', closeCatcherGame);
-        catcherPlayAgainBtn.addEventListener('click', startCatcherGame);
-
-        function triggerSantaFlight() {
-            const randomTop = Math.floor(Math.random() * 18) + 32;
-            santaWrapper.style.top = `${randomTop}%`;
-
-            santaWrapper.classList.remove('flying');
-            void santaWrapper.offsetWidth;
-            santaWrapper.classList.add('flying');
-        }
-
-        setTimeout(() => {
-            triggerSantaFlight();
-            setInterval(triggerSantaFlight, 60000);
-        }, 2500);
-
-        // 0. 頂部寒冷注意橫條關閉邏輯
-        const coldAlertBanner = document.getElementById('coldAlertBanner');
-        const closeColdAlert = document.getElementById('closeColdAlert');
+        // 0. 頂部跨年橫條關閉邏輯
+        const nyeAlertBanner = document.getElementById('nyeAlertBanner');
+        const closeNyeAlert = document.getElementById('closeNyeAlert');
         const themeBtn = document.getElementById('themeToggleBtn');
         const shareSiteBtn = document.getElementById('shareSiteBtn');
         const shareToast = document.getElementById('shareToast');
 
-        closeColdAlert.addEventListener('click', () => {
-            coldAlertBanner.style.display = 'none';
+        closeNyeAlert.addEventListener('click', () => {
+            nyeAlertBanner.style.display = 'none';
             document.body.style.paddingTop = '40px';
             themeBtn.style.top = '20px';
             shareSiteBtn.style.top = '20px';
@@ -2017,30 +1581,23 @@
         // 0.5 左上角分享網站按鈕邏輯
         const SITE_SHARE_URL = 'https://zack0512.github.io/';
         const SITE_SHARE_TITLE = '沙特萬能控制板';
-        const SITE_SHARE_TEXT = '快來看看「沙特萬能控制板」，超多方便工具與小遊戲！';
+        const SITE_SHARE_TEXT = '快來看看「沙特萬能控制板」跨年特別版，超多方便工具與跨年煙火秀！';
 
         function showShareToast(msg) {
             shareToast.textContent = msg;
             shareToast.classList.add('show');
-            setTimeout(() => {
-                shareToast.classList.remove('show');
-            }, 2600);
+            setTimeout(() => shareToast.classList.remove('show'), 2600);
         }
 
         shareSiteBtn.addEventListener('click', async () => {
             if (navigator.share) {
                 try {
-                    await navigator.share({
-                        title: SITE_SHARE_TITLE,
-                        text: SITE_SHARE_TEXT,
-                        url: SITE_SHARE_URL
-                    });
+                    await navigator.share({ title: SITE_SHARE_TITLE, text: SITE_SHARE_TEXT, url: SITE_SHARE_URL });
                     return;
                 } catch (err) {
                     if (err.name === 'AbortError') return;
                 }
             }
-
             try {
                 await navigator.clipboard.writeText(SITE_SHARE_URL);
                 showShareToast('✅ 已複製網址：' + SITE_SHARE_URL);
@@ -2055,12 +1612,9 @@
             }
         });
 
-        // =========================================================
         // ⭐ 我的最愛釘選 & 🕒 最近常玩紀錄 邏輯
-        // =========================================================
         const PINNED_STORAGE_KEY = 'zack_dashboard_pinned_v1';
         const RECENT_STORAGE_KEY = 'zack_dashboard_recent_v1';
-
         let pinnedItems = JSON.parse(localStorage.getItem(PINNED_STORAGE_KEY) || '[]');
         let recentItems = JSON.parse(localStorage.getItem(RECENT_STORAGE_KEY) || '[]');
 
@@ -2085,11 +1639,8 @@
 
         function togglePinItem(title, url) {
             const existsIdx = pinnedItems.findIndex(item => item.title === title);
-            if (existsIdx >= 0) {
-                pinnedItems.splice(existsIdx, 1);
-            } else {
-                pinnedItems.push({ title, url });
-            }
+            if (existsIdx >= 0) pinnedItems.splice(existsIdx, 1);
+            else pinnedItems.push({ title, url });
             savePersonalData();
             syncStarButtonsUI();
             renderPersonalPanels();
@@ -2184,53 +1735,38 @@
         syncStarButtonsUI();
         renderPersonalPanels();
 
-        // 1. Cookie 邏輯
+        // Cookie 邏輯
         window.addEventListener('DOMContentLoaded', () => {
             if (!localStorage.getItem('cookieConsent')) {
                 document.getElementById('cookieBanner').style.display = 'flex';
             }
         });
-
         function setConsent(choice) {
             localStorage.setItem('cookieConsent', choice);
             document.getElementById('cookieBanner').style.display = 'none';
         }
-
         function acceptCookie() { setConsent('accepted'); }
         function declineCookie() { setConsent('declined'); }
 
-        // 2. 自訂游標跟隨腳本
+        // 自訂游標跟隨腳本
         const cursorDot = document.querySelector('.cursor-dot');
         const cursorOutline = document.querySelector('.cursor-outline');
-
         window.addEventListener('mousemove', (e) => {
-            const posX = e.clientX;
-            const posY = e.clientY;
-
+            const posX = e.clientX, posY = e.clientY;
             cursorDot.style.left = `${posX}px`;
             cursorDot.style.top = `${posY}px`;
+            cursorOutline.animate({ left: `${posX}px`, top: `${posY}px` }, { duration: 250, fill: "forwards" });
 
-            cursorOutline.animate({
-                left: `${posX}px`,
-                top: `${posY}px`
-            }, { duration: 250, fill: "forwards" });
-
-            createParticle(posX, posY);
-        });
-
-        function createParticle(x, y) {
             const particle = document.createElement('div');
             particle.className = 'cursor-particle';
-            document.body.appendChild(particle);
-
             const size = Math.random() * 6 + 2;
             particle.style.width = `${size}px`;
             particle.style.height = `${size}px`;
-            particle.style.left = `${x}px`;
-            particle.style.top = `${y}px`;
-
+            particle.style.left = `${posX}px`;
+            particle.style.top = `${posY}px`;
+            document.body.appendChild(particle);
             setTimeout(() => particle.remove(), 500);
-        }
+        });
 
         window.addEventListener('click', (e) => {
             const ripple = document.createElement('div');
@@ -2238,22 +1774,19 @@
             ripple.style.left = `${e.clientX}px`;
             ripple.style.top = `${e.clientY}px`;
             document.body.appendChild(ripple);
-
             setTimeout(() => ripple.remove(), 500);
         });
 
-        const interactiveElements = document.querySelectorAll('a, button, input');
-        interactiveElements.forEach(el => {
+        document.querySelectorAll('a, button, input').forEach(el => {
             el.addEventListener('mouseenter', () => cursorOutline.classList.add('cursor-hover'));
             el.addEventListener('mouseleave', () => cursorOutline.classList.remove('cursor-hover'));
         });
 
-        // 3. 打字機標題動態效果 + 點擊兩下重新整理
+        // 打字機標題動態效果
         const textToType = "沙特萬能控制板";
         const typewriterEl = document.getElementById('typewriter');
         const mainDashboardTitle = document.getElementById('mainDashboardTitle');
         let charIndex = 0;
-
         function typeWriter() {
             if (charIndex < textToType.length) {
                 typewriterEl.textContent += textToType.charAt(charIndex);
@@ -2262,191 +1795,88 @@
             }
         }
         setTimeout(typeWriter, 300);
-
         mainDashboardTitle.addEventListener('dblclick', () => window.location.reload());
 
-        let lastTapTime = 0;
-        mainDashboardTitle.addEventListener('touchend', (e) => {
-            const currentTime = new Date().getTime();
-            const tapLength = currentTime - lastTapTime;
-            if (tapLength < 350 && tapLength > 0) {
-                e.preventDefault();
-                window.location.reload();
-            }
-            lastTapTime = currentTime;
-        });
-
-        // 4. 3D 卡片懸停與滑鼠互動
-        const tiltCards = document.querySelectorAll('.tilt-effect');
-        tiltCards.forEach(card => {
+        // 3D 卡片懸停
+        document.querySelectorAll('.tilt-effect').forEach(card => {
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                const rotateX = ((y - centerY) / centerY) * -12;
-                const rotateY = ((x - centerX) / centerX) * 12;
-
+                const x = e.clientX - rect.left, y = e.clientY - rect.top;
+                const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -12;
+                const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 12;
                 card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(8px)`;
                 card.style.setProperty('--mouse-x', `${x}px`);
                 card.style.setProperty('--mouse-y', `${y}px`);
             });
-
             card.addEventListener('mouseleave', () => {
                 card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
             });
         });
 
-        // 5. 滾動觸發動畫
-        const revealElements = document.querySelectorAll('.reveal');
+        // 滾動動畫
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry, index) => {
                 if (entry.isIntersecting) {
-                    setTimeout(() => {
-                        entry.target.classList.add('active');
-                    }, index * 35);
+                    setTimeout(() => entry.target.classList.add('active'), index * 35);
                     revealObserver.unobserve(entry.target);
                 }
             });
         }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-        revealElements.forEach(el => revealObserver.observe(el));
-
-        // 6. 即時搜尋與快捷鍵
+        // 即時搜尋與快捷鍵
         const searchInput = document.getElementById('searchInput');
         const searchItems = document.querySelectorAll('.search-item');
-
         searchInput.addEventListener('input', (e) => {
             const query = e.target.value.toLowerCase().trim();
             searchItems.forEach(item => {
                 const text = (item.dataset.itemTitle || item.textContent).toLowerCase();
-                if (text.includes(query)) {
-                    item.classList.remove('hidden');
-                } else {
-                    item.classList.add('hidden');
-                }
+                item.classList.toggle('hidden', !text.includes(query));
             });
         });
-
         window.addEventListener('keydown', (e) => {
             if (e.key === '/' && document.activeElement !== searchInput) {
-                e.preventDefault();
-                searchInput.focus();
+                e.preventDefault(); searchInput.focus();
             } else if (e.key === 'Escape' && document.activeElement === searchInput) {
-                searchInput.value = '';
-                searchInput.dispatchEvent(new Event('input'));
-                searchInput.blur();
+                searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); searchInput.blur();
             }
         });
 
-        // 7. 手動切換主題
+        // 手動切換主題
         const themeToggleBtn = document.getElementById('themeToggleBtn');
         const savedTheme = localStorage.getItem('user-theme') || 'dark';
-
         function applyTheme(theme) {
             document.documentElement.setAttribute('data-theme', theme);
             themeToggleBtn.textContent = theme === 'dark' ? '☀️ 亮色模式' : '🌙 暗色模式';
             localStorage.setItem('user-theme', theme);
         }
-
         applyTheme(savedTheme);
-
         themeToggleBtn.addEventListener('click', () => {
             const currentTheme = document.documentElement.getAttribute('data-theme');
             applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
         });
 
-        // 8. 動態招呼語與時間
+        // 動態招呼語與時間
         function updateGreeting() {
             const greetingEl = document.getElementById('greetingTime');
             const now = new Date();
             const hours = now.getHours();
             let periodGreeting = "👋 歡迎來到";
-
             if (hours >= 5 && hours < 12) periodGreeting = "🌅 早上好！歡迎來到";
             else if (hours >= 12 && hours < 18) periodGreeting = "☀️ 午安！歡迎來到";
             else periodGreeting = "🌙 晚上好！歡迎來到";
-
             const timeString = now.toLocaleTimeString('zh-TW', { hour12: false, hour: '2-digit', minute: '2-digit' });
             greetingEl.textContent = `${periodGreeting} | 當前時間 ${timeString}`;
         }
-
         updateGreeting();
         setInterval(updateGreeting, 10000);
-
-        // 9. 全螢幕飄雪特效
-        const snowCanvas = document.getElementById('snowCanvas');
-        const snowCtx = snowCanvas.getContext('2d');
-        let snowflakes = [];
-
-        function resizeCanvases() {
-            snowCanvas.width = window.innerWidth;
-            snowCanvas.height = window.innerHeight;
-            if (catcherGameActive) {
-                catcherCanvas.width = window.innerWidth;
-                catcherCanvas.height = window.innerHeight;
-            }
-        }
-        window.addEventListener('resize', resizeCanvases);
-        resizeCanvases();
-
-        function createSnowflakes() {
-            const count = Math.min(80, Math.floor(window.innerWidth / 12));
-            snowflakes = [];
-            for (let i = 0; i < count; i++) {
-                snowflakes.push({
-                    x: Math.random() * snowCanvas.width,
-                    y: Math.random() * snowCanvas.height,
-                    radius: Math.random() * 3.2 + 1.2,
-                    speedY: Math.random() * 1.2 + 0.5,
-                    speedX: Math.random() * 0.6 - 0.3,
-                    opacity: Math.random() * 0.6 + 0.3
-                });
-            }
-        }
-        createSnowflakes();
-
-        function renderSnow() {
-            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-
-            snowflakes.forEach(flake => {
-                snowCtx.beginPath();
-                snowCtx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-                snowCtx.fillStyle = isLight 
-                    ? `rgba(148, 163, 184, ${flake.opacity + 0.15})` 
-                    : `rgba(255, 255, 255, ${flake.opacity})`;
-                snowCtx.fill();
-
-                flake.y += flake.speedY;
-                flake.x += flake.speedX + Math.sin(flake.y * 0.015) * 0.3;
-
-                if (flake.y > snowCanvas.height) {
-                    flake.y = -5;
-                    flake.x = Math.random() * snowCanvas.width;
-                }
-                if (flake.x > snowCanvas.width) flake.x = 0;
-                if (flake.x < 0) flake.x = snowCanvas.width;
-            });
-
-            requestAnimationFrame(renderSnow);
-        }
-        renderSnow();
     </script>
 
     <!-- Firebase Modular SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
-        import { 
-            getAuth, 
-            GoogleAuthProvider, 
-            signInWithPopup, 
-            onAuthStateChanged, 
-            signOut 
-        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBZ9s5Ku8aEzaVEmk_7ztbIiHXI6qmz5H0",
@@ -2484,7 +1914,6 @@
             firebaseGoogleSignInBtn.style.display = 'flex';
             googleLoadingArea.classList.remove('active');
         }
-
         function closeLoginModal() {
             guestSkipped = true;
             loginCancelled = true;
@@ -2496,7 +1925,6 @@
             if (user) {
                 const displayName = user.displayName || (user.email ? user.email.split('@')[0] : '貴賓');
                 userWelcomeText.textContent = `✨ ${displayName} 你好！歡迎來到控制板`;
-                
                 if (user.photoURL) {
                     userAvatarImg.src = user.photoURL;
                     userAvatarImg.style.display = 'block';
@@ -2506,7 +1934,6 @@
                     userAvatarDot.style.display = 'flex';
                     userAvatarDot.textContent = displayName.charAt(0).toUpperCase();
                 }
-
                 accountActionBtn.textContent = '登出';
                 userWelcomeBar.classList.add('visible');
                 resetLoginUI();
@@ -2525,35 +1952,20 @@
             googleErrorMsg.style.display = 'none';
             firebaseGoogleSignInBtn.style.display = 'none';
             googleLoadingArea.classList.add('active');
-
             try {
                 await signInWithPopup(auth, provider);
             } catch (error) {
                 if (loginCancelled) return;
-                console.error("Google 登入失敗:", error);
                 googleErrorMsg.style.display = 'block';
-                if (error.code === 'auth/unauthorized-domain') {
-                    googleErrorMsg.textContent = '⚠️ 網域尚未授權：請到 Firebase Console -> Authentication -> Settings -> Authorized domains 新增 zack0512.github.io。';
-                } else if (error.code === 'auth/operation-not-allowed') {
-                    googleErrorMsg.textContent = '⚠️ 尚未開啟 Google 登入：請到 Firebase Console -> Authentication -> Sign-in method 啟用 Google。';
-                } else if (error.code === 'auth/popup-closed-by-user') {
-                    googleErrorMsg.textContent = '你已關閉 Google 登入視窗，請再點一次按鈕登入。';
-                } else {
-                    googleErrorMsg.textContent = `登入發生錯誤 (${error.code})，請稍後再試。`;
-                }
+                googleErrorMsg.textContent = `登入發生錯誤 (${error.code})，請稍後再試。`;
             } finally {
                 resetLoginUI();
             }
         });
 
-        googleCancelLoginBtn.addEventListener('click', () => {
-            loginCancelled = true;
-            resetLoginUI();
-        });
-
+        googleCancelLoginBtn.addEventListener('click', () => { loginCancelled = true; resetLoginUI(); });
         modalCloseXBtn.addEventListener('click', closeLoginModal);
         skipLoginBtn.addEventListener('click', closeLoginModal);
-
         accountActionBtn.addEventListener('click', async () => {
             guestSkipped = false;
             resetLoginUI();
