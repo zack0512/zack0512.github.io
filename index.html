@@ -1307,6 +1307,8 @@
 
     <footer class="reveal">
         <p><strong>🎆 祝大家 2027 新年快樂！有意製作網站，請洽沙特本人 🥂</strong></p>
+        <p><small>*免費復活指看廣告復活1次</small></p>
+        <p><small>*100%精準指99%四捨五入為100%</small></p>
         <p><small>© 2026-2027 沙沙網頁開發社 v.3.0 跨年限定版</small></p>
     </footer>
 
@@ -1862,9 +1864,9 @@
             const now = new Date();
             const hours = now.getHours();
             let periodGreeting = "👋 歡迎來到";
-            if (hours >= 5 && hours < 12) periodGreeting = "🌅 早上好！歡迎來到";
+            if (hours >= 5 && hours < 12) periodGreeting = "🌅 早安！歡迎來到";
             else if (hours >= 12 && hours < 18) periodGreeting = "☀️ 午安！歡迎來到";
-            else periodGreeting = "🌙 晚上好！歡迎來到";
+            else periodGreeting = "🌙 晚安！歡迎來到";
             const timeString = now.toLocaleTimeString('zh-TW', { hour12: false, hour: '2-digit', minute: '2-digit' });
             greetingEl.textContent = `${periodGreeting} | 當前時間 ${timeString}`;
         }
